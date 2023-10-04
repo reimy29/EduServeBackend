@@ -1,0 +1,17 @@
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+
+namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
+{
+    public interface IPersona
+    {
+        Task<IEnumerable<PersonaDTO>> ObtenerPersonas();
+
+        Task<PersonaDTO> ObtenerPersonaId(long id);
+
+        Task<Guid> RegisterPersona(PersonaDTO data,CancellationToken cancellationtoken);
+
+        Task<long> UpdatePersona(PersonaDTO param);
+
+        Task<long> DeletePersona(long id);
+    }
+}

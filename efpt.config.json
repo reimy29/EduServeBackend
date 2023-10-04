@@ -1,0 +1,101 @@
+﻿{
+   "CodeGenerationMode": 2,
+   "ContextClassName": "eduserverContext",
+   "ContextNamespace": null,
+   "DefaultDacpacSchema": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "ModelNamespace": null,
+   "OutputContextPath": null,
+   "OutputPath": "Models",
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "EduServer_Plataform",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 0,
+   "SelectedToBeGenerated": 0,
+   "Tables": [
+      {
+         "Name": "[dbo].[asistenciaEstudiante]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[calificacion]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[categoria]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[detallePago]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[docente]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[estudiante]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[fecha]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[materia]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[matricula]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[nota]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[pago]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[persona]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[programa]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[regDocenteMateria]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[regEstudianteMateria]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[tipo]",
+         "ObjectType": 0
+      }
+   ],
+   "UiHint": "hp.eduserver.dbo",
+   "UncountableWords": null,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": false,
+   "UseDateOnlyTimeOnly": false,
+   "UseDbContextSplitting": false,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UseSchemaFolders": false,
+   "UseSpatial": false,
+   "UseT4": false
+}

@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.2.32630.192
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EduServer-Plataform", "EduServer-Plataform.csproj", "{616793EC-1C37-48EC-83B5-C8762D234F36}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{7B10EB5C-228E-4A56-9732-A9CCA821BEDA}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{616793EC-1C37-48EC-83B5-C8762D234F36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{616793EC-1C37-48EC-83B5-C8762D234F36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{616793EC-1C37-48EC-83B5-C8762D234F36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{616793EC-1C37-48EC-83B5-C8762D234F36}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ACE4525C-10FD-4E80-A250-0043CE6C39D8}
+	EndGlobalSection
+EndGlobal
