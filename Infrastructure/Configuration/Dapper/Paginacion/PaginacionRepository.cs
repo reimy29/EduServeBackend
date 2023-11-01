@@ -1,6 +1,8 @@
 ﻿using Dapper;
+using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
 using System.Linq;
+using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion
 {
@@ -46,7 +48,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion
             }
             catch(Exception e)
             {
-                throw new Exception("No se ejecuto la paginacion", e);
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se ejecuto la paginacion", error = e });
             }
             finally
             {

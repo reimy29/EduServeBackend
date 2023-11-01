@@ -1,6 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Programa;
+using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.programa
 {
@@ -22,7 +24,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
 
             if (programa == null)
             {
-                throw new Exception("No se encontro el programa seleccionado");
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontro el programa seleccionado" });
             }
 
             _context.Remove(programa);
@@ -33,8 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             {
                 return resultado;
             }
-
-            throw new Exception("No se pudo eliminar el programa");
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo eliminar el programa" });
         }
     }
 }

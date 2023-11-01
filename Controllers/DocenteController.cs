@@ -33,7 +33,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data);
         }
 
-        [Authorize(Roles = "ADM,SECT,DOC")]
+        [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data, CancellationToken token)
         {
@@ -42,8 +42,8 @@ namespace EduServer_Plataform.Controllers
 
 
         [Authorize(Roles = "ADM,SECT")]
-        [HttpPut("{cod}")]
-        public async Task<ActionResult<int>> UpdateDocente(string cod,UpdateDocente data, CancellationToken token)
+        [HttpPut()]
+        public async Task<ActionResult<int>> UpdateDocente(UpdateDocente data, CancellationToken token)
         {
             try
             {
@@ -54,7 +54,6 @@ namespace EduServer_Plataform.Controllers
             {
                 return BadRequest();
             }
-            data.CodDocente = cod;
             return await Mediator.Send(data);
         }
 

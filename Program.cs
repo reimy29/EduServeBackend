@@ -237,25 +237,25 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 
 //SERVICIO DE MINIO
-//////var endpoint = "play.min.io";
-//////var accessKey = "Sk8BDUyD7jGPNnhSHpXx";
-//////var secretKey = "v2vkB9H0JvxfmcvcK8mwrMB8WBSsiVakJ2XDoqU5";
-//////var secure = false;
-//////// Initialize the client with access credentials.
-//////MinioClient minio = new MinioClient()
-//////                              .WithEndpoint(endpoint, 9000)
-//////                              .WithCredentials(accessKey, secretKey)
-//////                              .WithSSL(secure)
-//////                              .Build();
+//var endpoint = "play.min.io";
+//var accessKey = "Sk8BDUyD7jGPNnhSHpXx";
+//var secretKey = "v2vkB9H0JvxfmcvcK8mwrMB8WBSsiVakJ2XDoqU5";
+//var secure = false;
+//// Initialize the client with access credentials.
+//MinioClient minio = new MinioClient()
+//                              .WithEndpoint(endpoint, 9000)
+//                              .WithCredentials(accessKey, secretKey)
+//                              .WithSSL(secure)
+//                              .Build();
 
-//////// Create an async task for listing buckets.
-//////var getListBucketsTask = await minio.ListBucketsAsync().ConfigureAwait(false);
+// Create an async task for listing buckets.
+//var getListBucketsTask = await minio.ListBucketsAsync().ConfigureAwait(false);
 
-//////// Iterate over the list of buckets.
-//////foreach (var bucket in getListBucketsTask.Buckets)
-//////{
-//////    Console.WriteLine(bucket.Name + " " + bucket.CreationDateDateTime);
-//////}
+//// Iterate over the list of buckets.
+//foreach (var bucket in getListBucketsTask.Buckets)
+//{
+//    Console.WriteLine(bucket.Name + " " + bucket.CreationDateDateTime);
+//}
 
 
 
@@ -300,8 +300,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     app.UseCors("corsApp");
     //app.UseForwardedHeaders();
-    app.UseAuthentication();
-    app.UseAuthorization();
+    //app.UseAuthentication();
+    //app.UseAuthorization();
 
 }
 
@@ -312,7 +312,7 @@ app.UseMiddleware<HandlerErrorMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
 //app.UseHttpsRedirection();
-app.UseAuthentication();
+//app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

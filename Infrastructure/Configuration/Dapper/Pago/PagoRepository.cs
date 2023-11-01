@@ -1,6 +1,8 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
+using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pago
 {
@@ -35,7 +37,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pago
             }
             catch (Exception e)
             {
-                throw new Exception("No se guardo el pago", e);
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el pago", error = e });
+
             }
         }
     }

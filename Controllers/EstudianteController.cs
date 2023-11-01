@@ -18,7 +18,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data,token);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        //[Authorize(Roles = "ADM,SECT")]
         [HttpPost]
         public async Task<ActionResult<int>> CrearEstudiante(CreateEstudiante data, CancellationToken token)
         {
@@ -51,7 +51,7 @@ namespace EduServer_Plataform.Controllers
         }
 
         [Authorize(Roles = "ADM,SECT")]
-        [HttpDelete("{ codEst }")]
+        [HttpDelete()]
         public async Task<ActionResult<int>> EliminarEstudiante(string codEst, CancellationToken token)
         {
             try

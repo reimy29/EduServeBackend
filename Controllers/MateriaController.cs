@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Controllers
     {
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost]
-        public async Task<ActionResult<long>> CreateMateria(CreateMateria data, CancellationToken token)
+        public async Task<ActionResult<long>> CreateMatter(CreateMateria data, CancellationToken token)
         {
             try
             {
@@ -29,14 +29,14 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
-        public async Task<ActionResult<PaginacionModel>> Paginacion(PaginacionMateria data)
+        public async Task<ActionResult<PaginacionModel>> Pagination(PaginacionMateria data)
         {
             return await Mediator.Send(data);
         }
 
         [Authorize(Roles = "ADM,SECT")]
-        [HttpPut("{id}")]
-        public async Task<ActionResult<Unit>> ActualizarMateria(int id, UpdateMateria data, CancellationToken token)
+        [HttpPut()]
+        public async Task<ActionResult<int>> UpdateMatter(UpdateMateria data, CancellationToken token)
         {
             try
             {
@@ -47,13 +47,12 @@ namespace EduServer_Plataform.Controllers
             {
                 return BadRequest();
             }
-            data.MateriaId = id;
             return await Mediator.Send(data);
         }
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> EliminarMateria(int id, CancellationToken token)
+        public async Task<ActionResult<int>> DeleteMatter(int id, CancellationToken token)
         {
             try
             {

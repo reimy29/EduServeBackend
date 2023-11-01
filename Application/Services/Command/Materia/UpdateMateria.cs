@@ -2,9 +2,9 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Materia
 {
-    public class UpdateMateria:IRequest<Unit>
+    public class UpdateMateria:IRequest<int>
     {
-        public int MateriaId { get; set; }
+        public Guid MateriaId { get; set; }
         public string? Codigo { get; set; }
         public string? Nombre { get; set; }
     }

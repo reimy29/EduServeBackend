@@ -1,6 +1,8 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
+using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteMateria
 {
@@ -36,7 +38,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteMateria
             }
             catch (Exception e)
             {
-                throw new Exception("No se guardo el instructor", e);
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se ha establecido el docente a la materia", error = e });
             }
         }
     }

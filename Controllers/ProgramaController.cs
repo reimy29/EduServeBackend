@@ -15,7 +15,7 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
-        public async Task<ActionResult<int>> CreatePrograma(List<ProgramaModel> data, CancellationToken token)
+        public async Task<ActionResult<int>> CreatePrograms(List<ProgramaModel> data, CancellationToken token)
         {
             try
             {
@@ -32,24 +32,15 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
-        public async Task<ActionResult<PaginacionModel>> Paginacion(PaginationGeneric data, CancellationToken token)
+        public async Task<ActionResult<PaginacionModel>> Pagination(PaginationGeneric data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
 
         [Authorize(Roles = "ADM,SECT")]
-        [HttpPut("{id}")]
-        public async Task<ActionResult<int>> UpdatePrograma(Guid id, UpdatePrograma data, CancellationToken token)
+        [HttpPut()]
+        public async Task<ActionResult<int>> UpdatePrograms(UpdatePrograma data, CancellationToken token)
         {
             try
             {
@@ -60,7 +51,6 @@ namespace EduServer_Plataform.Controllers
             {
                 return BadRequest();
             }
-            data.IdPrograma = id;
             return await Mediator.Send(data);
         }
 

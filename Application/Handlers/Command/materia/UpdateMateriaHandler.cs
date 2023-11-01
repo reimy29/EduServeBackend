@@ -1,10 +1,12 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Materia;
+using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.materia
 {
-    public class UpdateMateriaHandler : IRequestHandler<UpdateMateria,Unit>
+    public class UpdateMateriaHandler : IRequestHandler<UpdateMateria,int>
     {
         private readonly eduserverContext _context;
 
@@ -13,12 +15,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.materia
             _context = context;
         }
 
-        public async Task<Unit> Handle(UpdateMateria request, CancellationToken cancellationToken)
+        public async Task<int> Handle(UpdateMateria request, CancellationToken cancellationToken)
         {
             var materia = await _context.Materia.FindAsync(request.MateriaId);
             if (materia == null)
             {
-                throw new Exception("La materia no existe");
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "La materia no existe" });
             }
 
             materia.Codigo = request.Codigo ?? materia.Codigo;
@@ -28,9 +30,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.materia
 
             if (response > 0)
             {
-                return Unit.Value;
+                return response;
             }
-            throw new Exception("No se ha actualizado la materia seleccionada");
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se ha actualizado la materia seleccionada" });
         }
     }
 }

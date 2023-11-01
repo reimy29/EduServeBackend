@@ -1,6 +1,8 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
+using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia
 {
@@ -56,7 +58,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia
             }
             catch (Exception e)
             {
-                throw new Exception("No se guardo el instructor", e);
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el tipo de asistencia", error = e });
             }
         }
     }

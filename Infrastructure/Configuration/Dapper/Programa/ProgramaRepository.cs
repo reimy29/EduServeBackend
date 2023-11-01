@@ -37,7 +37,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardo el programa", server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el programa", server = e });
             }
         }
     }

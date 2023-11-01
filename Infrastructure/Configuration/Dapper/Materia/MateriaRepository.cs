@@ -1,6 +1,8 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
+using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia
 {
@@ -34,7 +36,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia
             }
             catch (Exception e)
             {
-                throw new Exception("No se guardactualizo la materia", e);
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo la materia",error = e });
             }
         }
     }

@@ -96,7 +96,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona, valide los datos nuevamente",server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona",server = e });
             }
         }
 
