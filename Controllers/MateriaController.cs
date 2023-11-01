@@ -15,15 +15,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPost]
         public async Task<ActionResult<long>> CreateMatter(CreateMateria data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -38,15 +29,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPut()]
         public async Task<ActionResult<int>> UpdateMatter(UpdateMateria data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -54,15 +36,6 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeleteMatter(int id, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(new DeleteMateria{ MateriaId = id });
         }
     }

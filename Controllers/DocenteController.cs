@@ -21,15 +21,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPost()]
         public async Task<ActionResult<int>> CreateDocente(CreateDocente data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 

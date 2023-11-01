@@ -31,15 +31,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> Paginacion(PaginationDocenteMateria data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 

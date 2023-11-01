@@ -1,6 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.TipoAsistencia;
+using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
 {
@@ -18,7 +20,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
             var tipoAsistencia = await _context.Tipo.FindAsync(request.IdTipo);
             if (tipoAsistencia == null)
             {
-                throw new Exception("El tipo de asistencia no existe");
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "El tipo de asistencia no existe"});
             }
 
             tipoAsistencia.Descripcion= request.Descripcion?? tipoAsistencia.Descripcion;
@@ -29,7 +31,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
             {
                 return response;
             }
-            throw new Exception("No se ha actualizado la materia seleccionada");
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se ha actualizado la materia seleccionada" });
         }
     }
 }

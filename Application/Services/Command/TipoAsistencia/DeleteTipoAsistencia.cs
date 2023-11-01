@@ -2,8 +2,8 @@
 
 namespace EduServer_Plataform.Application.Services.Command.TipoAsistencia
 {
-    public class DeleteTipoAsistencia:IRequest<Unit>
+    public class DeleteTipoAsistencia:IRequest<int>
     {
-        public int idTipo { get; set; }
+        public Guid idTipo { get; set; }
     }
 }

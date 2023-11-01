@@ -18,19 +18,10 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data,token);
         }
 
-        //[Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM,SECT")]
         [HttpPost]
         public async Task<ActionResult<int>> CrearEstudiante(CreateEstudiante data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -38,15 +29,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPut]
         public async Task<ActionResult<int>> EditarEstudiante(UpdateEstudiante data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -54,15 +36,15 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete()]
         public async Task<ActionResult<int>> EliminarEstudiante(string codEst, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (OperationCanceledException)
-            {
-                return BadRequest();
-            }
+            //try
+            //{
+            //    token.ThrowIfCancellationRequested();
+            //    await Task.Delay(5000, token);
+            //}
+            //catch (OperationCanceledException)
+            //{
+            //    return BadRequest();
+            //}
             return await Mediator.Send(new DeleteEstudiante { CodEstudiante = codEst });
         }
 
