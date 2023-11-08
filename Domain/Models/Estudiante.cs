@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Models
             Calificacion = new HashSet<Calificacion>();
             DetallePago = new HashSet<DetallePago>();
             Matricula = new HashSet<Matricula>();
-            RegEstudianteMateria = new HashSet<RegEstudianteMateria>();
+            Registro = new HashSet<Registro>();
         }
 
         public string CodEstudiante { get; set; }
@@ -26,6 +26,6 @@ namespace EduServer_Plataform.Models
         public virtual ICollection<Calificacion> Calificacion { get; set; }
         public virtual ICollection<DetallePago> DetallePago { get; set; }
         public virtual ICollection<Matricula> Matricula { get; set; }
-        public virtual ICollection<RegEstudianteMateria> RegEstudianteMateria { get; set; }
+        public virtual ICollection<Registro> Registro { get; set; }
     }
 }

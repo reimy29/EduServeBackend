@@ -1,10 +1,10 @@
 ﻿using MediatR;
-using EduServer_Plataform.Infrastructure.Security.Rol;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
-using EduServer_Plataform.Infrastructure.Security.RolUsuario;
 using Microsoft.AspNetCore.Authorization;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Rol;
 
 namespace EduServer_Plataform.Controllers
 {

@@ -4,10 +4,11 @@
     {
         public Guid IdCalificacion { get; set; }
         public Guid? IdMateria { get; set; }
-        public Guid? IdNota { get; set; }
+        public Guid? IdActividad { get; set; }
         public string CodEstudiante { get; set; }
         public string CodDocente { get; set; }
         public string Descripcion { get; set; }
-        public string Inscrito { get; set; }
+        public bool? Inscrito { get; set; }
+        public int? Nota { get; set; }
     }
 }

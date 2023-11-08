@@ -3,7 +3,7 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.EstudianteMateria;
 using MediatR;
 
-namespace EduServer_Plataform.Application.Handlers.Command.RegEstudianteMateria
+namespace EduServer_Plataform.Application.Handlers.Command.EstudianteMateria
 {
     public class CreateEstudianteMateriaHandler : IRequestHandler<CreateEstudianteMateria, int>
     {
@@ -18,9 +18,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.RegEstudianteMateria
         {
             var estudianteMateria = new RegEstudianteMateriaDTO
             {
-                CodEstudiante=request.CodEstudiante,
-                IdMateria=request.IdMateria,
-                IdRegDocMat=request.IdRegDocMat
+                CodEstudiante = request.CodEstudiante,
+                IdMateria = request.IdMateria,
+                IdRegDocMat = request.IdRegDocMat
             };
 
             var resultado = await _estudiantemateriarepository.RegisterEstudianteMateria(estudianteMateria);

@@ -23,15 +23,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPost()]
         public async Task<ActionResult<int>> CreateCategoria(CreateCategoria data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -39,15 +30,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPut("{cod}")]
         public async Task<ActionResult<int>> UpdateCategoria(UpdateCategoria data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -56,15 +38,6 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{cod}")]
         public async Task<ActionResult<int>> DeleteCategoria(Guid id, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(new DeleteCategoria { idCategoria = id });
         }
     }

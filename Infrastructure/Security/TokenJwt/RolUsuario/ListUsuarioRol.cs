@@ -4,7 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.RolUsuario
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario
 {
     public class ListUsuarioRol
     {

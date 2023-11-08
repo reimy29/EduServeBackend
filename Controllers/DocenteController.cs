@@ -36,15 +36,6 @@ namespace EduServer_Plataform.Controllers
         [HttpPut()]
         public async Task<ActionResult<int>> UpdateDocente(UpdateDocente data, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(data);
         }
 
@@ -53,15 +44,6 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{cod}")]
         public async Task<ActionResult<int>> DeleteDocente(string cod, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(new DeleteDocente { CodDocente = cod});
         }
     }

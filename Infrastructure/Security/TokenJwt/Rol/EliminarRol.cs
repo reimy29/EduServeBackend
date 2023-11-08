@@ -4,7 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.Rol
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Rol
 {
     public class EliminarRol
     {
@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Rol
             }
         }
 
-        public class Manejador : IRequestHandler<Eliminar,Unit>
+        public class Manejador : IRequestHandler<Eliminar, Unit>
         {
             private readonly RoleManager<IdentityRole> _rolManager;
             public Manejador(RoleManager<IdentityRole> rolManager)

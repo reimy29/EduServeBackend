@@ -4,7 +4,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace EduServer_Plataform.Infrastructure.Security.Rol
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Rol
 {
     public class ListadoRol
     {
@@ -20,7 +20,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Rol
                 _context = gimnasioContext;
             }
 
-            public Task<List<IdentityRole>>Handle(lista request, CancellationToken cancellationToken)
+            public Task<List<IdentityRole>> Handle(lista request, CancellationToken cancellationToken)
             {
                 var roles = _context.Roles.ToListAsync();
                 return roles;

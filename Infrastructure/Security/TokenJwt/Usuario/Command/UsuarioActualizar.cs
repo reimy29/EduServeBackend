@@ -1,15 +1,15 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Infrastructure.Security.Contrato;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.Usuario.Command
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
 {
     public class UsuarioActualizar
     {
@@ -74,7 +74,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Usuario.Command
                     };
                 }
 
-                throw new HandlerException(HttpStatusCode.BadRequest, new {message = "No se logro actualizar el usuario, Verifique nuevamente los datos ingresados", response = false });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro actualizar el usuario, Verifique nuevamente los datos ingresados", response = false });
             }
         }
     }

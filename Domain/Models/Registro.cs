@@ -5,15 +5,16 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
-    public partial class RegEstudianteMateria
+    public partial class Registro
     {
-        public Guid IdRegEstMateria { get; set; }
+        public Guid IdRegistro { get; set; }
+        public string CodDocente { get; set; }
         public string CodEstudiante { get; set; }
-        public Guid? IdMateria { get; set; }
-        public Guid? IdRegDocMat { get; set; }
+        public Guid IdMateria { get; set; }
+        public DateTime FechaRegistro { get; set; }
 
+        public virtual Docente CodDocenteNavigation { get; set; }
         public virtual Estudiante CodEstudianteNavigation { get; set; }
         public virtual Materia IdMateriaNavigation { get; set; }
-        public virtual RegDocenteMateria IdRegDocMatNavigation { get; set; }
     }
 }

@@ -5,17 +5,16 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
-    public partial class Nota
+    public partial class Actividad
     {
-        public Nota()
+        public Actividad()
         {
             Calificacion = new HashSet<Calificacion>();
         }
 
-        public Guid IdNota { get; set; }
-        public int? ExamenFinal { get; set; }
-        public int? PrimerExamen { get; set; }
-        public int? Total { get; set; }
+        public Guid IdActividad { get; set; }
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
 
         public virtual ICollection<Calificacion> Calificacion { get; set; }
     }

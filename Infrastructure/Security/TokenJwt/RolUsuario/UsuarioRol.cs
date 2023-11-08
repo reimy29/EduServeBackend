@@ -5,7 +5,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.RolUsuario
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario
 {
     public class UsuarioRol
     {
@@ -25,7 +25,7 @@ namespace EduServer_Plataform.Infrastructure.Security.RolUsuario
             }
         }
 
-        public class Manejador : IRequestHandler<AddROl,Unit>
+        public class Manejador : IRequestHandler<AddROl, Unit>
         {
             private readonly UserManager<IdentityUser> _userManager;
             private readonly RoleManager<IdentityRole> _rolManager;

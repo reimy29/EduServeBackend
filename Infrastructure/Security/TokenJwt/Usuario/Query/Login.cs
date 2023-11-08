@@ -1,15 +1,15 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
-using EduServer_Plataform.Infrastructure.Security.Contrato;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.Usuario.Query
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
 {
     public class Login
     {
@@ -52,7 +52,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Usuario.Query
 
                 if (usuario == null)
                 {
-                    throw new HandlerException(HttpStatusCode.NotFound,new {info= "No se encontró el usuario", response = false });
+                    throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontró el usuario", response = false });
                 }
                 var resultado = await _signInManager.CheckPasswordSignInAsync(usuario, request.Password, false);
 
@@ -63,7 +63,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Usuario.Query
                 {
                     return new UsuarioDto
                     {
-                        id= usuario.Id,
+                        id = usuario.Id,
                         Token = _jwtGen.Creartoken(usuario, listaRoles.ToList()),
                         Username = usuario.UserName,
                         response = true

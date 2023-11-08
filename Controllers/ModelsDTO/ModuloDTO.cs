@@ -1,9 +1,9 @@
 ﻿namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class FechaDTO
+    public class ModuloDTO
     {
         public Guid IdFecha { get; set; }
-        public string Modulo { get; set; }
+        public string Mes { get; set; }
         public string Semestre { get; set; }
         public string Anio { get; set; }
     }

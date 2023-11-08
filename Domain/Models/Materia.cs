@@ -13,19 +13,21 @@ namespace EduServer_Plataform.Models
             Calificacion = new HashSet<Calificacion>();
             DetallePago = new HashSet<DetallePago>();
             Programa = new HashSet<Programa>();
-            RegDocenteMateria = new HashSet<RegDocenteMateria>();
-            RegEstudianteMateria = new HashSet<RegEstudianteMateria>();
+            Registro = new HashSet<Registro>();
         }
 
         public Guid IdMateria { get; set; }
         public string Codigo { get; set; }
         public string Nombre { get; set; }
+        public Guid? IdModulo { get; set; }
+        public Guid? IdGrupo { get; set; }
 
+        public virtual Grupo IdGrupoNavigation { get; set; }
+        public virtual Modulo IdModuloNavigation { get; set; }
         public virtual ICollection<AsistenciaEstudiante> AsistenciaEstudiante { get; set; }
         public virtual ICollection<Calificacion> Calificacion { get; set; }
         public virtual ICollection<DetallePago> DetallePago { get; set; }
         public virtual ICollection<Programa> Programa { get; set; }
-        public virtual ICollection<RegDocenteMateria> RegDocenteMateria { get; set; }
-        public virtual ICollection<RegEstudianteMateria> RegEstudianteMateria { get; set; }
+        public virtual ICollection<Registro> Registro { get; set; }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Security.Usuario.Command;
-using EduServer_Plataform.Infrastructure.Security.Usuario.Query;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

@@ -2,7 +2,7 @@
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
-namespace EduServer_Plataform.Application.Handlers.Command.RegDocenteMateria
+namespace EduServer_Plataform.Application.Handlers.Command.DocenteMateria
 {
     public class UpdateDocenteMateriaHandler : IRequestHandler<UpdateDocenteMateria, int>
     {

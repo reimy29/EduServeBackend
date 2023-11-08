@@ -1,15 +1,15 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Infrastructure.Security.Contrato;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.Usuario.Command
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
 {
     public class Register
     {
@@ -51,7 +51,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Usuario.Command
                 var existeUsername = await _context.Users.Where(u => u.UserName == request.Username).AnyAsync();
                 if (existeUsername)
                 {
-                    throw new HandlerException(HttpStatusCode.NotFound, new { info = "El Nombre de usuario ya existe", response = false});
+                    throw new HandlerException(HttpStatusCode.NotFound, new { info = "El Nombre de usuario ya existe", response = false });
                 }
 
                 var usuario = new IdentityUser
@@ -60,7 +60,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Usuario.Command
                 };
 
                 var resultado = await _userManager.CreateAsync(usuario, request.Password);
-                
+
                 if (resultado.Succeeded)
                 {
                     return new UsuarioDto
@@ -72,7 +72,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Usuario.Command
                     };
                 }
 
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo agregar el nuevo usuario, verifique los datos enviados", response= false });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo agregar el nuevo usuario, verifique los datos enviados", response = false });
             }
         }
     }

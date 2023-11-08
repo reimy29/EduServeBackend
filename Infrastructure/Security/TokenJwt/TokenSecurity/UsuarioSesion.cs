@@ -1,7 +1,7 @@
-﻿using EduServer_Plataform.Infrastructure.Security.Contrato;
+﻿using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Security.Claims;
 
-namespace EduServer_Plataform.Infrastructure.Security.TokenSecurity
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.TokenSecurity
 {
     public class UsuarioSesion : IUserSesion
     {

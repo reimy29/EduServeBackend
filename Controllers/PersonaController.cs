@@ -29,15 +29,6 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeletePersona(Guid id, CancellationToken token)
         {
-            try
-            {
-                token.ThrowIfCancellationRequested();
-                await Task.Delay(5000, token);
-            }
-            catch (Exception ex) when (ex is TaskCanceledException)
-            {
-                return BadRequest();
-            }
             return await Mediator.Send(new DeletePersona { IdPersona = id }, token);
         }
     }

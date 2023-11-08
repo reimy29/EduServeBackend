@@ -1,12 +1,12 @@
-﻿using EduServer_Plataform.Infrastructure.Security.Contrato;
-using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+﻿using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace EduServer_Plataform.Infrastructure.Security.TokenSecurity
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.TokenSecurity
 {
     public class JwtGenerator : IJWTGenerator
     {
@@ -17,11 +17,11 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenSecurity
                 new Claim(JwtRegisteredClaimNames.NameId, user.UserName)
             };
 
-            if(roles != null)
+            if (roles != null)
             {
-                foreach(var role in roles)
+                foreach (var role in roles)
                 {
-                    claims.Add(new Claim(ClaimTypes.Role,role));
+                    claims.Add(new Claim(ClaimTypes.Role, role));
                 }
             }
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("Mi palabra secreta"));

@@ -1,11 +1,11 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Security.Contrato;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 
 
-namespace EduServer_Plataform.Infrastructure.Security.Usuario.Query
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
 {
     public class UsuarioActual
     {

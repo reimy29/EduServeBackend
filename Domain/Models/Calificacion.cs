@@ -9,15 +9,16 @@ namespace EduServer_Plataform.Models
     {
         public Guid IdCalificacion { get; set; }
         public Guid? IdMateria { get; set; }
-        public Guid? IdNota { get; set; }
+        public Guid? IdActividad { get; set; }
         public string CodEstudiante { get; set; }
         public string CodDocente { get; set; }
         public string Descripcion { get; set; }
-        public string Inscrito { get; set; }
+        public bool? Inscrito { get; set; }
+        public int? Nota { get; set; }
 
         public virtual Docente CodDocenteNavigation { get; set; }
         public virtual Estudiante CodEstudianteNavigation { get; set; }
+        public virtual Actividad IdActividadNavigation { get; set; }
         public virtual Materia IdMateriaNavigation { get; set; }
-        public virtual Nota IdNotaNavigation { get; set; }
     }
 }

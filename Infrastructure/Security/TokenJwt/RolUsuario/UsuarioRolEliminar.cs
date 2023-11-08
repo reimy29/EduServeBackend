@@ -5,7 +5,7 @@ using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.Net;
 
-namespace EduServer_Plataform.Infrastructure.Security.RolUsuario
+namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario
 {
     public class UsuarioRolEliminar
     {
@@ -58,7 +58,7 @@ namespace EduServer_Plataform.Infrastructure.Security.RolUsuario
                 {
                     return Unit.Value;
                 }
-                
+
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se ha logrado eliminar el rol, intente nuevamente" });
 
             }

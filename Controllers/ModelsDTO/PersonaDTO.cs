@@ -13,6 +13,6 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public string Departamento { get; set; }
         public string Sexo { get; set; }
         public DateTime? AnioAdmision { get; set; }
-        public string? Usuario { get; set; }
+        public string Usuarioid { get; set; }
     }
 }
