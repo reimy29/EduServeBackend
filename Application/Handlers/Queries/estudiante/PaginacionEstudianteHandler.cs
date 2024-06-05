@@ -23,7 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                 { "NombreEstudiante", request.nombreCompleto }
             };
 
-            return await _paginacion.GetPaginacion(storeProcedure, request.NumeroPagina, request.CantidadElemento, parametros, ordenar,cancellationToken);
+            return await _paginacion.GetPaginacion(storeProcedure, request.NumeroPagina, request.CantidadElemento, parametros, ordenar, cancellationToken);
 
         }
     }

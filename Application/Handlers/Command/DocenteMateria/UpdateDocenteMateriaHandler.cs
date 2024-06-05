@@ -1,10 +1,12 @@
 ﻿using EduServer_Plataform.Application.Services.Command.DocenteMateria;
+using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using System.Net;
 
-namespace EduServer_Plataform.Application.Handlers.Command.DocenteMateria
+namespace EduServer_Plataform.Application.Handlers.Command.docenteMateria
 {
-    public class UpdateDocenteMateriaHandler : IRequestHandler<UpdateDocenteMateria, int>
+    public class UpdateDocenteMateriaHandler : IRequestHandler<UpdateDocenteMateria,int>
     {
         private readonly eduserverContext _context;
 
@@ -15,15 +17,20 @@ namespace EduServer_Plataform.Application.Handlers.Command.DocenteMateria
 
         public async Task<int> Handle(UpdateDocenteMateria request, CancellationToken cancellationToken)
         {
-            var regDocenteMateria = await _context.RegDocenteMateria.FindAsync(request.IdRegDocenteMateria);
-            if (regDocenteMateria == null)
+            var registroDocenteMateria = await _context.DocenteMateria.FindAsync(request.IdDocenteMateria);
+            if (registroDocenteMateria == null)
             {
-                throw new Exception("El registro no se encontró");
+                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No existe informacion sobre esta asignacion del docente a la materia" });
             }
 
-            regDocenteMateria.CodDocente = request.CodDocente ?? regDocenteMateria.CodDocente;
-            regDocenteMateria.IdFecha = request.IdFecha ?? regDocenteMateria.IdFecha;
-            regDocenteMateria.IdMateria = request.IdMateria ?? regDocenteMateria.IdMateria;
+            registroDocenteMateria.CodDocente = request.CodDocente ?? registroDocenteMateria.CodDocente;
+            registroDocenteMateria.CuentaZoom = request.CuentaZoom ?? registroDocenteMateria.CuentaZoom;
+            registroDocenteMateria.Contraseña = request.Contraseña ?? registroDocenteMateria.Contraseña;
+            registroDocenteMateria.HoraInicio = request.HoraInicio ?? registroDocenteMateria.HoraInicio;
+            registroDocenteMateria.HoraFin = request.HoraFin ?? registroDocenteMateria.HoraFin;
+            registroDocenteMateria.IdGrupo = request.IdGrupo ?? registroDocenteMateria.IdGrupo;
+            registroDocenteMateria.IdMateria = request.IdMateria ?? registroDocenteMateria.IdMateria;
+            registroDocenteMateria.IdPersonalApoyo = request.IdPersonalApoyo ?? registroDocenteMateria.IdPersonalApoyo;
 
             var response = await _context.SaveChangesAsync();
 
@@ -31,7 +38,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.DocenteMateria
             {
                 return response;
             }
-            throw new Exception("No se ha logrado actualizar los datos");
+            throw new HandlerException(HttpStatusCode.FailedDependency, new { message = "La solicitud es invalida debido a un error inesperado" });
         }
     }
 }

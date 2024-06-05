@@ -1,12 +1,11 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Application.Services.Queries.Categoria;
-using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.categoria
 {
-    public class GetCategoriaHandler:IRequestHandler<GetCategoria, List<object>>
+    public class GetCategoriaHandler : IRequestHandler<GetCategoria, List<object>>
     {
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
@@ -17,10 +16,10 @@ namespace EduServer_Plataform.Application.Handlers.Queries.categoria
             _mapper = mapper;
         }
 
-        public async Task<List<object>> Handle(GetCategoria request, CancellationToken cancellationToken)
+        public Task<List<object>> Handle(GetCategoria request, CancellationToken cancellationToken)
         {
-            var nombresDeCategorias = _mapper.Map<List<object>>( from p in _context.Categoria select new { p.IdCategoria, p.Nombre });
-            return nombresDeCategorias;
+            var nombresDeCategorias = _mapper.Map<List<object>>(from p in _context.Categoria select new { p.IdCategoria, p.Nombre });
+            return Task.FromResult(nombresDeCategorias);
         }
     }
 }

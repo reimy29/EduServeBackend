@@ -1,23 +1,20 @@
 using EduServer_Plataform.Application.Services.Command.Persona;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Categoria;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteMateria;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.EstudianteMateria;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Fecha;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pago;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaMateria;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia;
 using EduServer_Plataform.Infrastructure.Helpers.Middleware;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Infrastructure.Security.TokenJwt;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.TokenSecurity;
-using EduServer_Plataform.Infrastructure.Security.Xss;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using MediatR;
@@ -28,9 +25,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Minio;
-using Minio.AspNetCore;
-using System.Net;
 using System.Reflection;
 using System.Text;
 
@@ -46,7 +40,7 @@ var resultado = configuration
 
 //configuracion extra para ejecutar ef core
 string? connection = resultado.GetConnectionString("Default");
-connection +=";trust server certificate=true";
+connection += ";trust server certificate=true";
 
 // Add services to the container.
 
@@ -82,10 +76,8 @@ builder.Services.AddScoped<IMateria, MateriaRepository>();
 builder.Services.AddScoped<IEstudiante, EstudianteRepository>();
 builder.Services.AddScoped<ITipo, TipoRepository>();
 builder.Services.AddScoped<IPrograma, ProgramaRepository>();
+builder.Services.AddScoped<IProgramaMateria, ProgramaMateriaRepository>();
 builder.Services.AddScoped<IPaginacion, PaginacionRepository>();
-builder.Services.AddScoped<IDocenteMateria, DocenteMateriaRepository>();
-builder.Services.AddScoped<IFecha, FechaRepository>();
-builder.Services.AddScoped<IEstudianteMateria, EstudianteMateriaRepository>();
 builder.Services.AddScoped<IPago, PagoRepository>();
 
 
@@ -172,16 +164,16 @@ builder.Services.Configure<IdentityOptions>(options =>
 });
 
 //inyeccion de identity core
-var user = builder.Services.AddIdentityCore<IdentityUser>();
+var user = builder.Services.AddIdentityCore<UserValidate>();
 var identityBuilder = new IdentityBuilder(user.UserType, user.Services);
 //IDENTITY ROLES
 identityBuilder.AddRoles<IdentityRole>();
 identityBuilder
-        .AddClaimsPrincipalFactory<UserClaimsPrincipalFactory<IdentityUser, IdentityRole>>();
+        .AddClaimsPrincipalFactory<UserClaimsPrincipalFactory<UserValidate, IdentityRole>>();
 
 
 identityBuilder.AddEntityFrameworkStores<eduserverContext>();
-identityBuilder.AddSignInManager<SignInManager<IdentityUser>>();
+identityBuilder.AddSignInManager<SignInManager<UserValidate>>();
 
 
 builder.Services.TryAddSingleton<ISystemClock, SystemClock>();
@@ -296,12 +288,13 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.UseMiddleware<HandlerErrorMiddleware>();
     app.UseSwagger();
     app.UseSwaggerUI();
     app.UseCors("corsApp");
     //app.UseForwardedHeaders();
-    //app.UseAuthentication();
-    //app.UseAuthorization();
+    app.UseAuthentication();
+    app.UseAuthorization();
 
 }
 
@@ -312,7 +305,7 @@ app.UseMiddleware<HandlerErrorMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
 //app.UseHttpsRedirection();
-//app.UseAuthentication();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

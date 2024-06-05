@@ -26,7 +26,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso de numero telefonico es obligatorio").NotEqual(0).WithMessage("Ingrese un numero telefonico valido");
                 RuleFor(x => x.Correo).NotEmpty().WithMessage("No se puede enviar el campo vacio")
                     .EmailAddress().WithMessage("Ingrese un correo valido");
-                RuleFor(x => x.Ci).Matches( @"^\d{5,10}([ -]\d[A-Z])?$").WithMessage("Ingrese una identificacion valida");
+                RuleFor(x => x.Ci).Matches(@"^\d{5,10}([ -]\d[A-Z])?$").WithMessage("Ingrese una identificacion valida");
                 RuleFor(x => x.FechaNacimiento).NotEmpty().WithMessage("Campo Obligatorio")
                      .Must(fecha => DateTime.Today.Subtract(fecha).TotalDays / 365.25 >= 13).WithMessage("Debes tener al menos 13 años");
                 RuleFor(x => x.Departamento).NotEmpty();
@@ -51,7 +51,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 Departamento = request.Departamento,
                 Sexo = request.Sexo,
                 AnioAdmision = request.AnioAdmision,
-                Usuario = request.Usuario
+                Usuarioid = request.Usuario
             };
 
             var resultado = await _personarepository.RegisterPersona(persona, cancellationToken);
@@ -60,7 +60,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             {
                 return resultado;
             }
-            throw new HandlerException(HttpStatusCode.BadRequest,new { message = "No se guardaron los datos de la persona, verifique que los datos enviados sean validos" });
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de la persona, verifique que los datos enviados sean validos" });
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Materia;
+using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.materia
 {
@@ -21,7 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.materia
 
             if (materia == null)
             {
-                throw new Exception("No se encontro la materia seleccionada");
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontro la materia seleccionada, verifique que sea correcto" });
             }
 
             _context.Remove(materia);
@@ -33,7 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.materia
                 return resultado;
             }
 
-            throw new Exception("No se pudo eliminar la materia requerida");
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo eliminar la materia requerida" });
         }
     }
 }

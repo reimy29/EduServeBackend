@@ -16,7 +16,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
         }
 
 
-        public async Task<int> RegisterEstudiante(EstudianteDTO param)
+        public async Task<string> RegisterEstudiante(EstudianteDTO param)
         {
             var storeProcedure = "proc_reg_estudiante";
             try
@@ -32,11 +32,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
 
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return resultado.ToString();
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el Estudiante", error = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el Estudiante", error = e.Message });
             }
         }
 

@@ -6,7 +6,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.persona
 {
-    public class UpdatePersonaHandler:IRequestHandler<UpdatePersona,int>
+    public class UpdatePersonaHandler : IRequestHandler<UpdatePersona, int>
     {
         private readonly eduserverContext _context;
 
@@ -25,12 +25,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
             persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
             persona.Celular = request.Celular ?? persona.Celular;
-            persona.Correo = request.Correo?? persona.Correo;
-            persona.Ci = request.Ci?? persona.Ci;
+            persona.Correo = request.Correo ?? persona.Correo;
+            persona.Ci = request.Ci ?? persona.Ci;
             persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;
             persona.Departamento = request.Departamento ?? persona.Departamento;
-            persona.Sexo = request.Sexo?? persona.Sexo;
-            persona.AnioAdmision= request.AnioAdmision ?? persona.AnioAdmision;
+            persona.Sexo = request.Sexo ?? persona.Sexo;
+            persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
 
             var response = await _context.SaveChangesAsync();
 

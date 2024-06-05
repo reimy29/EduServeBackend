@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Categoria
 {
-    public class UpdateCategoria: IRequest<int>
+    public class UpdateCategoria : IRequest<int>
     {
         public Guid IdCategoria { get; set; }
         public string Descripcion { get; set; }

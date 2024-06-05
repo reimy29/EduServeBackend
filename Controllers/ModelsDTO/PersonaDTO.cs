@@ -1,6 +1,4 @@
-﻿using EduServer_Plataform.Models;
-
-namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿namespace EduServer_Plataform.Controllers.ModelsDTO
 {
     public class PersonaDTO
     {
@@ -13,6 +11,6 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public string Departamento { get; set; }
         public string Sexo { get; set; }
         public DateTime? AnioAdmision { get; set; }
-        public string Usuarioid { get; set; }
+        public string? Usuarioid { get; set; }
     }
 }

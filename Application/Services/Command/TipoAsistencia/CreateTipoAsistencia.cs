@@ -1,9 +1,8 @@
-﻿using EduServer_Plataform.Controllers.ModelsDTO;
-using MediatR;
+﻿using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.TipoAsistencia
 {
-    public class CreateTipoAsistencia:IRequest<int>
+    public class CreateTipoAsistencia : IRequest<int>
     {
         public string Descripcion { get; set; }
     }

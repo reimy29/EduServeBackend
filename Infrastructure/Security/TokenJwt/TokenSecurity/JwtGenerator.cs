@@ -1,4 +1,4 @@
-﻿using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+﻿using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
@@ -10,7 +10,7 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.TokenSecurity
 {
     public class JwtGenerator : IJWTGenerator
     {
-        public string Creartoken(IdentityUser user, List<string>? roles)
+        public string Creartoken(UserValidate user, List<string>? roles)
         {
             var claims = new List<Claim>
             {
@@ -28,11 +28,13 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.TokenSecurity
 
             var credential = new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature);
 
+            var fecha = DateTime.MinValue;
 
             var jwtDescription = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.Now.AddMonths(3),
+                Expires = DateTime.Now.AddMinutes(30),
+                NotBefore = DateTime.Now,
                 SigningCredentials = credential
             };
 

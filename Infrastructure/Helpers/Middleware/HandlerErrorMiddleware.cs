@@ -1,6 +1,4 @@
-﻿using EduServer_Plataform.Infrastructure.Helpers;
-using Microsoft.AspNetCore.Http;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
@@ -16,26 +14,26 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
             _logger = logger;
         }
 
-        public async Task Invoke(HttpContext context)   
+        public async Task Invoke(HttpContext context)
         {
             try
             {
                 await _next(context);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                await HandlerExceptionAsync(context,ex,_logger);
+                await HandlerExceptionAsync(context, ex, _logger);
             }
         }
 
         private async Task HandlerExceptionAsync(HttpContext context, Exception ex, ILogger<HandlerErrorMiddleware> logger)
         {
-            object ?errors = null;
+            object? errors = null;
 
             switch (ex)
             {
                 case HandlerException he:
-                    logger.LogError(ex,"Handler error");
+                    logger.LogError(ex, "Handler error");
                     errors = he.Errores;
                     context.Response.StatusCode = (int)he.Codigo;
                     break;
@@ -49,7 +47,7 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
             context.Response.ContentType = "application/json";
             if (errors != null)
             {
-                var resultado = JsonConvert.SerializeObject(new {errors });
+                var resultado = JsonConvert.SerializeObject(new { errors });
 
                 await context.Response.WriteAsync(resultado);
 

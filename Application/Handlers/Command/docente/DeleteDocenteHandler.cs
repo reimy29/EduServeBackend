@@ -7,7 +7,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.Docente
 {
-    public class DeleteDocenteHandler : IRequestHandler<DeleteDocente,int>
+    public class DeleteDocenteHandler : IRequestHandler<DeleteDocente, int>
     {
         private readonly eduserverContext _context;
 

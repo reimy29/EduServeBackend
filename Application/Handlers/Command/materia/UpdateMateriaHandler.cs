@@ -6,7 +6,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.materia
 {
-    public class UpdateMateriaHandler : IRequestHandler<UpdateMateria,int>
+    public class UpdateMateriaHandler : IRequestHandler<UpdateMateria, int>
     {
         private readonly eduserverContext _context;
 

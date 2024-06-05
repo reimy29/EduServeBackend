@@ -5,13 +5,13 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.materia
 {
-    public class GetMateriaHandler: IRequestHandler<GetMateria, List<MateriaDTO>>
+    public class GetMateriaHandler : IRequestHandler<GetMateria, List<MateriaDTO>>
     {
         private readonly eduserverContext _context;
 
         public GetMateriaHandler(eduserverContext context)
         {
-            _context = context;            
+            _context = context;
         }
 
         public Task<List<MateriaDTO>> Handle(GetMateria request, CancellationToken cancellationToken)

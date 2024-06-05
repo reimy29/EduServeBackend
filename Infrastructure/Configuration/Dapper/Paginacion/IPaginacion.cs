@@ -2,10 +2,10 @@
 {
     public interface IPaginacion
     {
-        Task<PaginacionModel> GetPaginacion(string procedure, 
+        Task<PaginacionModel> GetPaginacion(string procedure,
                                             int numPaginacion,
                                             int cantidadElemento,
-                                            IDictionary<string,object>filtro,
+                                            IDictionary<string, object> filtro,
                                             string ordenamiento, CancellationToken cancellationToken);
     }
 }

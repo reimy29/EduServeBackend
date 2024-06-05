@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Materia
 {
-    public class DeleteMateria:IRequest<int>
+    public class DeleteMateria : IRequest<int>
     {
         public int MateriaId { get; set; }
     }

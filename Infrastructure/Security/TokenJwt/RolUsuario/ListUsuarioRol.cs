@@ -1,5 +1,5 @@
-﻿using EduServer_Plataform.Infrastructure.Helpers;
-using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+﻿using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.Net;
@@ -16,10 +16,10 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario
 
         public class Manejador : IRequestHandler<Ejecutar, List<string>>
         {
-            private readonly UserManager<IdentityUser> _userManager;
+            private readonly UserManager<UserValidate> _userManager;
             private readonly RoleManager<IdentityRole> _rolManager;
 
-            public Manejador(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> rolManager)
+            public Manejador(UserManager<UserValidate> userManager, RoleManager<IdentityRole> rolManager)
             {
                 _userManager = userManager;
                 _rolManager = rolManager;

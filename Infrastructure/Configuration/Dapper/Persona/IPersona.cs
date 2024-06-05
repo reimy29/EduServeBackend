@@ -6,9 +6,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
     {
         Task<IEnumerable<PersonaDTO>> ObtenerPersonas();
 
-        Task<PersonaDTO> ObtenerPersonaId(long id);
+        Task<PersonaDTO> ObtenerPersonaId(Guid id);
 
-        Task<Guid> RegisterPersona(PersonaDTO data,CancellationToken cancellationtoken);
+        Task<Guid> RegisterPersona(PersonaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdatePersona(PersonaDTO param);
 

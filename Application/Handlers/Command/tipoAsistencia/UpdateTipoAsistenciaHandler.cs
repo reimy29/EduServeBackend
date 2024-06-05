@@ -6,7 +6,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
 {
-    public class UpdateTipoAsistenciaHandler:IRequestHandler<UpdateTipoAsistencia,int>
+    public class UpdateTipoAsistenciaHandler : IRequestHandler<UpdateTipoAsistencia, int>
     {
         private readonly eduserverContext _context;
 
@@ -20,10 +20,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
             var tipoAsistencia = await _context.Tipo.FindAsync(request.IdTipo);
             if (tipoAsistencia == null)
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { message = "El tipo de asistencia no existe"});
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "El tipo de asistencia no existe" });
             }
 
-            tipoAsistencia.Descripcion= request.Descripcion?? tipoAsistencia.Descripcion;
+            tipoAsistencia.Descripcion = request.Descripcion ?? tipoAsistencia.Descripcion;
 
             var response = await _context.SaveChangesAsync();
 

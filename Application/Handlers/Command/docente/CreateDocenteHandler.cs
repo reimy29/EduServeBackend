@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
         private readonly IDocente _docenterepository;
         private readonly eduserverContext _context;
 
-        public CreateDocenteHandler(IDocente docentereporitory,eduserverContext context)
+        public CreateDocenteHandler(IDocente docentereporitory, eduserverContext context)
         {
             _docenterepository = docentereporitory;
             _context = context;
@@ -28,11 +28,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
                 RuleFor(x => x.IdPersona).Cascade(CascadeMode.Stop).NotEmpty().WithMessage("El campo es obligatorio")
                     .Must(ValidarGuid)
                     .WithMessage("El identificador no es valido");
-                
+
             }
             private bool ValidarGuid(Guid IdPersona)
             {
-                if(IdPersona == Guid.Empty)
+                if (IdPersona == Guid.Empty)
                 {
                     return false;
                 }
@@ -46,9 +46,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
 
             var docente = new DocenteDTO
             {
-                CodDocente = "Doc-"+personaCi.Ci,
+                CodDocente = "Doc-" + personaCi.Ci,
                 Cv = request.Cv,
-                IdPersona=request.IdPersona
+                IdPersona = request.IdPersona
             };
 
             var resultado = await _docenterepository.Register(docente);

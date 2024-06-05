@@ -23,7 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.materia
                 { "NombreMateria", request.Nombre }
             };
 
-            return await _paginacion.GetPaginacion(storeProcedure,request.NumeroPagina,request.CantidadElemento,parametros,filtrado, cancellationToken);
+            return await _paginacion.GetPaginacion(storeProcedure, request.NumeroPagina, request.CantidadElemento, parametros, filtrado, cancellationToken);
 
         }
     }

@@ -7,5 +7,6 @@
         public Guid IdAsistencia { get; set; }
         public Guid? IdMateria { get; set; }
         public Guid? IdTipo { get; set; }
+        public DateTime FechaAsistencia { get; set; }
     }
 }

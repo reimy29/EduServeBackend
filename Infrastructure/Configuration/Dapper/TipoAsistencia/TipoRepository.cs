@@ -16,30 +16,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia
             _factoryConnection = factoryConnection;
         }
 
-
-        public async Task<IEnumerable<TipoDTO>> ObtenerTipo()
-        {
-            IEnumerable<TipoDTO>? tipoList = null;
-            var storeProcedure = "proc_obtener_tipoAsistencia";
-
-            try
-            {
-                var connection = _factoryConnection.GetConnection();
-                tipoList = await connection.QueryAsync<TipoDTO>(storeProcedure, null, commandType: CommandType.StoredProcedure);
-
-            }
-            catch (Exception e)
-            {
-                throw new Exception("Error", e);
-            }
-            finally
-            {
-                _factoryConnection.CloseConnection();
-            }
-
-            return tipoList;
-        }
-
         public async Task<int> RegisterTipo(TipoDTO param)
         {
             var storeProcedure = "proc_registro_tipoAsistencia";
@@ -58,7 +34,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el tipo de asistencia", error = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el tipo de asistencia", error = e.Message });
             }
         }
     }

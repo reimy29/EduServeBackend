@@ -3,7 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Queries.Categoria
 {
-    public class PaginationCategoria:IRequest<PaginacionModel>
+    public class PaginationCategoria : IRequest<PaginacionModel>
     {
         public string? NombreCompleto { get; set; }
         public int NumeroPagina { get; set; }

@@ -1,5 +1,4 @@
 ﻿using EduServer_Plataform.Infrastructure.Persistence;
-using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

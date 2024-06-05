@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
-using System.Linq;
 using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion
@@ -16,7 +15,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion
 
         public async Task<PaginacionModel> GetPaginacion(string procedure, int numPaginacion, int cantidadElemento, IDictionary<string, object> filtro, string ordenamiento, CancellationToken cancellationToken)
         {
-            PaginacionModel paginacionModel= new();
+            PaginacionModel paginacionModel = new();
             List<IDictionary<string, object>>? lista = null;
             int totalRecords = 0;
             int totalPaginas = 0;
@@ -26,13 +25,13 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion
                 var connection = _factoryConnection.GetConnection();
                 DynamicParameters parametros = new();
 
-                foreach(var item in filtro)
+                foreach (var item in filtro)
                 {
                     parametros.Add("@" + item.Key, item.Value);
                 }
-                parametros.Add("@NumeroPagina",numPaginacion);
-                parametros.Add("@CantidadElemento",cantidadElemento);
-                parametros.Add("@Ordenamiento",ordenamiento);
+                parametros.Add("@NumeroPagina", numPaginacion);
+                parametros.Add("@CantidadElemento", cantidadElemento);
+                parametros.Add("@Ordenamiento", ordenamiento);
 
 
                 //parametros de salida
@@ -40,15 +39,15 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion
                 parametros.Add("@TotalPaginas", totalPaginas, DbType.Int32, ParameterDirection.Output);
 
                 //
-                var result = await connection.QueryAsync(new CommandDefinition(procedure, parametros, commandType:CommandType.StoredProcedure,cancellationToken:cancellationToken));
+                var result = await connection.QueryAsync(new CommandDefinition(procedure, parametros, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
                 lista = result.Select(x => (IDictionary<string, object>)x).ToList();
                 paginacionModel.Data = lista;
                 paginacionModel.TotalRegistros = parametros.Get<int>("@TotalRegistro");
                 paginacionModel.NumeroPaginas = parametros.Get<int>("@TotalPaginas");
             }
-            catch(Exception e)
+            catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se ejecuto la paginacion", error = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se ejecuto la paginacion", error = e.Message });
             }
             finally
             {

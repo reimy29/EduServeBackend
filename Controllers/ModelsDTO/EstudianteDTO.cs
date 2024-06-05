@@ -1,6 +1,4 @@
-﻿using EduServer_Plataform.Models;
-
-namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿namespace EduServer_Plataform.Controllers.ModelsDTO
 {
     public class EstudianteDTO
     {

@@ -26,7 +26,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pago
             pago.MetodoPago = request.MetodoPago ?? pago.MetodoPago;
             pago.FechaPago = request?.FechaPago ?? pago.FechaPago;
             pago.Monto = request?.Monto ?? pago.Monto;
-            
+
 
             var response = await _context.SaveChangesAsync();
 

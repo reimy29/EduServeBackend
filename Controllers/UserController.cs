@@ -16,7 +16,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(parametro);
         }
 
-        //[Authorize(Roles = "ADM,SECT,DOC,EST")]
+        [Authorize(Roles = "ADM,SECT,DOC,EST")]
         [HttpPost("register")]
         public async Task<ActionResult<UsuarioDto>> Registro(Register.Ejecute parametros)
         {
@@ -31,7 +31,6 @@ namespace EduServer_Plataform.Controllers
         }
 
 
-        [Authorize(Roles = "ADM,SECT,DOC,EST")]
         [HttpPut()]
         public async Task<ActionResult<UsuarioDto>> ActualizarUsuario(UsuarioActualizar.UpdateUser parametro)
         {

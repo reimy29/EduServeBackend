@@ -18,24 +18,32 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
 
         public async Task<int> Handle(DeletePrograma request, CancellationToken cancellationToken)
         {
-            var programa = await _context
+            try
+            {
+                var programa = await _context
                     .Programa
                     .FindAsync(request.IdPrograma);
 
-            if (programa == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontro el programa seleccionado" });
+                if (programa == null)
+                {
+                    throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontro el programa seleccionado" });
+                }
+
+                _context.Remove(programa);
+
+                var resultado = await _context.SaveChangesAsync();
+
+                if (resultado > 0)
+                {
+                    return resultado;
+                }
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo eliminar el programa" });
             }
-
-            _context.Remove(programa);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
+            catch (Exception e)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { server = e });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo eliminar el programa" });
+            
         }
     }
 }

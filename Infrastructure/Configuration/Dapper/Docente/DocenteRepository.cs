@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
         {
             _factoryConnection = factoryConnection;
         }
-        
+
 
         public async Task<int> Register(DocenteDTO param)
         {
@@ -22,7 +22,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.ExecuteAsync(storeProcedure,new
+                var resultado = await connection.ExecuteAsync(storeProcedure, new
                 {
                     codDocente = param.CodDocente,
                     cv = param.Cv,
@@ -36,8 +36,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el docente", error = e });
-            } 
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el docente", error = e.Message });
+            }
         }
 
     }

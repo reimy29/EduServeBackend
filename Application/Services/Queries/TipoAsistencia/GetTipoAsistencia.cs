@@ -3,7 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Queries.TipoAsistencia
 {
-    public class GetTipoAsistencia:IRequest<IEnumerable<TipoDTO>>
+    public class GetTipoAsistencia : IRequest<List<object>>
     {
     }
 }

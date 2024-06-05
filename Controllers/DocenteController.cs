@@ -6,27 +6,27 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("teachers")]
+    [Route("teacher")]
     [ApiController]
     public class DocenteController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM,SECT,DOC")]
         [HttpGet("{name}")]
-        public async Task<ActionResult<List<object>>> GetDocenteName(string name, CancellationToken token)
+        public async Task<ActionResult<List<object>>> GetDocenteName(string name)
         {
-            return await Mediator.Send(new GetDocentebyName { nombreCompleto =  name});
+            return await Mediator.Send(new GetDocentebyName { nombreCompleto = name });
         }
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
-        public async Task<ActionResult<int>> CreateDocente(CreateDocente data, CancellationToken token)
+        public async Task<ActionResult<int>> CreateDocente(CreateDocente data)
         {
             return await Mediator.Send(data);
         }
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
-        public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data, CancellationToken token)
+        public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data)
         {
             return await Mediator.Send(data);
         }
@@ -34,7 +34,7 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPut()]
-        public async Task<ActionResult<int>> UpdateDocente(UpdateDocente data, CancellationToken token)
+        public async Task<ActionResult<int>> UpdateDocente(UpdateDocente data)
         {
             return await Mediator.Send(data);
         }
@@ -42,9 +42,9 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{cod}")]
-        public async Task<ActionResult<int>> DeleteDocente(string cod, CancellationToken token)
+        public async Task<ActionResult<int>> DeleteDocente(string cod)
         {
-            return await Mediator.Send(new DeleteDocente { CodDocente = cod});
+            return await Mediator.Send(new DeleteDocente { CodDocente = cod });
         }
     }
 }

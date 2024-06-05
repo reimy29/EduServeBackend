@@ -1,10 +1,10 @@
-﻿using EduServer_Plataform.Infrastructure.Security.TokenJwt;
+﻿using EduServer_Plataform.Domain.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato
 {
     public interface IJWTGenerator
     {
-        string Creartoken(IdentityUser user, List<string>? roles);
+        string Creartoken(UserValidate user, List<string>? roles);
     }
 }

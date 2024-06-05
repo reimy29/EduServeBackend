@@ -2,8 +2,8 @@
 
 namespace EduServer_Plataform.Application.Services.Command.DocenteMateria
 {
-    public class DeleteDocenteMateria:IRequest<Unit>
+    public class DeleteDocenteMateria : IRequest<int>
     {
-        public long IdRegDocenteMateria { get; set; }
+        public Guid IdDocenteMateria { get; set; }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Infrastructure.Security.TokenJwt;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
@@ -31,11 +31,11 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
         public class Handler : IRequestHandler<UpdateUser, UsuarioDto>
         {
             private readonly eduserverContext _context;
-            private readonly UserManager<IdentityUser> _userManager;
+            private readonly UserManager<UserValidate> _userManager;
             private readonly IJWTGenerator _jwtGenerator;
-            private IPasswordHasher<IdentityUser> _passwordhasher;
+            private IPasswordHasher<UserValidate> _passwordhasher;
 
-            public Handler(eduserverContext context, UserManager<IdentityUser> userManager, IJWTGenerator jwtGenerator, IPasswordHasher<IdentityUser> passwordhasher)
+            public Handler(eduserverContext context, UserManager<UserValidate> userManager, IJWTGenerator jwtGenerator, IPasswordHasher<UserValidate> passwordhasher)
             {
                 _context = context;
                 _userManager = userManager;
@@ -59,6 +59,8 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
                 }
 
                 usuarioIdent.PasswordHash = _passwordhasher.HashPassword(usuarioIdent, request.Password);
+                usuarioIdent.StartDate = DateTime.Now;
+                usuarioIdent.EndDate = DateTime.Now.AddMonths(3);
 
                 var userUpdate = await _userManager.UpdateAsync(usuarioIdent);
                 var listaRolUser = await _userManager.GetRolesAsync(usuarioIdent);
@@ -70,7 +72,8 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
                     {
                         Username = usuarioIdent.UserName,
                         Token = _jwtGenerator.Creartoken(usuarioIdent, listaRolUser.ToList()),
-                        response = true
+                        EndDate = usuarioIdent.EndDate,
+                        Response = true
                     };
                 }
 

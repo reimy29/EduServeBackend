@@ -1,23 +1,27 @@
-﻿using EduServer_Plataform.Application.Services.Queries.TipoAsistencia;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Queries.TipoAsistencia;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia;
+using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.tipoAsistencia
 {
-    public class GetTipoAsistenciaHandler : IRequestHandler<GetTipoAsistencia,IEnumerable<TipoDTO>>
+    public class GetTipoAsistenciaHandler : IRequestHandler<GetTipoAsistencia, List<object>>
     {
-        private readonly ITipo _tiporepository;
+        private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
 
-        public GetTipoAsistenciaHandler(ITipo tiporepository)
+        public GetTipoAsistenciaHandler(eduserverContext context,IMapper mapper)
         {
-            _tiporepository = tiporepository;
+            _context = context;
+            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<TipoDTO>> Handle(GetTipoAsistencia request, CancellationToken cancellationToken)
+        public Task<List<object>> Handle(GetTipoAsistencia request, CancellationToken cancellationToken)
         {
-            var resultado = await _tiporepository.ObtenerTipo();
-            return resultado.ToList();
+            var resultado = _mapper.Map<List<object>>(from t in _context.Tipo select new { t.IdTipo, t.Descripcion });
+            return Task.FromResult(resultado);
         }
     }
 }

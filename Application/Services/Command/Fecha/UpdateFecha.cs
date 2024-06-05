@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Fecha
 {
-    public class UpdateFecha:IRequest<int>
+    public class UpdateFecha : IRequest<int>
     {
         public int IdFecha { get; set; }
         public string? modulo { get; set; }

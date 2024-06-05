@@ -7,7 +7,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.categoria
 {
-    public class DeleteCategoriaHandler:IRequestHandler<DeleteCategoria,int>
+    public class DeleteCategoriaHandler : IRequestHandler<DeleteCategoria, int>
     {
         private readonly eduserverContext _context;
 
@@ -36,7 +36,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.categoria
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No existe informacion de esta categoria" });
             }
 
-            _context.Remove(categoria.IdCategoria);
+            _context.Remove(categoria);
 
             var resultado = await _context.SaveChangesAsync();
 

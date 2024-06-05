@@ -22,23 +22,22 @@ namespace EduServer_Plataform.Application.Handlers.Queries.Docente
         {
             var query =
                     from doc in _context.Docente
-                    join per in _context.Persona on doc.IdPersona equals per.IdPersona into gj
-                    from subpet in gj.DefaultIfEmpty()
-                    where subpet.NombreCompleto.Contains(request.nombreCompleto)
+                    join per in _context.Persona on doc.IdPersona equals per.IdPersona 
+                    where per.NombreCompleto.Contains(request.nombreCompleto)
                     select new
                     {
                         codDocente = doc.CodDocente,
-                        Nombre = subpet.NombreCompleto ?? string.Empty,
-                        subpet.Ci,
-                        subpet.FechaNacimiento,
-                        subpet.Sexo,
-                        subpet.AnioAdmision,
-                        subpet.Celular
+                        Nombre = per.NombreCompleto ?? string.Empty,
+                        per.Ci,
+                        per.FechaNacimiento,
+                        per.Sexo,
+                        per.AnioAdmision,
+                        per.Celular
                     };
 
 
 
-            var result = await query.Cast<object>().ToListAsync();
+            var result = await query.Cast<object>().ToListAsync(cancellationToken: cancellationToken);
             return result;
         }
     }

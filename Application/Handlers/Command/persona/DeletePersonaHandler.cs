@@ -6,7 +6,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.persona
 {
-    public class DeletePersonaHandler : IRequestHandler<DeletePersona,int>
+    public class DeletePersonaHandler : IRequestHandler<DeletePersona, int>
     {
         private readonly eduserverContext _context;
 
@@ -24,7 +24,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
             if (persona == null)
             {
-                throw new HandlerException(HttpStatusCode.NotFound,new { info = "No se encontro la persona seleccionada" });
+                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro la persona seleccionada" });
             }
 
             _context.Remove(persona);
@@ -36,7 +36,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 return resultado;
             }
 
-            throw new HandlerException(HttpStatusCode.BadRequest,new { message = "No se logro eliminar los datos de la persona" });
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos de la persona" });
         }
     }
 }

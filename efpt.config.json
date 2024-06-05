@@ -16,67 +16,7 @@
    "T4TemplatePath": null,
    "Tables": [
       {
-         "Name": "[dbo].[actividad]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[asistenciaEstudiante]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[calificacion]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[categoria]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[detallePago]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[docente]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[estudiante]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[grupo]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[materia]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[matricula]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[modulo]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[pago]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[persona]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[programa]",
-         "ObjectType": 0
-      },
-      {
          "Name": "[dbo].[registro]",
-         "ObjectType": 0
-      },
-      {
-         "Name": "[dbo].[tipo]",
          "ObjectType": 0
       }
    ],

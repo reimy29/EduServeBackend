@@ -42,8 +42,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Application\Services\Queries\Programa\" />
+    <Folder Include="Infrastructure\Configuration\Dapper\DocenteMateria\" />
     <Folder Include="Infrastructure\Helpers\" />
+    <Folder Include="Infrastructure\Persistence\Migrations\" />
   </ItemGroup>
 
 </Project>

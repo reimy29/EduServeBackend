@@ -1,0 +1,12 @@
+﻿using MediatR;
+
+namespace EduServer_Plataform.Application.Services.Command.Actividad
+{
+    public class CreateActividad : IRequest<object>
+    {
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
+        public int Nota { get; set; }
+        public float Ponderacion { get; set; }
+    }
+}

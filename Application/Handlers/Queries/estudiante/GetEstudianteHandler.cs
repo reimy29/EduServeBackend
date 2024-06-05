@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
 
         public GetEstudianteHandler(eduserverContext context, IMapper mapper)
         {
-            _context= context;
+            _context = context;
             _mapper = mapper;
         }
 

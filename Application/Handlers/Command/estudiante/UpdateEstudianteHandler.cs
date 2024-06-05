@@ -7,7 +7,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 {
-    public class UpdateEstudianteHandler:IRequestHandler<UpdateEstudiante,int>
+    public class UpdateEstudianteHandler : IRequestHandler<UpdateEstudiante, int>
     {
         private readonly eduserverContext _context;
 
@@ -35,7 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
             }
 
             estudiante.IdPersona = request.IdPersona ?? estudiante.IdPersona;
-            estudiante.IdPrograma = request.IdPrograma?? estudiante.IdPrograma;
+            estudiante.IdPrograma = request.IdPrograma ?? estudiante.IdPrograma;
 
             var response = await _context.SaveChangesAsync();
 

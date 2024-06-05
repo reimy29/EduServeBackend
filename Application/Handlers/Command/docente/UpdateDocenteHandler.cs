@@ -7,7 +7,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.Docente
 {
-    public class UpdateDocenteHandler:IRequestHandler<UpdateDocente,int>
+    public class UpdateDocenteHandler : IRequestHandler<UpdateDocente, int>
     {
         private readonly eduserverContext _context;
 

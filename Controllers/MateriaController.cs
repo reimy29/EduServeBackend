@@ -1,7 +1,6 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Materia;
 using EduServer_Plataform.Application.Services.Queries.Materia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -36,7 +35,7 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeleteMatter(int id, CancellationToken token)
         {
-            return await Mediator.Send(new DeleteMateria{ MateriaId = id });
+            return await Mediator.Send(new DeleteMateria { MateriaId = id });
         }
     }
 }

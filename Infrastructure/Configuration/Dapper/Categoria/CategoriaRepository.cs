@@ -36,7 +36,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Categoria
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo la categoria", error = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo la categoria", error = e.Message });
             }
         }
     }

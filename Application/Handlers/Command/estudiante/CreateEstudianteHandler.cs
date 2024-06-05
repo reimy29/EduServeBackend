@@ -1,23 +1,25 @@
-﻿using EduServer_Plataform.Application.Services.Command.Estudiante;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.Estudiante;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 {
-    public class CreateEstudianteHandler : IRequestHandler<CreateEstudiante, int>
+    public class CreateEstudianteHandler : IRequestHandler<CreateEstudiante, string>
     {
 
-        private readonly IEstudiante _estudianterepository;
+        private readonly IMapper _mapper;
         private readonly eduserverContext _context;
 
-        public CreateEstudianteHandler(IEstudiante estudianterepository, eduserverContext context)
+        public CreateEstudianteHandler(IMapper mapper, eduserverContext context)
         {
-            _estudianterepository = estudianterepository;
+            _mapper = mapper;
             _context = context;
         }
 
@@ -31,23 +33,26 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         }
 
 
-        public async Task<int> Handle(CreateEstudiante request, CancellationToken cancellationToken)
+        public async Task<string> Handle(CreateEstudiante request, CancellationToken cancellationToken)
         {
             var personaCi = await _context.Persona.FindAsync(request.IdPersona);
 
-            var estudiante = new EstudianteDTO
+            var estudianteDto = new EstudianteDTO
             {
-                CodEstudiante = "Est-"+personaCi.Ci,
+                CodEstudiante = "Est-" + personaCi.Ci,
                 IdPersona = request.IdPersona,
                 IdPrograma = request.IdPrograma
             };
 
-            var resultado = await _estudianterepository.RegisterEstudiante(estudiante);
 
+            var datos = _mapper.Map<Estudiante>(estudianteDto);
+            _context.Estudiante.Add(datos);
+
+            var resultado = await _context.SaveChangesAsync(cancellationToken);
 
             if (resultado > 0)
             {
-                return resultado;
+                return estudianteDto.CodEstudiante;
             }
             throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardó los datos del estudiante, verifique que sea correcto" });
         }

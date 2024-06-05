@@ -1,12 +1,11 @@
-﻿using EduServer_Plataform.Application.Services.Command.Pago;
-using EduServer_Plataform.Application.Services.Command.TipoAsistencia;
+﻿using EduServer_Plataform.Application.Services.Command.TipoAsistencia;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
 {
-    public class CreateTipoAsistenciaHandler : IRequestHandler<CreateTipoAsistencia,int>
+    public class CreateTipoAsistenciaHandler : IRequestHandler<CreateTipoAsistencia, int>
     {
 
         private readonly ITipo _tiporepository;
@@ -21,7 +20,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
         {
             var tipo = new TipoDTO
             {
-                Descripcion  = request.Descripcion
+                Descripcion = request.Descripcion
             };
 
             var resultado = await _tiporepository.RegisterTipo(tipo);

@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             throw new NotImplementedException();
         }
 
-        public async Task<PersonaDTO> ObtenerPersonaId(long id)
+        public async Task<PersonaDTO> ObtenerPersonaId(Guid id)
         {
             var storeProcedure = "proc_obtener_personaId";
             try
@@ -44,7 +44,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             {
                 throw new Exception("No se logro encontrar a la persona");
             }
-            
+
         }
 
         public async Task<IEnumerable<PersonaDTO>> ObtenerPersonas()
@@ -82,21 +82,21 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     nombreCompleto = param.NombreCompleto,
                     celular = param.Celular,
                     correo = param.Correo,
-                    ci=param.Ci,
-                    fechaNacimiento=param.FechaNacimiento,
+                    ci = param.Ci,
+                    fechaNacimiento = param.FechaNacimiento,
                     departamento = param.Departamento,
-                    sexo=param.Sexo,
-                    anioAdmision=param.AnioAdmision,
-                    usuario = param.Usuario
+                    sexo = param.Sexo,
+                    anioAdmision = param.AnioAdmision,
+                    usuario = param.Usuarioid
                 },
-                commandType: CommandType.StoredProcedure,cancellationToken:cancellationToken));
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
                 return resultado;
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona",server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona", server = e });
             }
         }
 

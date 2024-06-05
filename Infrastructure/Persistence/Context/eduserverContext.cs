@@ -2,12 +2,16 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-namespace EduServer_Plataform.Models
+namespace EduServer_Plataform.Infrastructure.Persistence
 {
-    public partial class eduserverContext : DbContext
+    public partial class eduserverContext : IdentityDbContext<UserValidate>
     {
         public eduserverContext()
         {
@@ -20,23 +24,30 @@ namespace EduServer_Plataform.Models
 
         public virtual DbSet<Actividad> Actividad { get; set; }
         public virtual DbSet<AsistenciaEstudiante> AsistenciaEstudiante { get; set; }
-        public virtual DbSet<Calificacion> Calificacion { get; set; }
+        public virtual DbSet<Registro> Registro { get; set; }
         public virtual DbSet<Categoria> Categoria { get; set; }
         public virtual DbSet<DetallePago> DetallePago { get; set; }
         public virtual DbSet<Docente> Docente { get; set; }
+        public virtual DbSet<DocenteMateria> DocenteMateria { get; set; }
         public virtual DbSet<Estudiante> Estudiante { get; set; }
         public virtual DbSet<Grupo> Grupo { get; set; }
         public virtual DbSet<Materia> Materia { get; set; }
+        public virtual DbSet<RegistroActividad> RegistroActividad { get; set; }
         public virtual DbSet<Matricula> Matricula { get; set; }
         public virtual DbSet<Modulo> Modulo { get; set; }
         public virtual DbSet<Pago> Pago { get; set; }
         public virtual DbSet<Persona> Persona { get; set; }
+        public virtual DbSet<PersonalApoyo> PersonalApoyo { get; set; }
         public virtual DbSet<Programa> Programa { get; set; }
-        public virtual DbSet<Registro> Registro { get; set; }
+        public virtual DbSet<ProgramaMateria> ProgramaMateria { get; set; }
         public virtual DbSet<Tipo> Tipo { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            //IDENTITY    
+            base.OnModelCreating(modelBuilder);
+
+
             modelBuilder.Entity<Actividad>(entity =>
             {
                 entity.HasKey(e => e.IdActividad)
@@ -44,25 +55,31 @@ namespace EduServer_Plataform.Models
 
                 entity.ToTable("actividad");
 
+                entity.Property(e => e.Nota).IsRequired(false).HasColumnName("nota");
+
+                entity.Property(e => e.Ponderacion).IsRequired(false).HasColumnName("ponderacion");
+
                 entity.Property(e => e.IdActividad)
                     .ValueGeneratedNever()
                     .HasColumnName("idActividad");
 
                 entity.Property(e => e.Descripcion)
                     .HasMaxLength(500)
+                    .IsRequired()
                     .IsUnicode(false)
                     .HasColumnName("descripcion");
 
                 entity.Property(e => e.Nombre)
                     .HasMaxLength(100)
                     .IsUnicode(false)
+                    .IsRequired()
                     .HasColumnName("nombre");
             });
 
             modelBuilder.Entity<AsistenciaEstudiante>(entity =>
             {
                 entity.HasKey(e => e.IdAsistencia)
-                    .HasName("PK_asistenciaEstudiante_1");
+                    .HasName("PK_asistenciaEstudiante");
 
                 entity.ToTable("asistenciaEstudiante");
 
@@ -88,6 +105,9 @@ namespace EduServer_Plataform.Models
                     .IsUnicode(false)
                     .HasColumnName("codEstudiante");
 
+                entity.Property(e => e.fechaAsistencia)
+                    .HasColumnName("fechaAsistencia");
+
                 entity.Property(e => e.IdMateria).HasColumnName("idMateria");
 
                 entity.Property(e => e.IdTipo).HasColumnName("idTipo");
@@ -105,7 +125,8 @@ namespace EduServer_Plataform.Models
                 entity.HasOne(d => d.IdMateriaNavigation)
                     .WithMany(p => p.AsistenciaEstudiante)
                     .HasForeignKey(d => d.IdMateria)
-                    .HasConstraintName("FK_asistenciaEstudiante_materia");
+                    .HasConstraintName("FK_asistenciaEstudiante_materia")
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne(d => d.IdTipoNavigation)
                     .WithMany(p => p.AsistenciaEstudiante)
@@ -113,73 +134,10 @@ namespace EduServer_Plataform.Models
                     .HasConstraintName("FK_asistenciaEstudiante_tipo");
             });
 
-            modelBuilder.Entity<Calificacion>(entity =>
-            {
-                entity.HasKey(e => e.IdCalificacion)
-                    .HasName("PK_calificacion_1");
-
-                entity.ToTable("calificacion");
-
-                entity.HasIndex(e => e.CodDocente, "IX_calificacion_codDocente");
-
-                entity.HasIndex(e => e.CodEstudiante, "IX_calificacion_codEstudiante");
-
-                entity.HasIndex(e => e.IdMateria, "IX_calificacion_idMateria");
-
-                entity.HasIndex(e => e.IdActividad, "IX_calificacion_idNota");
-
-                entity.Property(e => e.IdCalificacion)
-                    .ValueGeneratedNever()
-                    .HasColumnName("idCalificacion");
-
-                entity.Property(e => e.CodDocente)
-                    .HasMaxLength(20)
-                    .IsUnicode(false)
-                    .HasColumnName("codDocente");
-
-                entity.Property(e => e.CodEstudiante)
-                    .HasMaxLength(20)
-                    .IsUnicode(false)
-                    .HasColumnName("codEstudiante");
-
-                entity.Property(e => e.Descripcion)
-                    .HasMaxLength(100)
-                    .IsUnicode(false)
-                    .HasColumnName("descripcion");
-
-                entity.Property(e => e.IdActividad).HasColumnName("idActividad");
-
-                entity.Property(e => e.IdMateria).HasColumnName("idMateria");
-
-                entity.Property(e => e.Inscrito).HasColumnName("inscrito");
-
-                entity.Property(e => e.Nota).HasColumnName("nota");
-
-                entity.HasOne(d => d.CodDocenteNavigation)
-                    .WithMany(p => p.Calificacion)
-                    .HasForeignKey(d => d.CodDocente)
-                    .HasConstraintName("FK_calificacion_docente");
-
-                entity.HasOne(d => d.CodEstudianteNavigation)
-                    .WithMany(p => p.Calificacion)
-                    .HasForeignKey(d => d.CodEstudiante)
-                    .HasConstraintName("FK_calificacion_estudiante");
-
-                entity.HasOne(d => d.IdActividadNavigation)
-                    .WithMany(p => p.Calificacion)
-                    .HasForeignKey(d => d.IdActividad)
-                    .HasConstraintName("FK_calificacion_actividad");
-
-                entity.HasOne(d => d.IdMateriaNavigation)
-                    .WithMany(p => p.Calificacion)
-                    .HasForeignKey(d => d.IdMateria)
-                    .HasConstraintName("FK_calificacion_materia");
-            });
-
             modelBuilder.Entity<Categoria>(entity =>
             {
                 entity.HasKey(e => e.IdCategoria)
-                    .HasName("PK_categoria_1");
+                    .HasName("PK_categoria");
 
                 entity.ToTable("categoria");
 
@@ -203,7 +161,7 @@ namespace EduServer_Plataform.Models
             modelBuilder.Entity<DetallePago>(entity =>
             {
                 entity.HasKey(e => e.IdDetallePago)
-                    .HasName("PK_detallePago_1");
+                    .HasName("PK_detallePago");
 
                 entity.ToTable("detallePago");
 
@@ -238,7 +196,8 @@ namespace EduServer_Plataform.Models
                 entity.HasOne(d => d.IdMateriaNavigation)
                     .WithMany(p => p.DetallePago)
                     .HasForeignKey(d => d.IdMateria)
-                    .HasConstraintName("FK_detallePago_materia");
+                    .HasConstraintName("FK_detallePago_materia")
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne(d => d.IdPagoNavigation)
                     .WithMany(p => p.DetallePago)
@@ -273,6 +232,63 @@ namespace EduServer_Plataform.Models
                     .HasConstraintName("FK_docente_persona");
             });
 
+
+
+
+            modelBuilder.Entity<DocenteMateria>(entity =>
+            {
+                entity.HasKey(e => e.IdDocenteMateria)
+                    .HasName("PK_docenteMateria");
+
+                entity.ToTable("docenteMateria");
+
+                entity.Property(e => e.IdDocenteMateria)
+                    .ValueGeneratedNever()
+                    .HasColumnName("idDocenteMateria");
+
+                entity.Property(e => e.CodDocente)
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnName("codDocente");
+
+
+                entity.Property(e => e.IdMateria).HasColumnName("idMateria");
+
+                entity.Property(e => e.IdGrupo).HasColumnName("idGrupo");
+
+                entity.Property(e => e.CuentaZoom).IsRequired(false).HasColumnName("cuentaPlataforma");
+
+                entity.Property(e => e.Contraseña).IsRequired(false).HasColumnName("contrasenia");
+
+                entity.Property(e => e.HoraInicio).HasColumnName("horaInicio");
+
+                entity.Property(e => e.HoraFin).HasColumnName("horaFin");
+
+                entity.Property(e => e.IdPersonalApoyo).HasColumnName("idPersonalApoyo");
+
+                entity.HasOne(d => d.IdMateriaNavigation)
+                    .WithMany(p => p.DocenteMateria)
+                    .HasForeignKey(d => d.IdMateria)
+                    .HasConstraintName("FK_docenteMateria_materia")
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(d => d.CodDocenteNavigation)
+                    .WithMany(p => p.DocenteMateria)
+                    .HasForeignKey(d => d.CodDocente)
+                    .HasConstraintName("FK_docenteMateria_docente");
+
+                entity.HasOne(d => d.IdPersonalApoyoNavigation)
+                    .WithMany(p => p.DocenteMateria)
+                    .HasForeignKey(d => d.IdPersonalApoyo)
+                    .HasConstraintName("FK_docenteMateria_personalApoyo");
+
+                entity.HasOne(d => d.IdGrupoNavigation)
+                    .WithOne(p => p.DocenteMateria)
+                    .HasForeignKey<DocenteMateria>(d => d.IdGrupo)
+                    .HasConstraintName("FK_docenteMateria_grupo");
+
+            });
+
             modelBuilder.Entity<Estudiante>(entity =>
             {
                 entity.HasKey(e => e.CodEstudiante);
@@ -300,7 +316,8 @@ namespace EduServer_Plataform.Models
                 entity.HasOne(d => d.IdProgramaNavigation)
                     .WithMany(p => p.Estudiante)
                     .HasForeignKey(d => d.IdPrograma)
-                    .HasConstraintName("FK_estudiante_programa");
+                    .HasConstraintName("FK_estudiante_programa")
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Grupo>(entity =>
@@ -338,7 +355,7 @@ namespace EduServer_Plataform.Models
             modelBuilder.Entity<Materia>(entity =>
             {
                 entity.HasKey(e => e.IdMateria)
-                    .HasName("PK_materia_1");
+                    .HasName("PK_materia");
 
                 entity.ToTable("materia");
 
@@ -347,11 +364,10 @@ namespace EduServer_Plataform.Models
                     .HasColumnName("idMateria");
 
                 entity.Property(e => e.Codigo)
-                    .HasMaxLength(10)
+                    .HasMaxLength(15)
                     .IsUnicode(false)
+                    .HasColumnType("nvarchar(50)")
                     .HasColumnName("codigo");
-
-                entity.Property(e => e.IdGrupo).HasColumnName("idGrupo");
 
                 entity.Property(e => e.IdModulo).HasColumnName("idModulo");
 
@@ -360,21 +376,16 @@ namespace EduServer_Plataform.Models
                     .IsUnicode(false)
                     .HasColumnName("nombre");
 
-                entity.HasOne(d => d.IdGrupoNavigation)
-                    .WithMany(p => p.Materia)
-                    .HasForeignKey(d => d.IdGrupo)
-                    .HasConstraintName("FK_materia_grupo");
-
                 entity.HasOne(d => d.IdModuloNavigation)
                     .WithMany(p => p.Materia)
                     .HasForeignKey(d => d.IdModulo)
-                    .HasConstraintName("FK_materia_fecha");
+                    .HasConstraintName("FK_materia_modulo");
             });
 
             modelBuilder.Entity<Matricula>(entity =>
             {
                 entity.HasKey(e => e.IdMatricula)
-                    .HasName("PK_matricula_1");
+                    .HasName("PK_matricula");
 
                 entity.ToTable("matricula");
 
@@ -415,19 +426,20 @@ namespace EduServer_Plataform.Models
                 entity.HasOne(d => d.IdProgramaNavigation)
                     .WithMany(p => p.Matricula)
                     .HasForeignKey(d => d.IdPrograma)
-                    .HasConstraintName("FK_matricula_programa");
+                    .HasConstraintName("FK_matricula_programa")
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<Modulo>(entity =>
             {
-                entity.HasKey(e => e.IdFecha)
-                    .HasName("PK_fecha_1");
+                entity.HasKey(e => e.IdModulo)
+                    .HasName("PK_modulo");
 
                 entity.ToTable("modulo");
 
-                entity.Property(e => e.IdFecha)
+                entity.Property(e => e.IdModulo)
                     .ValueGeneratedNever()
-                    .HasColumnName("idFecha");
+                    .HasColumnName("idModulo");
 
                 entity.Property(e => e.Anio)
                     .HasMaxLength(10)
@@ -448,7 +460,7 @@ namespace EduServer_Plataform.Models
             modelBuilder.Entity<Pago>(entity =>
             {
                 entity.HasKey(e => e.IdPago)
-                    .HasName("PK_pago_1");
+                    .HasName("PK_pago");
 
                 entity.ToTable("pago");
 
@@ -474,7 +486,7 @@ namespace EduServer_Plataform.Models
             modelBuilder.Entity<Persona>(entity =>
             {
                 entity.HasKey(e => e.IdPersona)
-                    .HasName("PK_persona_1");
+                    .HasName("PK_persona");
 
                 entity.ToTable("persona");
 
@@ -531,16 +543,33 @@ namespace EduServer_Plataform.Models
                 entity.Property(e => e.Usuarioid).HasColumnName("usuarioid");
             });
 
+            modelBuilder.Entity<PersonalApoyo>(entity =>
+            {
+                entity.HasKey(e => e.IdPersonalApoyo)
+                    .HasName("PK_personalApoyo");
+
+                entity.ToTable("personalApoyo");
+
+                entity.Property(e => e.IdPersonalApoyo)
+                    .ValueGeneratedNever()
+                    .HasColumnName("idpersonalApoyo");
+
+                entity.Property(e => e.Nombre).HasColumnName("nombre");
+
+                entity.Property(e => e.Numero).HasColumnName("numero");
+
+
+                
+            });
+
             modelBuilder.Entity<Programa>(entity =>
             {
                 entity.HasKey(e => e.IdPrograma)
-                    .HasName("PK_programa_1");
+                    .HasName("PK_programa");
 
                 entity.ToTable("programa");
 
                 entity.HasIndex(e => e.IdCategoria, "IX_programa_idCategoria");
-
-                entity.HasIndex(e => e.IdMateria, "IX_programa_idMateria");
 
                 entity.Property(e => e.IdPrograma)
                     .ValueGeneratedNever()
@@ -549,8 +578,6 @@ namespace EduServer_Plataform.Models
                 entity.Property(e => e.Duracion).HasColumnName("duracion");
 
                 entity.Property(e => e.IdCategoria).HasColumnName("idCategoria");
-
-                entity.Property(e => e.IdMateria).HasColumnName("idMateria");
 
                 entity.Property(e => e.Nombre)
                     .HasMaxLength(100)
@@ -563,59 +590,108 @@ namespace EduServer_Plataform.Models
                     .WithMany(p => p.Programa)
                     .HasForeignKey(d => d.IdCategoria)
                     .HasConstraintName("FK_programa_categoria");
-
-                entity.HasOne(d => d.IdMateriaNavigation)
-                    .WithMany(p => p.Programa)
-                    .HasForeignKey(d => d.IdMateria)
-                    .HasConstraintName("FK_programa_materia");
             });
+
+            modelBuilder.Entity<ProgramaMateria>(entity =>
+            {
+                entity.HasKey(pm => new { pm.IdPrograma, pm.IdMateria });
+
+                entity.Property(e => e.IdPrograma).HasColumnName("idPrograma");
+
+                entity.Property(e => e.IdMateria).HasColumnName("idMateria");
+
+                entity.HasOne(pm => pm.IdProgramaNavigation)
+                    .WithMany(p => p.ProgramaMateria)
+                    .HasForeignKey(pm => pm.IdPrograma)
+                    .HasConstraintName("FK_ProgramaMateria_Programa")
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(pm => pm.IdMateriaNavigation)
+                    .WithMany(m => m.ProgramaMateria)
+                    .HasForeignKey(pm => pm.IdMateria)
+                    .HasConstraintName("FK_ProgramaMateria_Materia")
+                    .OnDelete(DeleteBehavior.Cascade);
+
+            });
+
 
             modelBuilder.Entity<Registro>(entity =>
             {
-                entity.HasKey(e => e.IdRegistro);
+                entity.HasKey(e => e.IdRegistro)
+                    .HasName("PK_registro");
 
                 entity.ToTable("registro");
+
+
+                entity.HasIndex(e => e.CodEstudiante, "IX_registro_codEstudiante");
+
+                entity.HasIndex(e => e.IdMateria, "IX_registro_idMateria");
 
                 entity.Property(e => e.IdRegistro)
                     .ValueGeneratedNever()
                     .HasColumnName("idRegistro");
 
-                entity.Property(e => e.CodDocente)
-                    .IsRequired()
-                    .HasMaxLength(20)
-                    .IsUnicode(false)
-                    .HasColumnName("codDocente");
-
                 entity.Property(e => e.CodEstudiante)
-                    .IsRequired()
                     .HasMaxLength(20)
                     .IsUnicode(false)
                     .HasColumnName("codEstudiante");
 
-                entity.Property(e => e.FechaRegistro)
-                    .IsRequired()
-                    .HasColumnType("date")
-                    .HasColumnName("fechaRegistro");
+                entity.Property(e => e.Descripcion)
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("descripcion");
+
 
                 entity.Property(e => e.IdMateria).HasColumnName("idMateria");
 
-                entity.HasOne(d => d.CodDocenteNavigation)
-                    .WithMany(p => p.Registro)
-                    .HasForeignKey(d => d.CodDocente)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_registro_docente");
+                entity.Property(e => e.Inscrito).HasColumnName("inscrito");
+
+                entity.Property(e => e.FechaInscrito).HasColumnName("fechaInscripcion");
+
+                entity.Property(e => e.Nota).IsRequired(false).HasColumnName("nota");
+
 
                 entity.HasOne(d => d.CodEstudianteNavigation)
                     .WithMany(p => p.Registro)
                     .HasForeignKey(d => d.CodEstudiante)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_registro_estudiante");
 
                 entity.HasOne(d => d.IdMateriaNavigation)
-                    .WithMany(p => p.Registro)
+                    .WithMany(p => p.Registros)
                     .HasForeignKey(d => d.IdMateria)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_registro_materia");
+                    .HasConstraintName("FK_registro_materia")
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<RegistroActividad>(entity =>
+            {
+                entity.HasKey(e => e.IdRegistroActividad)
+                    .HasName("PK_registroActividad");
+
+                entity.ToTable("registroActividad");
+
+                entity.HasIndex(e => e.IdActividad, "IX_actividad_registroActividad");
+
+                entity.HasIndex(e => e.IdRegistro, "IX_registro_registroActividad");
+
+
+                entity.Property(e => e.IdRegistroActividad)
+                    .HasColumnName("idRegistroActividad");
+
+                entity.Property(e => e.IdRegistro).HasColumnName("idRegistro");
+
+                entity.Property(e => e.IdActividad).HasColumnName("idActividad");
+
+                entity.HasOne(d => d.IdActividadNavigation)
+                   .WithMany(p => p.RegistroActividad)
+                   .HasForeignKey(d => d.IdActividad)
+                   .HasConstraintName("FK_registroActividad_actividad");
+
+                entity.HasOne(d => d.IdRegistroNavigation)
+                   .WithMany(p => p.RegistroActividades)
+                   .HasForeignKey(d => d.IdRegistro)
+                   .HasConstraintName("FK_registroActividad_registro");
+
             });
 
             modelBuilder.Entity<Tipo>(entity =>

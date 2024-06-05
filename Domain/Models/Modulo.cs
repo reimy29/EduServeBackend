@@ -12,7 +12,7 @@ namespace EduServer_Plataform.Models
             Materia = new HashSet<Materia>();
         }
 
-        public Guid IdFecha { get; set; }
+        public Guid IdModulo { get; set; }
         public string Mes { get; set; }
         public string Semestre { get; set; }
         public string Anio { get; set; }

@@ -12,6 +12,7 @@ namespace EduServer_Plataform.Models
         public Guid? IdTipo { get; set; }
         public string CodDocente { get; set; }
         public string CodEstudiante { get; set; }
+        public DateTime fechaAsistencia { get; set; }
 
         public virtual Docente CodDocenteNavigation { get; set; }
         public virtual Estudiante CodEstudianteNavigation { get; set; }

@@ -1,9 +1,9 @@
-﻿using AutoMapper;
-using EduServer_Plataform.Application.Services.Command.Materia;
+﻿using EduServer_Plataform.Application.Services.Command.Materia;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia;
-using EduServer_Plataform.Models;
+using EduServer_Plataform.Infrastructure.Helpers;
 using MediatR;
+using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.materia
 {
@@ -23,7 +23,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.materia
             var tipo = new MateriaDTO
             {
                 Codigo = request.codigo.ToUpper(),
-                Nombre = request.nombre
+                Nombre = request.nombre,
+                IdModulo = request.IdModulo
             };
 
             var resultado = await _materiarepository.RegisterMateria(tipo);
@@ -34,7 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.materia
                 return resultado;
             }
 
-            throw new Exception("No se pudo registrar el tipo de asistencia");
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo registrar la materia" });
         }
     }
 }

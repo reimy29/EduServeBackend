@@ -31,7 +31,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pago
             {
                 return resultado;
             }
-            
+
             throw new Exception("No se logro registrar el pago");
         }
     }

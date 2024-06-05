@@ -16,7 +16,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.programa
 
         public async Task<PaginacionModel> Handle(PaginationGeneric request, CancellationToken cancellationToken)
         {
-            var storeProcedure = "proc_paginacion_programa";
+            var storeProcedure = "proc_paginacion_programa_categoria";
             var filtrado = "nombre";
             var parametros = new Dictionary<string, object>
             {

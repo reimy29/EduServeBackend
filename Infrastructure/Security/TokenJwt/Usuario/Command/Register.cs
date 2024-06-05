@@ -1,7 +1,7 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Infrastructure.Security.TokenJwt;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
@@ -34,10 +34,10 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
         public class Manejador : IRequestHandler<Ejecute, UsuarioDto>
         {
             private readonly eduserverContext _context;
-            private readonly UserManager<IdentityUser> _userManager;
+            private readonly UserManager<UserValidate> _userManager;
             private readonly IJWTGenerator _jwtGenerator;
 
-            public Manejador(eduserverContext context, UserManager<IdentityUser> userManager, IJWTGenerator jwtGenerator)
+            public Manejador(eduserverContext context, UserManager<UserValidate> userManager, IJWTGenerator jwtGenerator)
             {
                 _context = context;
                 _userManager = userManager;
@@ -54,8 +54,10 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
                     throw new HandlerException(HttpStatusCode.NotFound, new { info = "El Nombre de usuario ya existe", response = false });
                 }
 
-                var usuario = new IdentityUser
+                var usuario = new UserValidate
                 {
+                    StartDate = DateTime.Now,
+                    EndDate = DateTime.Now.AddMonths(3),
                     UserName = request.Username
                 };
 
@@ -67,8 +69,9 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
                     {
                         Token = _jwtGenerator.Creartoken(usuario, null),
                         Username = usuario.UserName,
-                        response = true,
-                        id = usuario.Id,
+                        Response = true,
+                        EndDate = usuario.EndDate,
+                        Id = usuario.Id,
                     };
                 }
 

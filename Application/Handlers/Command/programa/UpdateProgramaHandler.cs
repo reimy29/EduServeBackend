@@ -25,9 +25,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             }
 
             programa.IdCategoria = request.IdCategoria ?? programa.IdCategoria;
-            programa.IdMateria = request.IdMateria ?? programa.IdMateria;
             programa.Nombre = request.Nombre ?? programa.Nombre;
-            programa.Duracion = request.Duracion?? programa.Duracion;
 
 
             var response = await _context.SaveChangesAsync();

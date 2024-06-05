@@ -10,7 +10,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pago
     {
         private readonly IFactoryConnection _factoryConnection;
 
-        public PagoRepository (IFactoryConnection factoryConnection)
+        public PagoRepository(IFactoryConnection factoryConnection)
         {
             _factoryConnection = factoryConnection;
         }

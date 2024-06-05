@@ -11,9 +11,9 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreatePersona(CreatePersona data,CancellationToken token)
+        public async Task<ActionResult<Guid>> CreatePersona(CreatePersona data, CancellationToken token)
         {
-            return await Mediator.Send(data,token);
+            return await Mediator.Send(data, token);
         }
 
 

@@ -9,8 +9,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia
     public class MateriaRepository : IMateria
     {
         private readonly IFactoryConnection _factoryConnection;
-        
-        
+
+
         public MateriaRepository(IFactoryConnection factoryConnection)
         {
             _factoryConnection = factoryConnection;
@@ -25,8 +25,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.ExecuteAsync(storeProcedure, new
                 {
-                    Codigo = param.Codigo,
-                    Nombre = param.Nombre
+                    param.Codigo,
+                    param.Nombre,
+                    param.IdModulo
                 },
                 commandType: CommandType.StoredProcedure);
 
@@ -36,7 +37,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo la materia",error = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo la materia", error = e.Message });
             }
         }
     }

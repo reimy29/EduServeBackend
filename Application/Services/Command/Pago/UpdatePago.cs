@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Pago
 {
-    public class UpdatePago:IRequest<int>
+    public class UpdatePago : IRequest<int>
     {
         public Guid IdPago { get; set; }
         public string? Inscripcion { get; set; }

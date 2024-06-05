@@ -1,9 +1,8 @@
-﻿using EduServer_Plataform.Controllers.ModelsDTO;
-using MediatR;
+﻿using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Categoria
 {
-    public class CreateCategoria:IRequest<int>
+    public class CreateCategoria : IRequest<int>
     {
         public string Descripcion { get; set; }
         public string Nombre { get; set; }

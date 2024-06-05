@@ -1,5 +1,4 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Pago;
-using EduServer_Plataform.Application.Services.Command.Programa;
 using EduServer_Plataform.Application.Services.Queries.Pago;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
 using Microsoft.AspNetCore.Mvc;

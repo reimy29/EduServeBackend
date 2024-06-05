@@ -33,7 +33,7 @@ namespace EduServer_Plataform.Infrastructure.Security.Xss
                 }
             }
 
-            
+
             httpContext.Request.Body.Seek(0, SeekOrigin.Begin);
             await _next.Invoke(httpContext);
         }

@@ -24,7 +24,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoAsistencia
 
             if (tipo == null)
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontro el tipo de asistencia seleccionado"});
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontro el tipo de asistencia seleccionado" });
             }
 
             _context.Remove(tipo);

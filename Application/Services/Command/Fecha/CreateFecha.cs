@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Fecha
 {
-    public class CreateFecha:IRequest<int>
+    public class CreateFecha : IRequest<int>
     {
         public string Modulo { get; set; }
         public string Semestre { get; set; }

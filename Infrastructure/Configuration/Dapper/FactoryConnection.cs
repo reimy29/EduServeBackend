@@ -38,7 +38,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper
             {
                 _connection.Open();
             }
-            
+
             return _connection;
         }
     }
