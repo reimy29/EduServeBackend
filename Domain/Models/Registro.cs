@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
-    public partial class Registro
+    public partial class Registro : BaseEntity
     {
 
         public Registro()

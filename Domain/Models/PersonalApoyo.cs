@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class PersonalApoyo
+    public class PersonalApoyo : BaseEntity
     {
         public PersonalApoyo()
         {

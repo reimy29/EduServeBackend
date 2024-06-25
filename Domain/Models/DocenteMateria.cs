@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class DocenteMateria
+    public class DocenteMateria : BaseEntity
     {
 
         public Guid IdDocenteMateria { get; set; }

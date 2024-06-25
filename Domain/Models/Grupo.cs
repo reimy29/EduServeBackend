@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
-    public partial class Grupo
+    public partial class Grupo : BaseEntity
     {
 
         public Guid IdGrupo { get; set; }

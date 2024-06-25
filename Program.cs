@@ -30,7 +30,7 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
-
+//original clone
 
 
 var resultado = configuration
@@ -204,11 +204,6 @@ builder.Services.AddSwaggerGen(c =>
                      new string[] { }
                   } });
 });
-
-
-
-
-
 
 
 //proteccion de controllers

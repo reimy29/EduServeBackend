@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class RegistroActividad
+    public class RegistroActividad : BaseEntity
     {
         public Guid IdRegistroActividad { get; set; }
         public Guid IdActividad { get; set; }

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
-    public partial class Estudiante
+    public partial class Estudiante : BaseEntity
     {
         public Estudiante()
         {
