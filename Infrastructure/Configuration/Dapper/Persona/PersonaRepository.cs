@@ -84,7 +84,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     correo = param.Correo,
                     ci = param.Ci,
                     fechaNacimiento = param.FechaNacimiento,
-                    departamento = param.Departamento,
+                    idDepartamento = param.IdDepartamento,
+                    idProvincia = param.IdProvincia,
                     sexo = param.Sexo,
                     anioAdmision = param.AnioAdmision,
                     usuario = param.Usuarioid

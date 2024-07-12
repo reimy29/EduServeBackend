@@ -26,10 +26,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             dt.Columns.Add("fechaInicio", typeof(DateTime));
             dt.Columns.Add("fechaFin", typeof(DateTime));
 
-            foreach (var item in request.listPrograma)
+            /*foreach (var item in request.listPrograma)
             {
                 dt.Rows.Add(item.IdCategoria, item.Nombre, item.FechaInicio, item.FechaFin);
-            }
+            }*/
 
             var resultado = await _programarepository.RegisterPrograma(dt);
 

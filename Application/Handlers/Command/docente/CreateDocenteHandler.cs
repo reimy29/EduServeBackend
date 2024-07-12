@@ -46,7 +46,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
 
             var docente = new DocenteDTO
             {
-                CodDocente = "Doc-" + personaCi.Ci,
+                IdDocente = "Doc-" + personaCi.Ci,
                 Cv = request.Cv,
                 IdPersona = request.IdPersona
             };

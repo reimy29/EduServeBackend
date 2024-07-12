@@ -24,9 +24,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.ExecuteAsync(storeProcedure, new
                 {
-                    idPersona = param.IdPersona,
+                    /*idPersona = param.IdPersona,
                     idPrograma = param.IdPrograma,
-                    codEstudiante = param.CodEstudiante
+                    codEstudiante = param.IdEstudiante*/
                 },
                 commandType: CommandType.StoredProcedure);
 

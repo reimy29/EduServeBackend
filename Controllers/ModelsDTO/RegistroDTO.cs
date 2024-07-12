@@ -3,11 +3,11 @@
     public class RegistroDTO
     {
         public Guid IdRegistro { get; set; }
-        public Guid? IdMateria { get; set; }
-        public DateTime FechaInscrito { get; set; }
-        public string CodEstudiante { get; set; }
-        public string Descripcion { get; set; }
-        public bool? Inscrito { get; set; }
-        public int? Nota { get; set; }
+        public DateTime FechaRegistro { get; set; }
+        public string Estado { get; set; }
+        public float NotaFinal { get; set; }
+        public float TotalPrecio { get; set; }
+        public Guid IdGrupo { get; set; }
+        public Guid IdEstudiante { get; set; }
     }
 }

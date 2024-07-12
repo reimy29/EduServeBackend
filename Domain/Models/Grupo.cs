@@ -11,11 +11,23 @@ namespace EduServer_Plataform.Models
 
         public Guid IdGrupo { get; set; }
         public string Nombre { get; set; }
-        public string Descripcion { get; set; }
-        public string Turno { get; set; }
-        public string Aula { get; set; }
+        public int Cupos { get; set; }//cupos de tipo int
+        public string? CuentaZoom { get; set; }
+        public string? ContrasenaZoom {get; set; }//Contraseña, evitar caracteres especiales por compatibilidad. 
+        public string? NombreAuxiliar { get; set; }
+        public string? CelularAuxiliar { get; set; }
+        public Guid IdTurno { get; set; }
+        public Guid IdDocente { get; set; }
+        public Guid IdModulo { get; set; }
+        public Guid IdModalidad { get; set; }
 
 
-        public virtual DocenteMateria DocenteMateria { get; set; }
+        public virtual Turno IdTurnoNavigation { get; set; }
+        public virtual Docente IdDocenteNavigation { get; set; }
+        public virtual Modulo IdModuloNavigation { get; set; }
+        public virtual Modalidad IdModalidadNavigation { get; set; }
+        public virtual ICollection<HorarioGrupo> HorarioGrupo { get; set; } = new HashSet<HorarioGrupo>();
+        public virtual ICollection<Registro> Registro { get; set; } = new HashSet<Registro>();
+
     }
 }

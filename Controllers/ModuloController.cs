@@ -19,9 +19,9 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT,DOC,EST")]
         [HttpGet("search/year/{year}")]
-        public async Task<ActionResult<List<object>>> GetActivityStudent(string year)
+        public async Task<ActionResult<List<object>>> GetActivityStudent(Guid idModulo)
         {
-            return await Mediator.Send(new GetModulo { Anio = year });
+            return await Mediator.Send(new GetModuloById { IdModulo = idModulo });
         }
     }
 }

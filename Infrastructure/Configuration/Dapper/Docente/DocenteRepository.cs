@@ -24,7 +24,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.ExecuteAsync(storeProcedure, new
                 {
-                    codDocente = param.CodDocente,
+                    codDocente = param.IdDocente,
                     cv = param.Cv,
                     idPersona = param.IdPersona
                 },

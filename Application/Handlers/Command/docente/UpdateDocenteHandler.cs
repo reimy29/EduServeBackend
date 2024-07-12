@@ -21,13 +21,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
             public ValidaDocente()
             {
                 RuleFor(x => x.Cv).NotEmpty().WithMessage("El campo curriculum no puede estar vacio");
-                RuleFor(x => x.CodDocente).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
+                RuleFor(x => x.IdDocente).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
             }
         }
 
         public async Task<int> Handle(UpdateDocente request, CancellationToken cancellationToken)
         {
-            var doct = await _context.Docente.FindAsync(request.CodDocente);
+            var doct = await _context.Docente.FindAsync(request.IdDocente);
             if (doct == null)
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "Los datos del docente son inexistentes" });

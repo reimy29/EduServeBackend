@@ -1,16 +1,11 @@
 using EduServer_Plataform.Application.Services.Command.Persona;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Categoria;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pago;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaMateria;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia;
 using EduServer_Plataform.Infrastructure.Helpers.Middleware;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
@@ -35,7 +30,7 @@ var configuration = builder.Configuration;
 
 var resultado = configuration
     .SetBasePath(Directory.GetCurrentDirectory())
-    .AddJsonFile("appsettings.Development.json")
+    .AddJsonFile("appsettings.json")
     .Build();
 
 //configuracion extra para ejecutar ef core
@@ -69,16 +64,13 @@ builder.Services.Configure<ConectionConfiguration>(configuration.GetSection("Con
 
 
 builder.Services.AddTransient<IFactoryConnection, FactoryConnection>();
-builder.Services.AddScoped<ICategoria, CategoriaRepository>();
 builder.Services.AddScoped<IDocente, DocenteRepository>();
 builder.Services.AddScoped<IPersona, PersonaRepository>();
-builder.Services.AddScoped<IMateria, MateriaRepository>();
+/*builder.Services.AddScoped<IIdioma, IdiomaRepository>();*/
 builder.Services.AddScoped<IEstudiante, EstudianteRepository>();
-builder.Services.AddScoped<ITipo, TipoRepository>();
 builder.Services.AddScoped<IPrograma, ProgramaRepository>();
-builder.Services.AddScoped<IProgramaMateria, ProgramaMateriaRepository>();
 builder.Services.AddScoped<IPaginacion, PaginacionRepository>();
-builder.Services.AddScoped<IPago, PagoRepository>();
+
 
 
 //MediaTR                                                             typeof(consulta.Manejador).Assembly

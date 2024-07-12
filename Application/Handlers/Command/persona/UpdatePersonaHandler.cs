@@ -28,8 +28,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             persona.Correo = request.Correo ?? persona.Correo;
             persona.Ci = request.Ci ?? persona.Ci;
             persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;
-            persona.Departamento = request.Departamento ?? persona.Departamento;
-            persona.Sexo = request.Sexo ?? persona.Sexo;
+            persona.IdDepartamento = request.IdDepartamento ?? persona.IdDepartamento;
+            persona.IdProvincia = request.IdProvincia ?? persona.IdProvincia;
+            /*persona.Sexo = request.Sexo ?? persona.Sexo;*/
             persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
 
             var response = await _context.SaveChangesAsync();

@@ -26,12 +26,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
             var tipo = new RegistroDTO
             {
                 IdRegistro = IdReg,
-                IdMateria = request.IdMateria,
-                FechaInscrito = DateTime.Now,
-                CodEstudiante = request.CodEstudiante,
-                Descripcion = request.Descripcion,
-                Inscrito = request.Inscrito,
-                Nota = request.Nota
+                FechaRegistro = DateTime.Now,
+                Estado =  request.Estado,
+                TotalPrecio = request.TotalPrecio,
+                IdGrupo = request.IdGrupo,
+                IdEstudiante = request.IdEstudiante,
+                NotaFinal= request.NotaFinal
+
             };
 
             var estudianteMateria = _mapper.Map<Registro>(tipo);

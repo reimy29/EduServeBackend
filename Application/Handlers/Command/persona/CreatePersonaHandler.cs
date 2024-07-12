@@ -27,9 +27,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 RuleFor(x => x.Correo).NotEmpty().WithMessage("No se puede enviar el campo vacio")
                     .EmailAddress().WithMessage("Ingrese un correo valido");
                 RuleFor(x => x.Ci).Matches(@"^\d{5,10}([ -]\d[A-Z])?$").WithMessage("Ingrese una identificacion valida");
-                RuleFor(x => x.FechaNacimiento).NotEmpty().WithMessage("Campo Obligatorio")
-                     .Must(fecha => DateTime.Today.Subtract(fecha).TotalDays / 365.25 >= 13).WithMessage("Debes tener al menos 13 años");
-                RuleFor(x => x.Departamento).NotEmpty();
+                /*RuleFor(x => x.FechaNacimiento).NotEmpty().WithMessage("Campo Obligatorio")
+                     .Must(fecha => DateTime.Today.Subtract(fecha).TotalDays / 365.25 >= 13).WithMessage("Debes tener al menos 13 años");*/
+                RuleFor(x => x.IdDepartamento).NotEmpty();
+                RuleFor(x => x.IdProvincia).NotEmpty();
                 RuleFor(x => x.Sexo).NotEmpty();
                 RuleFor(x => x.AnioAdmision).NotEmpty();
 
@@ -44,14 +45,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             var persona = new PersonaDTO
             {
                 NombreCompleto = request.NombreCompleto,
-                Celular = request.Celular,
+                /*Celular = request.Celular,*/
                 Correo = request.Correo,
                 Ci = request.Ci,
                 FechaNacimiento = request.FechaNacimiento,
-                Departamento = request.Departamento,
+                IdDepartamento = request.IdDepartamento,
+                IdProvincia = request.IdProvincia,
                 Sexo = request.Sexo,
                 AnioAdmision = request.AnioAdmision,
-                Usuarioid = request.Usuario
+               /* Usuarioid = request.Usuario*/
             };
 
             var resultado = await _personarepository.RegisterPersona(persona, cancellationToken);

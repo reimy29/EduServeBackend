@@ -20,22 +20,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             public ValidaEstudiante()
             {
-                RuleFor(x => x.CodEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
-                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
-                RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");
+                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
             }
         }
 
         public async Task<int> Handle(UpdateEstudiante request, CancellationToken cancellationToken)
         {
-            var estudiante = await _context.Estudiante.FindAsync(request.CodEstudiante);
+            /*var estudiante = await _context.Estudiante.FindAsync(request.Estudiante);
             if (estudiante == null)
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "El estudiante no existe" });
-            }
+            }*/
 
-            estudiante.IdPersona = request.IdPersona ?? estudiante.IdPersona;
-            estudiante.IdPrograma = request.IdPrograma ?? estudiante.IdPrograma;
+            /*estudiante.IdPersona = request.IdPersona ?? estudiante.IdPersona;  */
 
             var response = await _context.SaveChangesAsync();
 

@@ -1,0 +1,13 @@
+﻿namespace EduServer_Plataform.Domain.Models
+{
+    public class CursoExtra: BaseEntity
+    {
+        public Guid IdCursoExtra { get; set; }
+        public string Nombre { get; set; }
+        public DateTime HoraInicio { get; set; }
+        public DateTime HoraFin { get; set; }
+
+        public virtual ICollection<Inscripcion> Inscripcion { get; set; } = new HashSet<Inscripcion>();
+        public virtual ICollection<CursoExtraPrograma> CursoExtraPrograma { get; set; } = new HashSet<CursoExtraPrograma>();
+    }
+}

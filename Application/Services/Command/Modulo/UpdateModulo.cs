@@ -5,8 +5,9 @@ namespace EduServer_Plataform.Application.Services.Command.Modulo
     public class UpdateModulo : IRequest<int>
     {
         public Guid IdModulo { get; set; }
-        public string Mes { get; set; }
-        public string Semestre { get; set; }
-        public string Anio { get; set; }
+        public string? Nombre { get; set; }
+        public string Estado { get; set; }
+        public Guid? IdIdioma { get; set; }
+        public Guid? IdNivel { get; set; }
     }
 }

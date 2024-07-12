@@ -6,26 +6,31 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
+    public enum PersonaSexo
+    {
+        Masculino,
+        Femenino,
+        Otro
+    }//solo ejemplo de nombre de estados
     public partial class Persona : BaseEntity
     {
-        public Persona()
-        {
-            Docente = new HashSet<Docente>();
-            Estudiante = new HashSet<Estudiante>();
-        }
-
+        
         public Guid IdPersona { get; set; }
         public string NombreCompleto { get; set; }
         public long Celular { get; set; }
-        public string Correo { get; set; }
-        public string Ci { get; set; }
-        public DateTime FechaNacimiento { get; set; }
-        public string Departamento { get; set; }
-        public string Sexo { get; set; }
+        public string? Correo { get; set; }
+        public string? Ci { get; set; }
+        public DateTime? FechaNacimiento { get; set; }
+        public Guid IdDepartamento { get; set; }
+        public Guid? IdProvincia { get; set; }
+        public PersonaSexo Sexo { get; set; }
         public DateTime? AnioAdmision { get; set; }
         public string Usuarioid { get; set; }
 
-        public virtual ICollection<Docente> Docente { get; set; }
-        public virtual ICollection<Estudiante> Estudiante { get; set; }
+        public virtual ICollection<Docente> Docente { get; set; } = new HashSet<Docente>();
+        public virtual ICollection<Estudiante> Estudiante { get; set; } = new HashSet<Estudiante>();
+
+        public virtual Departamento IdDepartamentoNavigation { get; set; }
+        public virtual Provincia IdProvinciaNavigation { get; set; }
     }
 }

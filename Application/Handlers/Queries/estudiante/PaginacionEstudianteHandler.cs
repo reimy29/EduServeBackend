@@ -20,7 +20,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
             var ordenar = "nombreCompleto";
             var parametros = new Dictionary<string, object>
             {
-                { "NombreEstudiante", request.nombreCompleto }
+               /* { "NombreEstudiante", request.nombreCompleto }*/
             };
 
             return await _paginacion.GetPaginacion(storeProcedure, request.NumeroPagina, request.CantidadElemento, parametros, ordenar, cancellationToken);

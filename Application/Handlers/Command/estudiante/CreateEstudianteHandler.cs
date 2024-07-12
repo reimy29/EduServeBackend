@@ -27,8 +27,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             public ValidaEstudiante()
             {
-                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
-                RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");
+                /*RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
+                RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");*/
             }
         }
 
@@ -39,9 +39,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 
             var estudianteDto = new EstudianteDTO
             {
-                CodEstudiante = "Est-" + personaCi.Ci,
+               /* CodEstudiante = "Est-" + personaCi.Ci,
                 IdPersona = request.IdPersona,
-                IdPrograma = request.IdPrograma
+                IdPrograma = request.IdPrograma*/
             };
 
 
@@ -52,7 +52,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 
             if (resultado > 0)
             {
-                return estudianteDto.CodEstudiante;
+               /* return estudianteDto.CodEstudiante;*/
             }
             throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardó los datos del estudiante, verifique que sea correcto" });
         }

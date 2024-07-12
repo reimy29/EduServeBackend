@@ -16,15 +16,15 @@ namespace EduServer_Plataform.Controllers
         [HttpGet("search/student/{student}")]
         public async Task<ActionResult<List<object>>> GetRegister(string student)
         {
-            return await Mediator.Send(new GetRegistro { CodEstudiante = student });
+            return await Mediator.Send(new GetRegistro { IdEstudiante = student });
         }
 
-        [Authorize(Roles = "ADM,DOC,EST")]
+        /*[Authorize(Roles = "ADM,DOC,EST")]
         [HttpGet("search/matter/{idMatter}")]
-        public async Task<ActionResult<List<object>>> GetRegisterStudent(Guid idMatter)
+        public async Task<ActionResult<List<object>>> GetRegisterStudent(Guid idIdioma)
         {
-            return await Mediator.Send(new GetRegistroEstudiante { idMateria = idMatter});
-        }
+            return await Mediator.Send(new GetRegistroEstudiante { idIdioma = idIdioma });
+        }*/
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]

@@ -45,7 +45,7 @@ namespace EduServer_Plataform.Controllers
             //{
             //    return BadRequest();
             //}
-            return await Mediator.Send(new DeleteEstudiante { CodEstudiante = codEst });
+            return await Mediator.Send(new DeleteEstudiante { IdEstudiante = codEst });
         }
 
     }

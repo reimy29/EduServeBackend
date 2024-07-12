@@ -31,10 +31,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
                 Guid IdMod = Guid.NewGuid();
                 var ModuloDTO = new ModuloDTO
                 {
-                    IdModulo = IdMod,
-                    Anio = DateTime.Now.Year.ToString(),
-                    Mes = mes.ToString(),
-                    Semestre = sem.ToString(),
+                    IdModulo = IdMod,                   
                 };
 
                 var datos = _mapper.Map<Modulo>(ModuloDTO);

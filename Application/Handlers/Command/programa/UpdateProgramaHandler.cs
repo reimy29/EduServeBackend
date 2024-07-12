@@ -23,8 +23,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { message = "El programa no existe" });
             }
-
-            programa.IdCategoria = request.IdCategoria ?? programa.IdCategoria;
             programa.Nombre = request.Nombre ?? programa.Nombre;
 
 

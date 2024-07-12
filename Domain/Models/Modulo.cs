@@ -6,18 +6,27 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
+    public enum ModuloEstado
+    {
+        Vigente,
+        Congelado
+    }//solo ejemplo de nombre de estados
     public partial class Modulo : BaseEntity
     {
         public Modulo()
         {
-            Materia = new HashSet<Materia>();
+            Estado = ModuloEstado.Vigente;
         }
-
         public Guid IdModulo { get; set; }
-        public string Mes { get; set; }
-        public string Semestre { get; set; }
-        public string Anio { get; set; }
+        public string Nombre { get; set; }
+        public string Sigla { get; set; }
+        public ModuloEstado Estado { get; set; }//dato de tipo Enum porque se usara logica segun un estado
+        public Guid IdIdioma { get; set; }
+        public Guid IdNivel { get; set; }
 
-        public virtual ICollection<Materia> Materia { get; set; }
+        public virtual Idioma IdIdiomaNavigation { get; set; } 
+        public virtual Nivel IdNivelNavigation { get; set; } 
+        public virtual ICollection<EleccionIdioma> EleccionIdioma { get; set; } = new HashSet<EleccionIdioma>();
+        public virtual ICollection<Unidad> Unidad { get; set; } = new HashSet<Unidad>();
     }
 }

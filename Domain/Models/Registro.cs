@@ -6,24 +6,26 @@ using System.Collections.Generic;
 
 namespace EduServer_Plataform.Models
 {
-    public partial class Registro : BaseEntity
+    public enum RegistroEstado
     {
-
-        public Registro()
-        {
-            RegistroActividades = new HashSet<RegistroActividad>();
+        Progreso,
+        Reprobado,
+        Aprobado,
+    }//solo ejemplo de nombre de estados
+    public partial class Registro : BaseEntity
+    {   
+        public Registro() { 
+            Estado = RegistroEstado.Progreso;
         }
         public Guid IdRegistro { get; set; }
-        public Guid? IdMateria { get; set; }
-        public DateTime FechaInscrito { get; set; }
-        public string CodEstudiante { get; set; }
-        public string Descripcion { get; set; }
-        public bool? Inscrito { get; set; }
-        public int? Nota { get; set; }
+        public DateTime FechaRegistro { get; set; }
+        public RegistroEstado Estado { get; set; }
+        public float NotaFinal { get; set; }
+        public float TotalPrecio { get; set; }
+        public Guid IdGrupo { get; set; }
+        public Guid IdEstudiante { get; set; }
 
-        public virtual Estudiante CodEstudianteNavigation { get; set; }
-        public virtual Materia IdMateriaNavigation { get; set; }
-
-        public virtual ICollection<RegistroActividad> RegistroActividades { get; set; }
+        public virtual Estudiante IdEstudianteNavigation { get; set; }
+        public virtual Grupo IdGrupoNavigation { get; set; }
     }
 }

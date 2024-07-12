@@ -2,7 +2,7 @@
 {
     public class DocenteDTO
     {
-        public string CodDocente { get; set; }
+        public string IdDocente { get; set; }
         public string? Cv { get; set; }
         public Guid IdPersona { get; set; }
     }

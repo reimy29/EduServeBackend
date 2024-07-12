@@ -5,7 +5,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.modulo
 {
-    public class GetModuloHandler : IRequestHandler<GetModulo, List<object>>
+    public class GetModuloHandler : IRequestHandler<GetModuloById, List<object>>
     {
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
@@ -16,9 +16,17 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
             _mapper = mapper;
         }
 
-        public Task<List<object>> Handle(GetModulo request, CancellationToken cancellationToken)
+        public Task<List<object>> Handle(GetModuloById request, CancellationToken cancellationToken)
         {
-            var nombresDeCategorias = _mapper.Map<List<object>>(from p in _context.Modulo where p.Anio == request.Anio orderby p.Mes ascending select new { p.IdModulo, p.Mes, p.Semestre, p.Anio });
+            var modulos = _context.Modulo
+                              .Where(mo => mo.IdModulo == request.IdModulo)
+                              .Select(mo => new
+                              {
+                                  mo.IdModulo,
+                                  mo.Nombre,                              
+                              }).ToList();
+
+            var nombresDeCategorias = _mapper.Map<List<object>>(modulos);
             return Task.FromResult(nombresDeCategorias);
         }
     }

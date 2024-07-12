@@ -4,6 +4,8 @@ namespace EduServer_Plataform.Application.Services.Command.Programa
 {
     public class CreatePrograma : IRequest<Guid>
     {
-        public List<ProgramaModel> listPrograma { get; set; }
+        public string Nombre { get; set; }
+        public string Duracion { get; set; }
+        public string TotalPrecio { get; set; }
     }
 }

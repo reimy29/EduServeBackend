@@ -23,10 +23,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.calificacion
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "Los datos del registro son inexistentes" });
             }
 
-            calificacion.Descripcion = request.Descripcion ?? calificacion.Descripcion;
+            /*calificacion.Descripcion = request.Descripcion ?? calificacion.Descripcion;
             calificacion.Inscrito = request.Inscrito ?? calificacion.Inscrito;
             calificacion.Nota = request.Nota ?? calificacion.Nota;
-
+*/
             var response = await _context.SaveChangesAsync();
 
             if (response > 0)
