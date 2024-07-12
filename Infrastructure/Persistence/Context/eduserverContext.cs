@@ -896,7 +896,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                     entity.Property(e => e.AnioAdmision)
                         .HasColumnType("date")
-                        .IsRequired(false)
+                        .IsRequired()
                         .HasColumnName("anioAdmision");
 
                     entity.Property(e => e.Celular).HasColumnName("celular").IsRequired();
