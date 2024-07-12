@@ -74,7 +74,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Dia
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
-                    nombreDia = param.NombreDia
+                    nombre = param.Nombre
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

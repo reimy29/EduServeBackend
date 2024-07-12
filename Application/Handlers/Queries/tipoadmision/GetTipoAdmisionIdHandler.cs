@@ -5,16 +5,16 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.tipoadmision
 {
-    public class GetTipoAdmisionHandler : IRequestHandler<GetTipoAdmision, TipoAdmisionDTO>
+    public class GetTipoAdmisionIdHandler : IRequestHandler<GetTipoAdmisionId, TipoAdmisionDTO>
     {
         private readonly ITipoAdmision _ITipoAdmision;
 
-        public GetTipoAdmisionHandler(ITipoAdmision tipoadmision)
+        public GetTipoAdmisionIdHandler(ITipoAdmision tipoadmision)
         {
             _ITipoAdmision = tipoadmision;
         }
 
-        public async Task<TipoAdmisionDTO> Handle(GetTipoAdmision request, CancellationToken cancellationToken)
+        public async Task<TipoAdmisionDTO> Handle(GetTipoAdmisionId request, CancellationToken cancellationToken)
         {
             var tipoadmision = await _ITipoAdmision.ObtenerTipoAdmisionId(request.IdTipoAdmision);
 

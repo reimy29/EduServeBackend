@@ -22,12 +22,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de la inscripcion seleccionada" });
             }
-
-            inscripcion.FechaInscripcion = request.FechaInscripcion ?? inscripcion.FechaInscripcion;
-            inscripcion.MetodoPago = request.MetodoPago ?? inscripcion.MetodoPago;
+                     
             inscripcion.Descripcion = request.Descripcion ?? inscripcion.Descripcion;
             inscripcion.IdPrograma = request.IdPrograma ?? inscripcion.IdPrograma;
-            inscripcion.IdPersona = request.IdPersona ?? inscripcion.IdPersona;
+            inscripcion.IdEstudiante = request.IdEstudiante ?? inscripcion.IdEstudiante;
             inscripcion.IdCursoExtra = request.IdCursoExtra ?? inscripcion.IdCursoExtra;
            
             var response = await _context.SaveChangesAsync();

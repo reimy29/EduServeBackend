@@ -16,9 +16,8 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data, token);
         }
 
-
         //[Authorize(Roles = "ADM,SECT")]
-        [HttpPut()]
+        [HttpPut("{id}")]
         public async Task<ActionResult<int>> UpdatePersona(UpdatePersona data, CancellationToken token)
         {
             return await Mediator.Send(data, token);

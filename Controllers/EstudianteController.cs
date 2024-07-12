@@ -35,22 +35,8 @@ namespace EduServer_Plataform.Controllers
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete()]
         public async Task<ActionResult<int>> EliminarEstudiante(Guid id, CancellationToken token)
-        {
-<<<<<<< HEAD
-            //try
-            //{
-            //    token.ThrowIfCancellationRequested();
-            //    await Task.Delay(5000, token);
-            //}
-            //catch (OperationCanceledException)
-            //{
-            //    return BadRequest();
-            //}
-            return await Mediator.Send(new DeleteEstudiante { IdEstudiante = codEst });
-=======
-            
-            return await Mediator.Send(new DeleteEstudiante { IdPersona = id });
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
+        {    
+            return await Mediator.Send(new DeleteEstudiante { IdEstudiante = id });
         }
 
     }

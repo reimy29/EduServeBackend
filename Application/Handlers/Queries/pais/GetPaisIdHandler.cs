@@ -5,16 +5,16 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.pais
 {
-    public class GetPaisHandler : IRequestHandler<GetPais, PaisDTO>
+    public class GetPaisIdHandler : IRequestHandler<GetPaisId, PaisDTO>
     {
         private readonly IPais _IPais;
 
-        public GetPaisHandler(IPais pais) 
+        public GetPaisIdHandler(IPais pais) 
         {
             _IPais = pais;
         }
 
-        public async Task<PaisDTO> Handle(GetPais request, CancellationToken cancellationToken)
+        public async Task<PaisDTO> Handle(GetPaisId request, CancellationToken cancellationToken)
         {
             var pais = await _IPais.ObtenerPaisId(request.IdPais);
 

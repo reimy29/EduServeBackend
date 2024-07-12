@@ -26,7 +26,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                 select new EstudianteDTO
                 {
                     IdPersona = est.IdPersona,
-                    Org_Social = est.Org_Social,
+                    IdOrganizacionSocial = est.IdOrganizacionSocial,
                     IdTipoAdmision = est.IdTipoAdmision
                 };
 

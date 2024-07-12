@@ -29,26 +29,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
         }
         public async Task<Guid> Handle(CreatePrograma request, CancellationToken cancellationToken)
         {
-
-<<<<<<< HEAD
-            var dt = new DataTable();
-            dt.Columns.Add("categoria", typeof(Guid));
-            dt.Columns.Add("nombre", typeof(string));
-            dt.Columns.Add("fechaInicio", typeof(DateTime));
-            dt.Columns.Add("fechaFin", typeof(DateTime));
-
-            /*foreach (var item in request.listPrograma)
-            {
-                dt.Rows.Add(item.IdCategoria, item.Nombre, item.FechaInicio, item.FechaFin);
-            }*/
-=======
             var programa = new ProgramaDTO
             {
                 Nombre = request.Nombre,
                 Duracion = request.Duracion,
                 TotalPrecio = request.TotalPrecio
             };
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
             var resultado = await _programarepository.RegisterPrograma(programa, cancellationToken);
 

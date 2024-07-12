@@ -17,14 +17,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
 
         public async Task<int> Handle(UpdateDepartamento request, CancellationToken cancellationToken)
         {
-            var departamento = await _context.Depatamento.FindAsync(request.IdDepartamento);
+            
+            var departamento = await _context.Departamento.FindAsync(request.IdDepartamento);
 
             if (departamento == null) 
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el departamento seleccionada"});
             }
 
-            departamento.NombreDepartamento = request.NombreDepartamento ?? departamento.NombreDepartamento;
+            departamento.Nombre = request.NombreDepartamento ?? departamento.Nombre;
 
             var response = await _context.SaveChangesAsync();
 

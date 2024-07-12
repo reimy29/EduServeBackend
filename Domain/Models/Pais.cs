@@ -1,6 +1,4 @@
-﻿using System.Collections.ObjectModel;
-
-namespace EduServer_Plataform.Domain.Models
+﻿namespace EduServer_Plataform.Domain.Models
 {
     public class Pais:BaseEntity
     { 

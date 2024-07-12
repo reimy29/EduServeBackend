@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
         {
             public ValidaDepartamento()
             {
-                RuleFor(x => x.NombreDepartamento).NotEmpty();
+                RuleFor(x => x.Nombre).NotEmpty();
             }
         }
 
@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
         {
             var departamento = new DepartamentoDTO
             {
-                NombreDepartamento = request.NombreDepartamento,
+                Nombre = request.Nombre,
                 IdPais = request.IdPais
             };
 

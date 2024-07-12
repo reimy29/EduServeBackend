@@ -22,10 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el programa seleccionada" });
             }
-<<<<<<< HEAD
-=======
 
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             programa.Nombre = request.Nombre ?? programa.Nombre;
             programa.Duracion = request.Duracion ?? programa.Duracion;
             programa.TotalPrecio = request.TotalPrecio ?? programa.TotalPrecio;

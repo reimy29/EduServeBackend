@@ -20,22 +20,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
         {
             public ValidaRegistro()
             {
-<<<<<<< HEAD
-                IdRegistro = IdReg,
-                FechaRegistro = DateTime.Now,
-                Estado =  request.Estado,
-                TotalPrecio = request.TotalPrecio,
-                IdGrupo = request.IdGrupo,
-                IdEstudiante = request.IdEstudiante,
-                NotaFinal= request.NotaFinal
+            
 
-=======
-                RuleFor(x => x.FechaRegistro).NotEmpty().WithMessage("Ingrese la fecha de registro, no se puede envia un campo vacio");
-                RuleFor(x => x.Estado).NotEmpty().WithMessage("Ingrese el estado, no se puede enviar un campo vacio");
+                RuleFor(x => x.FechaRegistro).NotEmpty().WithMessage("Ingrese la fecha de registro, no se puede envia un campo vacio");              
                 RuleFor(x => x.NotaFinal).NotEmpty().WithMessage("Ingrese la nota final, no se puede enviar un campo vacio");
                 RuleFor(x => x.TotalPrecio).NotEmpty().WithMessage("Ingrese el total de precio, no se puede envia un campo vacio");
                 RuleFor(x => x.IdGrupo).NotEmpty().WithMessage("Ingrese el grupo, no se puede enviar un campo vacio");
-                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("Ingrese el estudiante, no se puede enviar un campo vacio");
+                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("Ingrese el estudiante, no se puede enviar un campo vacio");
             }
         }
         public async Task<Guid> Handle(CreateRegistro request, CancellationToken cancellationToken)
@@ -48,8 +39,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 NotaFinal = request.NotaFinal,
                 TotalPrecio = request.TotalPrecio,
                 IdGrupo = request.IdGrupo,
-                IdPersona = request.IdPersona
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
+                IdEstudiante = request.IdEstudiante
+
             };
 
             var resultado = await _registrorepository.RegisterRegistro(registro, cancellationToken);

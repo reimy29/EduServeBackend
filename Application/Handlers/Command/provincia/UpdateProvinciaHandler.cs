@@ -24,7 +24,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro la provincia seleccionada"});
             }
 
-            provincia.NombreProvincia = request.NombreProvincia ?? provincia.NombreProvincia;
+            provincia.Nombre = request.Nombre ?? provincia.Nombre;
 
             var response = await _context.SaveChangesAsync();
 

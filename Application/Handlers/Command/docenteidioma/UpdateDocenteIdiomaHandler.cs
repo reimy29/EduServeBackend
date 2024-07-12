@@ -22,7 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.docenteidioma
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de docente idioma seleccionada" });
             }
 
-            docenteidioma.IdPersona = request.IdPersona ?? docenteidioma.IdPersona;
+            docenteidioma.IdDocente = request.IdDocente ?? docenteidioma.IdDocente;
             docenteidioma.IdIdioma = request.IdIdioma ?? docenteidioma.IdIdioma;
             
             var response = await _context.SaveChangesAsync();

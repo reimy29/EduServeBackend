@@ -5,6 +5,6 @@ namespace EduServer_Plataform.Application.Services.Queries.Estudiante
 {
     public class GetEstudianteId : IRequest<EstudianteDTO>
     {
-        public Guid IdPersona { get; set; }
+        public Guid IdEstudiante { get; set; }
     }
 }

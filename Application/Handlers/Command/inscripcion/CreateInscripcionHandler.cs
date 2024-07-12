@@ -22,8 +22,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
         {
             public ValidaInscripcion()
             {
-                RuleFor(x => x.FechaInscripcion).NotEmpty().WithMessage("Ingrese la fecha de inscripcion no se puede envia un campo vacio");
-                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("Ingrese la persona no puede estar un campo vacio");
+                
+                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("Ingrese la persona no puede estar un campo vacio");
             }
         }
 
@@ -32,11 +32,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
 
             var inscripcion = new InscripcionDTO
             {
-                FechaInscripcion = request.FechaInscripcion,
-                MetodoPago = request.MetodoPago,
+      
+               /* MetodoPago = request.MetodoPago,*/
                 Descripcion = request.Descripcion,
                 IdPrograma = request.IdPrograma,
-                IdPersona = request.IdPersona,
+                IdEstudiante = request.IdEstudiante,
                 IdCursoExtra = request.IdCursoExtra
             };
 

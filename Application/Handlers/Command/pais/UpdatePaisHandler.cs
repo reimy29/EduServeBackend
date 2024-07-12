@@ -25,7 +25,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el pais seleccionada" });
             }
 
-            pais.NombrePais = request.NombrePais ?? pais.NombrePais;
+            pais.Nombre = request.Nombre ?? pais.Nombre;
 
             var response = await _context.SaveChangesAsync();
 

@@ -1,19 +1,9 @@
 using EduServer_Plataform.Application.Services.Command.Persona;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper;
-<<<<<<< HEAD
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa;
-=======
-//using EduServer_Plataform.Infrastructure.Configuration.Dapper.Categoria;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante;
-//using EduServer_Plataform.Infrastructure.Configuration.Dapper.Materia;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
-//using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pago;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.CursoExtra;
@@ -27,7 +17,6 @@ using EduServer_Plataform.Infrastructure.Configuration.Dapper.Dia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Horario;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Modalidad;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Turno;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.GrupoTurno;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaIdioma;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Unidad;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
@@ -37,7 +26,6 @@ using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Departamento;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Provincia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAdmision;
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 using EduServer_Plataform.Infrastructure.Helpers.Middleware;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
@@ -98,14 +86,6 @@ builder.Services.Configure<ConectionConfiguration>(configuration.GetSection("Con
 builder.Services.AddTransient<IFactoryConnection, FactoryConnection>();
 builder.Services.AddScoped<IDocente, DocenteRepository>();
 builder.Services.AddScoped<IPersona, PersonaRepository>();
-<<<<<<< HEAD
-/*builder.Services.AddScoped<IIdioma, IdiomaRepository>();*/
-builder.Services.AddScoped<IEstudiante, EstudianteRepository>();
-builder.Services.AddScoped<IPrograma, ProgramaRepository>();
-builder.Services.AddScoped<IPaginacion, PaginacionRepository>();
-
-
-=======
 builder.Services.AddScoped<IPais, PaisRepository>();
 builder.Services.AddScoped<IDepartamento, DepartamentoRepository>();
 builder.Services.AddScoped<IProvincia, ProvinciaRepository>();
@@ -115,7 +95,6 @@ builder.Services.AddScoped<IHorario, HorarioRepository>();
 builder.Services.AddScoped<IDia, DiaRepository>();
 builder.Services.AddScoped<IModalidad, ModalidadRepository>();
 builder.Services.AddScoped<ITurno, TurnoRepository>();
-builder.Services.AddScoped<IGrupoTurno, GrupoTurnoRepository>();
 builder.Services.AddScoped<IEstudiante, EstudianteRepository>();
 builder.Services.AddScoped<IPrograma, ProgramaRepository>();
 builder.Services.AddScoped<ICursoExtra, CursoExtraRepository>();
@@ -130,7 +109,6 @@ builder.Services.AddScoped<IUnidad, UnidadRepository>();
 builder.Services.AddScoped<IDocenteIdioma, DocenteIdiomaRepository>();
 builder.Services.AddScoped<IProgramaIdioma, ProgramaIdiomaRepository>();
 builder.Services.AddScoped<ICursoExtraPrograma, CursoExtraProgramaRepository>();
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
 //MediaTR                                                             typeof(consulta.Manejador).Assembly
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));

@@ -76,7 +76,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Provincia
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
-                    nombreProvincia = param.NombreProvincia,
+                    nombre = param.Nombre,
                     idDepartamento = param.IdDepartamento
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

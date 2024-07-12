@@ -18,7 +18,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
         public async Task<int> Handle(DeleteDepartamento request, CancellationToken cancellationToken)
         {
             var departamento = await _context
-                .Depatamento
+                .Departamento
                 .FindAsync(request.IdDepartamento);
 
             if (departamento == null) 

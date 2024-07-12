@@ -77,14 +77,14 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
-                    grupoNombre = param.GrupoNombre,
+                    nombre = param.Nombre,
                     cupos = param.Cupos,
                     cuentazoom = param.CuentaZoom,
-                    contraseña = param.Contraseña,
+                    contrasenaZoom = param.ContrasenaZoom,
                     nombreAuxiliar = param.NombreAuxiliar,
                     celularAuxiliar = param.CelularAuxiliar,
                     idModulo = param.IdModulo,
-                    idPersona = param.IdPersona,
+                    idDocente = param.IdDocente,
                     idModalidad = param.IdModalidad
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

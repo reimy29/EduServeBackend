@@ -22,7 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del dia seleccionada" });
             }
 
-            dia.NombreDia = request.NombreDia ?? dia.NombreDia;
+            dia.Nombre = request.Nombre ?? dia.Nombre;
             
             var response = await _context.SaveChangesAsync();
 

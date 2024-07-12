@@ -18,8 +18,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
             //_docenterepository = docentereporitory;
             _context = context;
         }
-
-<<<<<<< HEAD
         public class ValidaDocente : AbstractValidator<DeleteDocente>
         {
             public ValidaDocente()
@@ -31,17 +29,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
 
         public async Task<int> Handle(DeleteDocente request, CancellationToken cancellationToken)
         {
-            var doct = await _context
+            var docente = await _context
                     .Docente
                     .FindAsync(request.IdDocente);
 
-            if (doct == null)
-=======
-        public async Task<int> Handle(DeleteDocente request, CancellationToken cancellationToken)
-        {
-            var docente = await _context.Docente.FindAsync(new object[] { request.IdPersona }, cancellationToken);
             if (docente == null)
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No existe información para este docente" });
             }

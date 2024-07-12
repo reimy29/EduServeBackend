@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
         {
             public ValidaPais()
             {
-                RuleFor(x => x.NombrePais).NotEmpty();
+                RuleFor(x => x.Nombre).NotEmpty();
             }
         }
 
@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
         {
             var pais = new PaisDTO
             {
-                NombrePais = request.NombrePais
+                Nombre = request.Nombre
             };
 
             var resultado = await _paisrepository.RegisterPais(pais, cancellationToken);

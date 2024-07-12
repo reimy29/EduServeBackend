@@ -74,9 +74,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Horario
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
                     horaInicio = param.HoraInicio,
-                    horaFin = param.HoraFin,
-                    nroAula = param.NroAula,
-                    idGrupo = param.IdGrupo,
+                    horaFin = param.HoraFin,                 
                     idDia = param.IdDia
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Domain.Models
     {
         Vigente,
         Congelado
-    }//solo ejemplo de nombre de estados
+    }
     public partial class Modulo : BaseEntity
     {
         public Modulo() 
@@ -23,13 +23,14 @@ namespace EduServer_Plataform.Domain.Models
         public Guid IdModulo { get; set; }
         public string Nombre { get; set; }
         public string Sigla { get; set; }
-        public ModuloEstado Estado { get; set; }//dato de tipo Enum porque se usara logica segun un estado
+        public ModuloEstado Estado { get; set; }
         public Guid IdIdioma { get; set; }
         public Guid IdNivel { get; set; }
 
         public virtual Idioma IdIdiomaNavigation { get; set; } 
         public virtual Nivel IdNivelNavigation { get; set; } 
         public virtual ICollection<EleccionIdioma> EleccionIdioma { get; set; } = new HashSet<EleccionIdioma>();
+        public virtual ICollection<Grupo> Grupo { get; set; } = new HashSet<Grupo>();
         public virtual ICollection<Unidad> Unidad { get; set; } = new HashSet<Unidad>();
     }
 }

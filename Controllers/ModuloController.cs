@@ -14,13 +14,6 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data, token);
         }
 
-<<<<<<< HEAD
-        [Authorize(Roles = "ADM,SECT,DOC,EST")]
-        [HttpGet("search/year/{year}")]
-        public async Task<ActionResult<List<object>>> GetActivityStudent(Guid idModulo)
-        {
-            return await Mediator.Send(new GetModuloById { IdModulo = idModulo });
-=======
         [HttpPut()]
         public async Task<ActionResult<int>> UpdateModulo(UpdateModulo data, CancellationToken token)
         {
@@ -31,7 +24,6 @@ namespace EduServer_Plataform.Controllers
         public async Task<ActionResult<int>> DeleteModulo(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteModulo { IdModulo = id }, token);
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
         }
     }
 }

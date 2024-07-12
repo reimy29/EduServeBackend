@@ -5,7 +5,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.persona
 {
-    public class GetPersonaIdHandler : IRequestHandler<GetPersonaById, PersonaDTO>
+    public class GetPersonaIdHandler : IRequestHandler<GetPersonaId, PersonaDTO>
     {
         private readonly IPersona _IPersona;
 
@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.persona
             _IPersona = persona;
         }
 
-        public async Task<PersonaDTO> Handle(GetPersonaById request, CancellationToken cancellationToken)
+        public async Task<PersonaDTO> Handle(GetPersonaId request, CancellationToken cancellationToken)
         {
             var persona = await _IPersona.ObtenerPersonaId(request.IdPersona);
             if (persona == null)

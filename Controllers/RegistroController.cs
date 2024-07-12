@@ -8,24 +8,6 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class RegistroController : CustomControllerBase
     {
-<<<<<<< HEAD
-        [Authorize(Roles = "ADM,EST")]
-        [HttpGet("search/student/{student}")]
-        public async Task<ActionResult<List<object>>> GetRegister(string student)
-        {
-            return await Mediator.Send(new GetRegistro { IdEstudiante = student });
-        }
-
-        /*[Authorize(Roles = "ADM,DOC,EST")]
-        [HttpGet("search/matter/{idMatter}")]
-        public async Task<ActionResult<List<object>>> GetRegisterStudent(Guid idIdioma)
-        {
-            return await Mediator.Send(new GetRegistroEstudiante { idIdioma = idIdioma });
-        }*/
-
-        [Authorize(Roles = "ADM,SECT")]
-=======
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
         [HttpPost()]
         public async Task<ActionResult<Guid>> CreateRegistro(CreateRegistro data, CancellationToken token)
         {

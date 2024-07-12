@@ -27,14 +27,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             public ValidaEstudiante()
             {
-<<<<<<< HEAD
-                /*RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
-                RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");*/
-=======
                 RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El Id Persona no puede estar con un campo vacio");
                 //RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");
                 RuleFor(x => x.IdTipoAdmision).NotEmpty().WithMessage("El Id Tipo de Admision no puede estar vacio");
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             }
         }
 
@@ -42,26 +37,17 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             var estudiante = new EstudianteDTO
             {
-<<<<<<< HEAD
-               /* CodEstudiante = "Est-" + personaCi.Ci,
                 IdPersona = request.IdPersona,
-                IdPrograma = request.IdPrograma*/
-=======
-                IdPersona = request.IdPersona,
-                Org_Social = request.Org_Social,
+                IdOrganizacionSocial = request.IdOrganizacionSocial,
                 IdTipoAdmision = request.IdTipoAdmision
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
+
             };
 
             var resultado = await _estudianterepository.RegisterEstudiante(estudiante, cancellationToken);
 
             if (resultado != Guid.Empty) 
             {
-<<<<<<< HEAD
-               /* return estudianteDto.CodEstudiante;*/
-=======
                 return resultado;
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             }
             throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del estudiante, verifique que los datos enviados sean validos" });
         }

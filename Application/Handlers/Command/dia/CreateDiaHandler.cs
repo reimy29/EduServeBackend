@@ -20,7 +20,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
         {
             public ValidaDia()
             {
-                RuleFor(x => x.NombreDia).NotEmpty().WithMessage("Ingrese el dia, no se puede envia un campo vacio");
+                RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el dia, no se puede envia un campo vacio");
             }
         }
         public async Task<Guid> Handle(CreateDia request, CancellationToken cancellationToken)
@@ -28,7 +28,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
 
             var dia = new DiaDTO
             {
-                NombreDia = request.NombreDia
+                Nombre = request.Nombre
             };
 
             var resultado = await _diarepository.RegisterDia(dia, cancellationToken);

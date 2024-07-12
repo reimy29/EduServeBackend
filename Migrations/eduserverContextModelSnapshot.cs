@@ -4,7 +4,6 @@ using EduServer_Plataform.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -12,11 +11,9 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EduServer_Plataform.Migrations
 {
     [DbContext(typeof(eduserverContext))]
-    [Migration("20240710215010_EduActualizado")]
-    partial class EduActualizado
+    partial class eduserverContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -30,6 +27,28 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid>("IdCursoExtra")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<DateTime>("HoraFin")
                         .HasColumnType("datetime2")
@@ -57,6 +76,28 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idcursoextraprograma");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("IdCursoExtra")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idcursoextra");
@@ -79,18 +120,39 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid>("IdDepartamento")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idDepartamento")
-                        .HasDefaultValueSql("(newid())");
+                        .HasColumnName("idDepartamento");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("IdPais")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idpais");
 
-                    b.Property<string>("NombreDepartamento")
+                    b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
-                        .HasColumnName("nombreDepartamento");
+                        .HasColumnName("nombre");
 
                     b.HasKey("IdDepartamento")
                         .HasName("PK_departamento");
@@ -107,10 +169,32 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idDia");
 
-                    b.Property<string>("NombreDia")
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnName("nombreDia");
+                        .HasColumnName("nombre");
 
                     b.HasKey("IdDia");
 
@@ -122,25 +206,49 @@ namespace EduServer_Plataform.Migrations
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.DocenteIdioma", b =>
                 {
                     b.Property<Guid>("IdDocenteIdioma")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("iddocenteidioma");
+                        .HasColumnName("idDocenteIdioma");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdDocente")
+                        .HasMaxLength(40)
+                        .IsUnicode(false)
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idDocente");
 
                     b.Property<Guid>("IdIdioma")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("ididioma");
+                        .HasColumnName("idIdioma");
 
-                    b.Property<Guid>("IdPersona")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idpersona");
+                    b.HasKey("IdDocenteIdioma")
+                        .HasName("PK_docenteIdioma");
 
-                    b.HasKey("IdDocenteIdioma");
+                    b.HasIndex("IdDocente");
 
                     b.HasIndex("IdIdioma");
 
-                    b.HasIndex("IdPersona");
-
-                    b.ToTable("docenteidioma", (string)null);
+                    b.ToTable("docenteIdioma", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.EleccionIdioma", b =>
@@ -149,6 +257,28 @@ namespace EduServer_Plataform.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idEleccionIdioma");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("IdIdioma")
                         .HasColumnType("uniqueidentifier")
@@ -168,10 +298,7 @@ namespace EduServer_Plataform.Migrations
 
                     b.HasIndex("IdInscripcion");
 
-                    b.HasIndex("IdModulo")
-                        .IsUnique();
-
-                    b.HasIndex(new[] { "IdEleccionIdioma" }, "IX_eleccionIdioma_idEleccionIdioma");
+                    b.HasIndex("IdModulo");
 
                     b.ToTable("eleccionIdioma", (string)null);
                 });
@@ -180,89 +307,94 @@ namespace EduServer_Plataform.Migrations
                 {
                     b.Property<Guid>("IdGrupo")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idGrupo");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CelularAuxiliar")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("celularauxiliar");
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("celularAuxiliar");
 
-                    b.Property<string>("Contraseña")
+                    b.Property<string>("ContrasenaZoom")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("contrasenaZoom");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("contraseña");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CuentaZoom")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("cuentazoom");
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("cuentaZoom");
 
-                    b.Property<string>("Cupos")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                    b.Property<int>("Cupos")
+                        .HasColumnType("int")
                         .HasColumnName("cupos");
 
-                    b.Property<string>("GrupoNombre")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("gruponombre");
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdDocente")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idDocente");
 
                     b.Property<Guid>("IdModalidad")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idmodalidad");
+                        .HasColumnName("idModalidad");
 
                     b.Property<Guid>("IdModulo")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idmodulo");
-
-                    b.Property<Guid>("IdPersona")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idpersona");
-
-                    b.Property<string>("NombreAuxiliar")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("nombreauxiliar");
-
-                    b.HasKey("IdGrupo");
-
-                    b.HasIndex("IdModalidad");
-
-                    b.HasIndex("IdModulo");
-
-                    b.HasIndex("IdPersona");
-
-                    b.ToTable("Grupo");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.GrupoTurno", b =>
-                {
-                    b.Property<Guid>("IdGrupoTurno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idGrupoTurno");
-
-                    b.Property<Guid>("IdGrupo")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idGrupo");
+                        .HasColumnName("idModulo");
 
                     b.Property<Guid>("IdTurno")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idTurno");
 
-                    b.HasKey("IdGrupoTurno");
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("nombre");
 
-                    b.HasIndex("IdGrupo");
+                    b.Property<string>("NombreAuxiliar")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("nombreAuxiliar");
+
+                    b.HasKey("IdGrupo")
+                        .HasName("PK_grupo");
+
+                    b.HasIndex("IdDocente");
+
+                    b.HasIndex("IdModalidad");
+
+                    b.HasIndex("IdModulo");
 
                     b.HasIndex("IdTurno");
 
-                    b.HasIndex(new[] { "IdGrupoTurno" }, "IX_grupoturno_idGrupoTurno");
-
-                    b.ToTable("grupoturno", (string)null);
+                    b.ToTable("grupo", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Horario", b =>
@@ -271,6 +403,28 @@ namespace EduServer_Plataform.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idHorario");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<TimeSpan>("HoraFin")
                         .HasColumnType("time")
@@ -284,90 +438,121 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idDia");
 
-                    b.Property<Guid>("IdGrupo")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idGrupo");
-
-                    b.Property<string>("NroAula")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)")
-                        .HasColumnName("nroAula");
-
-                    b.HasKey("IdHorario");
+                    b.HasKey("IdHorario")
+                        .HasName("PK_horario");
 
                     b.HasIndex("IdDia");
-
-                    b.HasIndex("IdGrupo");
-
-                    b.HasIndex(new[] { "IdHorario" }, "IX_horario_idHorario");
 
                     b.ToTable("horario", (string)null);
                 });
 
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Idioma", b =>
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.HorarioGrupo", b =>
                 {
-                    b.Property<Guid>("IdIdioma")
+                    b.Property<Guid>("IdHorarioGrupo")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idIdioma");
+                        .HasColumnName("idHorarioGrupo");
 
-                    b.Property<string>("Nombre")
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("nombre");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("IdIdioma");
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
 
-                    b.HasIndex(new[] { "IdIdioma" }, "IX_idioma_idIdioma");
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("idioma", (string)null);
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdGrupo")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idGrupo");
+
+                    b.Property<Guid>("IdHorario")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idHorario");
+
+                    b.Property<int?>("NroAula")
+                        .HasColumnType("int")
+                        .HasColumnName("nroAula");
+
+                    b.HasKey("IdHorarioGrupo")
+                        .HasName("PK_horarioGrupo");
+
+                    b.HasIndex("IdGrupo");
+
+                    b.HasIndex("IdHorario");
+
+                    b.ToTable("horarioGrupo", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Inscripcion", b =>
                 {
                     b.Property<Guid>("IdInscripcion")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idInscripcion");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Descripcion")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)")
                         .HasColumnName("descripcion");
 
-                    b.Property<DateTime>("FechaInscripcion")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("fechainscripcion");
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<Guid?>("IdCursoExtra")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idcursoextra");
+                        .HasColumnName("idCursoExtra");
 
-                    b.Property<Guid>("IdPersona")
+                    b.Property<Guid>("IdEstudiante")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idpersona");
+                        .HasColumnName("idEstudiante");
 
                     b.Property<Guid?>("IdPrograma")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idprograma");
-
-                    b.Property<string>("MetodoPago")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("metodopago");
+                        .HasColumnName("idPrograma");
 
                     b.HasKey("IdInscripcion");
 
                     b.HasIndex("IdCursoExtra");
 
-                    b.HasIndex("IdPersona");
+                    b.HasIndex("IdEstudiante")
+                        .IsUnique();
 
                     b.HasIndex("IdPrograma");
 
-                    b.ToTable("Inscripcion");
+                    b.ToTable("inscripcion", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modalidad", b =>
@@ -375,16 +560,17 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid>("IdModalidad")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idmodalidad");
+                        .HasColumnName("idModalidad");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(40)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("nombre");
 
-                    b.HasKey("IdModalidad");
+                    b.HasKey("IdModalidad")
+                        .HasName("PK_modalidad");
 
                     b.ToTable("modalidad", (string)null);
                 });
@@ -396,20 +582,34 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idModulo");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Estado")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("Vigente")
                         .HasColumnName("estado");
 
-                    b.Property<DateTime>("FechaFin")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("fechaFin");
-
-                    b.Property<DateTime>("FechaInicio")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("fechaInicio");
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("IdIdioma")
                         .HasColumnType("uniqueidentifier")
@@ -421,18 +621,23 @@ namespace EduServer_Plataform.Migrations
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(30)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                        .HasColumnType("varchar(30)")
                         .HasColumnName("nombre");
+
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("sigla");
 
                     b.HasKey("IdModulo");
 
                     b.HasIndex("IdIdioma");
 
                     b.HasIndex("IdNivel");
-
-                    b.HasIndex(new[] { "IdModulo" }, "IX_modulo_idModulo");
 
                     b.ToTable("modulo", (string)null);
                 });
@@ -444,18 +649,85 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idNivel");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(20)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                        .HasColumnType("varchar(20)")
                         .HasColumnName("nombre");
 
                     b.HasKey("IdNivel");
 
-                    b.HasIndex(new[] { "IdNivel" }, "IX_nivel_idNivel");
-
                     b.ToTable("nivel", (string)null);
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.OrganizacionSocial", b =>
+                {
+                    b.Property<Guid>("IdOrganizacionSocial")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idOrganizacionSocial");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("nombre");
+
+                    b.HasKey("IdOrganizacionSocial")
+                        .HasName("PK_organizacionSocial");
+
+                    b.ToTable("organizacionSocial", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
@@ -463,14 +735,36 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid>("IdPais")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idpais")
-                        .HasDefaultValueSql("(newid())");
+                        .HasColumnName("idpais");
 
-                    b.Property<string>("NombrePais")
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("nombrePais");
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("nombre");
 
                     b.HasKey("IdPais")
                         .HasName("PK_pais");
@@ -484,11 +778,33 @@ namespace EduServer_Plataform.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Duracion")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("duracion");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -514,13 +830,33 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idprogramaidioma");
 
-                    b.Property<Guid?>("IdIdioma")
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdIdioma")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ididioma");
 
-                    b.Property<Guid?>("IdPrograma")
-                        .IsRequired()
+                    b.Property<Guid>("IdPrograma")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idprograma");
 
@@ -538,18 +874,40 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid>("IdProvincia")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idprovincia")
-                        .HasDefaultValueSql("(newid())");
+                        .HasColumnName("idProvincia");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("IdDepartamento")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("iddepartamento");
+                        .HasColumnName("idDepartamento");
 
-                    b.Property<string>("NombreProvincia")
+                    b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("nombreProvincia");
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("nombre");
 
                     b.HasKey("IdProvincia")
                         .HasName("PK_provincia");
@@ -566,26 +924,55 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idregistro");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Estado")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Progreso")
                         .HasColumnName("estado");
 
                     b.Property<DateTime>("FechaRegistro")
                         .HasColumnType("datetime2")
                         .HasColumnName("fecharegistro");
 
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdEstudiante")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idEstudiante");
+
                     b.Property<Guid>("IdGrupo")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idgrupo");
 
-                    b.Property<Guid>("IdPersona")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idpersona");
+                    b.Property<Guid?>("IdiomaIdIdioma")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<float>("NotaFinal")
-                        .HasColumnType("real")
+                    b.Property<int?>("NotaFinal")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
                         .HasColumnName("notafinal");
 
                     b.Property<float>("TotalPrecio")
@@ -594,9 +981,11 @@ namespace EduServer_Plataform.Migrations
 
                     b.HasKey("IdRegistro");
 
+                    b.HasIndex("IdEstudiante");
+
                     b.HasIndex("IdGrupo");
 
-                    b.HasIndex("IdPersona");
+                    b.HasIndex("IdiomaIdIdioma");
 
                     b.ToTable("registro", (string)null);
                 });
@@ -606,14 +995,34 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid>("IdTipoAdmision")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idTipoAdmision")
-                        .HasDefaultValueSql("(newid())");
+                        .HasColumnName("idTipoAdmision");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
                         .HasColumnName("nombre");
 
                     b.HasKey("IdTipoAdmision")
@@ -629,16 +1038,36 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idTurno");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(40)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                        .HasColumnType("varchar(40)")
                         .HasColumnName("nombre");
 
                     b.HasKey("IdTurno");
-
-                    b.HasIndex(new[] { "IdTurno" }, "IX_turno_idTurno");
 
                     b.ToTable("turno", (string)null);
                 });
@@ -650,35 +1079,53 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idunidad");
 
-                    b.Property<string>("Descripcion")
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Descripcion")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("descripcion");
 
                     b.Property<string>("Documento")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
                         .HasColumnName("documento");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("IdModulo")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idmodulo");
 
                     b.Property<string>("Nombre")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("nombre");
 
-                    b.Property<string>("NroUnidad")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                    b.Property<int>("NroUnidad")
+                        .HasColumnType("int")
                         .HasColumnName("nrounidad");
 
-                    b.HasKey("IdUnidad");
+                    b.HasKey("IdUnidad")
+                        .HasName("PK_unidad");
 
                     b.HasIndex("IdModulo");
 
@@ -758,11 +1205,23 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Models.Docente", b =>
                 {
-                    b.Property<Guid>("IdPersona")
-                        .HasMaxLength(20)
-                        .IsUnicode(false)
+                    b.Property<Guid>("IdDocente")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idPersona");
+                        .HasColumnName("idDocente");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Cv")
                         .HasMaxLength(100)
@@ -770,7 +1229,20 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("varchar(100)")
                         .HasColumnName("cv");
 
-                    b.HasKey("IdPersona");
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdPersona")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idPersona");
+
+                    b.HasKey("IdDocente");
 
                     b.HasIndex(new[] { "IdPersona" }, "IX_docente_idPersona");
 
@@ -779,27 +1251,106 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
                 {
+                    b.Property<Guid>("IdEstudiante")
+                        .ValueGeneratedOnAdd()
+                        .IsUnicode(false)
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idEstudiante");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("IdOrganizacionSocial")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idOrganizacionSocial");
+
                     b.Property<Guid>("IdPersona")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idPersona");
 
                     b.Property<Guid>("IdTipoAdmision")
                         .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idtipoadmision");
+                        .HasColumnName("IdTipoAdmision");
 
-                    b.Property<string>("Org_Social")
-                        .HasMaxLength(200)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(200)")
-                        .HasColumnName("org_Social");
+                    b.HasKey("IdEstudiante");
 
-                    b.HasKey("IdPersona");
+                    b.HasIndex("IdOrganizacionSocial");
 
                     b.HasIndex("IdTipoAdmision");
 
                     b.HasIndex(new[] { "IdPersona" }, "IX_estudiante_idPersona");
 
                     b.ToTable("estudiante", (string)null);
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Models.Idioma", b =>
+                {
+                    b.Property<Guid>("IdIdioma")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idIdioma");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(60)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(15)")
+                        .HasColumnName("sigla");
+
+                    b.HasKey("IdIdioma")
+                        .HasName("PK_idioma");
+
+                    b.HasIndex(new[] { "IdIdioma" }, "IX_idioma_idIdioma");
+
+                    b.ToTable("idioma", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Models.Persona", b =>
@@ -810,36 +1361,57 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnName("idPersona")
                         .HasDefaultValueSql("(newid())");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime?>("AnioAdmision")
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 
-                    b.Property<string>("Celular")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                    b.Property<long>("Celular")
+                        .HasColumnType("bigint")
                         .HasColumnName("celular");
 
                     b.Property<string>("Ci")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)")
-                        .HasColumnName("ci");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Correo")
-                        .IsRequired()
                         .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                        .HasColumnType("nvarchar(100)")
                         .HasColumnName("correo");
 
-                    b.Property<Guid>("Departamentoid")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("departamentoid");
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("FechaNacimiento")
                         .HasColumnType("date")
                         .HasColumnName("fechaNacimiento");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdDepartamento")
+                        .IsUnicode(false)
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idDepartamento");
+
+                    b.Property<Guid?>("IdProvincia")
+                        .IsUnicode(false)
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idProvincia");
 
                     b.Property<string>("NombreCompleto")
                         .IsRequired()
@@ -848,16 +1420,10 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("varchar(100)")
                         .HasColumnName("nombreCompleto");
 
-                    b.Property<Guid?>("Provinciaid")
-                        .IsRequired()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("provinciaid");
-
-                    b.Property<string>("Sexo")
-                        .IsRequired()
+                    b.Property<int>("Sexo")
                         .HasMaxLength(10)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(10)")
+                        .HasColumnType("int")
                         .HasColumnName("sexo");
 
                     b.Property<string>("Usuarioid")
@@ -868,16 +1434,17 @@ namespace EduServer_Plataform.Migrations
                     b.HasKey("IdPersona")
                         .HasName("PK_persona");
 
-                    b.HasIndex("Departamentoid");
+                    b.HasIndex("IdDepartamento");
 
-                    b.HasIndex("Provinciaid");
+                    b.HasIndex("IdProvincia");
 
                     b.HasIndex(new[] { "Usuarioid" }, "IX_persona_usuarioid")
                         .IsUnique()
                         .HasFilter("([usuarioid] IS NOT NULL)");
 
                     b.HasIndex(new[] { "Ci" }, "UQ_persona")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Ci] IS NOT NULL");
 
                     b.ToTable("persona", (string)null);
                 });
@@ -1050,19 +1617,19 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.DocenteIdioma", b =>
                 {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Idioma", "IdIdiomaNavigation")
-                        .WithMany("DocenteIdioma")
-                        .HasForeignKey("IdIdioma")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_docenteidioma_idioma");
-
                     b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
                         .WithMany("DocenteIdioma")
-                        .HasForeignKey("IdPersona")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("IdDocente")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_docenteidioma_docente");
+                        .HasConstraintName("FK_docenteIdioma_docente");
+
+                    b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
+                        .WithMany("DocenteIdioma")
+                        .HasForeignKey("IdIdioma")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_docenteIdioma_idioma");
 
                     b.Navigation("IdDocenteNavigation");
 
@@ -1071,7 +1638,7 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.EleccionIdioma", b =>
                 {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Idioma", "IdIdiomaNavigation")
+                    b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
                         .WithMany("EleccionIdioma")
                         .HasForeignKey("IdIdioma")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1086,8 +1653,8 @@ namespace EduServer_Plataform.Migrations
                         .HasConstraintName("FK_eleccionIdioma_inscripcion");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
-                        .WithOne("EleccionIdioma")
-                        .HasForeignKey("EduServer_Plataform.Domain.Models.EleccionIdioma", "IdModulo")
+                        .WithMany("EleccionIdioma")
+                        .HasForeignKey("IdModulo")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("FK_modulo_eleccionIdioma");
@@ -1101,12 +1668,19 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Grupo", b =>
                 {
+                    b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
+                        .WithMany("Grupo")
+                        .HasForeignKey("IdDocente")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_grupo_docente");
+
                     b.HasOne("EduServer_Plataform.Domain.Models.Modalidad", "IdModalidadNavigation")
                         .WithMany("Grupo")
                         .HasForeignKey("IdModalidad")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_modalidad_grupo");
+                        .HasConstraintName("FK_grupo_Modalidad");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
                         .WithMany("Grupo")
@@ -1115,37 +1689,18 @@ namespace EduServer_Plataform.Migrations
                         .IsRequired()
                         .HasConstraintName("FK_grupo_modulo");
 
-                    b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
+                    b.HasOne("EduServer_Plataform.Domain.Models.Turno", "IdTurnoNavigation")
                         .WithMany("Grupo")
-                        .HasForeignKey("IdPersona")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("IdTurno")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_grupo_docente");
+                        .HasConstraintName("FK_grupo_Turno");
 
                     b.Navigation("IdDocenteNavigation");
 
                     b.Navigation("IdModalidadNavigation");
 
                     b.Navigation("IdModuloNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.GrupoTurno", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
-                        .WithMany("GrupoTurno")
-                        .HasForeignKey("IdGrupo")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_grupoturno_grupo");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.Turno", "IdTurnoNavigation")
-                        .WithMany("GrupoTurno")
-                        .HasForeignKey("IdTurno")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_grupoturno_turno");
-
-                    b.Navigation("IdGrupoNavigation");
 
                     b.Navigation("IdTurnoNavigation");
                 });
@@ -1157,18 +1712,30 @@ namespace EduServer_Plataform.Migrations
                         .HasForeignKey("IdDia")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_dia_horario");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
-                        .WithMany("Horario")
-                        .HasForeignKey("IdGrupo")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_horario_grupo");
+                        .HasConstraintName("FK_horario_hia");
 
                     b.Navigation("IdDiaNavigation");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.HorarioGrupo", b =>
+                {
+                    b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
+                        .WithMany("HorarioGrupo")
+                        .HasForeignKey("IdGrupo")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_horarioGrupo_Grupo");
+
+                    b.HasOne("EduServer_Plataform.Domain.Models.Horario", "IdHorarioNavigation")
+                        .WithMany("HorarioGrupo")
+                        .HasForeignKey("IdHorario")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_horarioGrupo_horario");
 
                     b.Navigation("IdGrupoNavigation");
+
+                    b.Navigation("IdHorarioNavigation");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Inscripcion", b =>
@@ -1177,12 +1744,12 @@ namespace EduServer_Plataform.Migrations
                         .WithMany("Inscripcion")
                         .HasForeignKey("IdCursoExtra")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("FK_cursoextra_inscripcion");
+                        .HasConstraintName("FK_inscripcion_cursoExtra");
 
                     b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
-                        .WithMany("Inscripcion")
-                        .HasForeignKey("IdPersona")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .WithOne("IdInscripcionNavigation")
+                        .HasForeignKey("EduServer_Plataform.Domain.Models.Inscripcion", "IdEstudiante")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_inscripcion_estudiante");
 
@@ -1201,19 +1768,17 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modulo", b =>
                 {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Idioma", "IdIdiomaNavigation")
+                    b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
                         .WithMany("Modulo")
                         .HasForeignKey("IdIdioma")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_modulo_idioma");
+                        .HasConstraintName("FK_modulo_mdioma");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Nivel", "IdNivelNavigation")
                         .WithMany("Modulo")
                         .HasForeignKey("IdNivel")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_nivel_modulo");
+                        .HasConstraintName("FK_modulo_nivel");
 
                     b.Navigation("IdIdiomaNavigation");
 
@@ -1222,7 +1787,7 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.ProgramaIdioma", b =>
                 {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Idioma", "IdIdiomaNavigation")
+                    b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
                         .WithMany("ProgramaIdioma")
                         .HasForeignKey("IdIdioma")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1246,7 +1811,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Departamento", "IdDepartamentoNavigation")
                         .WithMany("Provincia")
                         .HasForeignKey("IdDepartamento")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_provincia_departamento");
 
@@ -1255,19 +1820,23 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Registro", b =>
                 {
+                    b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
+                        .WithMany("Registro")
+                        .HasForeignKey("IdEstudiante")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_registro_estudiante");
+
                     b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
                         .WithMany("Registro")
                         .HasForeignKey("IdGrupo")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_registro_grupo");
+                        .HasConstraintName("FK_registro_Grupo");
 
-                    b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
+                    b.HasOne("EduServer_Plataform.Models.Idioma", null)
                         .WithMany("Registro")
-                        .HasForeignKey("IdPersona")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_registro_estudiante");
+                        .HasForeignKey("IdiomaIdIdioma");
 
                     b.Navigation("IdEstudianteNavigation");
 
@@ -1299,6 +1868,12 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
                 {
+                    b.HasOne("EduServer_Plataform.Domain.Models.OrganizacionSocial", "IdOrganizacionSocialNavigation")
+                        .WithMany("Estudiante")
+                        .HasForeignKey("IdOrganizacionSocial")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("FK_Estudiante_OrganizacionSocial");
+
                     b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
                         .WithMany("Estudiante")
                         .HasForeignKey("IdPersona")
@@ -1309,9 +1884,11 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.TipoAdmision", "IdTipoAdmisionNavigation")
                         .WithMany("Estudiante")
                         .HasForeignKey("IdTipoAdmision")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("FK_estudiante_tipoAdmision");
+                        .HasConstraintName("FK_Estudiante_IdTipoAdmision");
+
+                    b.Navigation("IdOrganizacionSocialNavigation");
 
                     b.Navigation("IdPersonaNavigation");
 
@@ -1322,16 +1899,14 @@ namespace EduServer_Plataform.Migrations
                 {
                     b.HasOne("EduServer_Plataform.Domain.Models.Departamento", "IdDepartamentoNavigation")
                         .WithMany("Persona")
-                        .HasForeignKey("Departamentoid")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("IdDepartamento")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_persona_departamento");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Provincia", "IdProvinciaNavigation")
                         .WithMany("Persona")
-                        .HasForeignKey("Provinciaid")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
+                        .HasForeignKey("IdProvincia")
                         .HasConstraintName("FK_persona_provincia");
 
                     b.Navigation("IdDepartamentoNavigation");
@@ -1411,22 +1986,14 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Grupo", b =>
                 {
-                    b.Navigation("GrupoTurno");
-
-                    b.Navigation("Horario");
+                    b.Navigation("HorarioGrupo");
 
                     b.Navigation("Registro");
                 });
 
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Idioma", b =>
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Horario", b =>
                 {
-                    b.Navigation("DocenteIdioma");
-
-                    b.Navigation("EleccionIdioma");
-
-                    b.Navigation("Modulo");
-
-                    b.Navigation("ProgramaIdioma");
+                    b.Navigation("HorarioGrupo");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Inscripcion", b =>
@@ -1441,8 +2008,7 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modulo", b =>
                 {
-                    b.Navigation("EleccionIdioma")
-                        .IsRequired();
+                    b.Navigation("EleccionIdioma");
 
                     b.Navigation("Grupo");
 
@@ -1452,6 +2018,11 @@ namespace EduServer_Plataform.Migrations
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Nivel", b =>
                 {
                     b.Navigation("Modulo");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.OrganizacionSocial", b =>
+                {
+                    b.Navigation("Estudiante");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
@@ -1480,7 +2051,7 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Turno", b =>
                 {
-                    b.Navigation("GrupoTurno");
+                    b.Navigation("Grupo");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Models.Docente", b =>
@@ -1492,7 +2063,21 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
                 {
-                    b.Navigation("Inscripcion");
+                    b.Navigation("IdInscripcionNavigation")
+                        .IsRequired();
+
+                    b.Navigation("Registro");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Models.Idioma", b =>
+                {
+                    b.Navigation("DocenteIdioma");
+
+                    b.Navigation("EleccionIdioma");
+
+                    b.Navigation("Modulo");
+
+                    b.Navigation("ProgramaIdioma");
 
                     b.Navigation("Registro");
                 });

@@ -77,15 +77,10 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
-<<<<<<< HEAD
-                    /*idPersona = param.IdPersona,
-                    idPrograma = param.IdPrograma,
-                    codEstudiante = param.IdEstudiante*/
-=======
                     idPersona = param.IdPersona,
-                    org_Social = param.Org_Social,
+                    idOrganizacionSocial = param.IdOrganizacionSocial,
                     idTipoAdmision = param.IdTipoAdmision
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
+
                 },
                  commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

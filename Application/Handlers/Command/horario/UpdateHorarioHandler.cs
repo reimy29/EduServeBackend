@@ -23,9 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
             }
 
             horario.HoraInicio = request.HoraInicio ?? horario.HoraInicio;
-            horario.HoraFin = request.HoraFin ?? horario.HoraFin;
-            horario.NroAula = request.NroAula ?? horario.NroAula;
-            horario.IdGrupo = request.IdGrupo ?? horario.IdGrupo;
+            horario.HoraFin = request.HoraFin ?? horario.HoraFin;           
             horario.IdDia = request.IdDia ?? horario.IdDia;
             
             var response = await _context.SaveChangesAsync();

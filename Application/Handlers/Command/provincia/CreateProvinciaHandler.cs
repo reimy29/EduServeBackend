@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
         {
             public ValidaProvincia() 
             {
-                RuleFor(x => x.NombreProvincia).NotEmpty();
+                RuleFor(x => x.Nombre).NotEmpty();
             }
         }
 
@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
         {
             var provincia = new ProvinciaDTO
             {
-                NombreProvincia = request.NombreProvincia,
+                Nombre = request.Nombre,
                 IdDepartamento = request.IdDepartamento
             };
 

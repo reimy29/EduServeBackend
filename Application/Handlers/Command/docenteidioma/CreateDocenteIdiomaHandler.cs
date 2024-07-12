@@ -20,7 +20,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.docenteidioma
         {
             public ValidaDocenteIdioma()
             {
-                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("Ingrese el nombre del docente, no se puede envia un campo vacio");
+                RuleFor(x => x.IdDocente).NotEmpty().WithMessage("Ingrese el nombre del docente, no se puede envia un campo vacio");
                 RuleFor(x => x.IdIdioma).NotEmpty().WithMessage("Ingrese el idioma, no se puede enviar un campo vacio");
             }
         }
@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.docenteidioma
 
             var docenteidioma = new DocenteIdiomaDTO
             {
-                IdPersona = request.IdPersona,
+                IdDocente = request.IdDocente,
                 IdIdioma = request.IdIdioma
             };
 

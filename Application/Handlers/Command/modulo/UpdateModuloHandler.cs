@@ -1,6 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Modulo;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using MediatR;
 using System.Net;
 
@@ -22,12 +24,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del modulo seleccionada" });
             }
 
-            modulo.Nombre = request.Nombre ?? modulo.Nombre;
-            modulo.FechaInicio = request.FechaInicio ?? modulo.FechaInicio;
-            modulo.FechaFin = request.FechaFin ?? modulo.FechaFin;
-            modulo.Estado = request.Estado ?? modulo.Estado;
+            modulo.Nombre = request.Nombre ?? modulo.Nombre;         
+           /* modulo.Estado = request.Estado ?? modulo.Estado;*/
             modulo.IdIdioma = request.IdIdioma ?? modulo.IdIdioma;
             modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
+
+            if (Enum.TryParse(request.Estado, out ModuloEstado estado))
+            {
+                modulo.Estado = estado;
+            }
+            else
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de Sexo no es válido" });
+            }
 
             var response = await _context.SaveChangesAsync();
 

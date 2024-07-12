@@ -79,7 +79,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                     notaFinal = param.NotaFinal,
                     totalPrecio = param.TotalPrecio,
                     idGrupo = param.IdGrupo,
-                    idPersona = param.IdPersona
+                    idEstudiante = param.IdEstudiante
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

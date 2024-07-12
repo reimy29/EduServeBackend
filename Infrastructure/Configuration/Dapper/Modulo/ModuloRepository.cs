@@ -77,8 +77,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    fechaInicio = param.FechaInicio,
-                    fechaFin = param.FechaFin,
                     estado = param.Estado,
                     idIdioma = param.IdIdioma,
                     idNivel = param.IdNivel

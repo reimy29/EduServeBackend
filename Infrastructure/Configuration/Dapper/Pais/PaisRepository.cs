@@ -81,7 +81,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
-                    nombrePais = param.NombrePais,
+                    nombre = param.Nombre,
                     
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

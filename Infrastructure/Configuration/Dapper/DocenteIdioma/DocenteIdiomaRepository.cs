@@ -74,7 +74,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
                 {
-                    idPersona = param.IdPersona,
+                    IdDocente = param.IdDocente,
                     idIdioma = param.IdIdioma
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

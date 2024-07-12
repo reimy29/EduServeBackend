@@ -1,6 +1,7 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Persona;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using MediatR;
 using System.Net;
 
@@ -25,20 +26,24 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
             persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
             persona.Ci = request.Ci ?? persona.Ci;
-<<<<<<< HEAD
+
             persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;
             persona.IdDepartamento = request.IdDepartamento ?? persona.IdDepartamento;
             persona.IdProvincia = request.IdProvincia ?? persona.IdProvincia;
-            /*persona.Sexo = request.Sexo ?? persona.Sexo;*/
-=======
+
             persona.Correo = request.Correo ?? persona.Correo;
             persona.Celular = request.Celular ?? persona.Celular;
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
-            persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
-            persona.Sexo = request.Sexo ?? persona.Sexo;
-            persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;
-            persona.Provinciaid = request.Provinciaid ?? persona.Provinciaid;
 
+            persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
+            // persona.Sexo = request.Sexo;       
+            if (Enum.TryParse(request.Sexo, out PersonaSexo sexo))
+            {
+                persona.Sexo = sexo;
+            }
+            else
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de Sexo no es válido" });
+            }
 
 
             var response = await _context.SaveChangesAsync();

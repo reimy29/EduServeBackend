@@ -5,16 +5,16 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.departamento
 {
-    public class GetDepartamentoHandler : IRequestHandler<GetDepartamento, DepartamentoDTO>
+    public class GetDepartamentoIdHandler : IRequestHandler<GetDepartamentoId, DepartamentoDTO>
     {
         private readonly IDepartamento _IDepartamento;
 
-        public GetDepartamentoHandler(IDepartamento departamento)
+        public GetDepartamentoIdHandler(IDepartamento departamento)
         {
             _IDepartamento = departamento;
         }
 
-        public async Task<DepartamentoDTO> Handle(GetDepartamento request, CancellationToken cancellationToken)
+        public async Task<DepartamentoDTO> Handle(GetDepartamentoId request, CancellationToken cancellationToken)
         {
             var departamento = await _IDepartamento.ObtenerDepartamentoId(request.IdDepartamento);
 

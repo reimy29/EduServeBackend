@@ -38,21 +38,19 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data);
         }
 
-
-<<<<<<< HEAD
        /* [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeleteDocente(string idDocente)
         {
             return await Mediator.Send(new DeleteDocente { IdDocente = idDocente });
         }*/
-=======
+
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{cod}")]
         public async Task<ActionResult<int>> DeleteDocente(Guid id)
         {
-            return await Mediator.Send(new DeleteDocente { IdPersona = id });
+            return await Mediator.Send(new DeleteDocente { IdDocente = id });
         }
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
+
     }
 }

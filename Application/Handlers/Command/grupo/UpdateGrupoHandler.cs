@@ -22,14 +22,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del grupo seleccionada" });
             }
 
-            grupo.GrupoNombre = request.GrupoNombre ?? grupo.GrupoNombre;
+            grupo.Nombre = request.Nombre ?? grupo.Nombre;
             grupo.Cupos = request.Cupos ?? grupo.Cupos;
             grupo.CuentaZoom = request.CuentaZoom ?? grupo.CuentaZoom;
-            grupo.Contraseña = request.Contraseña ?? grupo.Contraseña;
+            grupo.ContrasenaZoom = request.ContrasenaZoom ?? grupo.ContrasenaZoom;
             grupo.NombreAuxiliar = request.NombreAuxiliar ?? grupo.NombreAuxiliar;
             grupo.CelularAuxiliar = request.CelularAuxiliar ?? grupo.CelularAuxiliar;
             grupo.IdModulo = request.IdModulo ?? grupo.IdModulo;
-            grupo.IdPersona = request.IdPersona ?? grupo.IdPersona;
+            grupo.IdDocente = request.IdDocente ?? grupo.IdDocente;
             grupo.IdModalidad = request.IdModalidad ?? grupo.IdModalidad;
 
             var response = await _context.SaveChangesAsync();

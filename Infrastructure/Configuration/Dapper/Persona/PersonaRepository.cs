@@ -85,16 +85,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     correo = param.Correo,
                     ci = param.Ci,
                     fechaNacimiento = param.FechaNacimiento,
-<<<<<<< HEAD
                     idDepartamento = param.IdDepartamento,
                     idProvincia = param.IdProvincia,
-=======
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
                     sexo = param.Sexo,
                     anioAdmision = param.AnioAdmision,
                     usuarioid = param.Usuarioid,
-                    departamentoid = param.Departamentoid,
-                    provinciaid = param.Provinciaid
+                   
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

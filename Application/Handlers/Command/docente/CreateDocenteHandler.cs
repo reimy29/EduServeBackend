@@ -43,11 +43,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
             var persona = await _context.Persona.FindAsync(request.IdPersona);
             if (persona == null)
             {
-<<<<<<< HEAD
-                IdDocente = "Doc-" + personaCi.Ci,
-                Cv = request.Cv,
-                IdPersona = request.IdPersona
-=======
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Persona no encontrada" });
             }
 
@@ -55,7 +50,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
             {
                 IdPersona = request.IdPersona,
                 Cv = request.Cv
->>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             };
 
             var resultado = await _docenterepository.RegisterDocente(docenteDto);

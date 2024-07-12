@@ -75,12 +75,10 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
             {
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
-                {
-                    fechaInscripcion = param.FechaInscripcion,
-                    metodoPago = param.MetodoPago,
+                {                                  
                     descripcion = param.Descripcion,
                     idPrograma = param.IdPrograma,
-                    idPersona = param.IdPersona,
+                    IdEstudiante = param.IdEstudiante,
                     idCursoExtra = param.IdCursoExtra
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

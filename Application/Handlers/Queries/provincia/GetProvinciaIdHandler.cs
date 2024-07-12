@@ -5,11 +5,11 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.provincia
 {
-    public class GetProvinciaHandler : IRequestHandler<GetProvincia, ProvinciaDTO>
+    public class GetProvinciaIdHandler : IRequestHandler<GetProvincia, ProvinciaDTO>
     {
         private readonly IProvincia _IProvincia;
 
-        public GetProvinciaHandler(IProvincia provincia)
+        public GetProvinciaIdHandler(IProvincia provincia)
         {
             _IProvincia = provincia;
         }

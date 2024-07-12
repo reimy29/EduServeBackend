@@ -22,8 +22,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
             {
                 RuleFor(x => x.HoraInicio).NotEmpty().WithMessage("Ingrese la hora de inicio, no se puede envia un campo vacio");
                 RuleFor(x => x.HoraFin).NotEmpty().WithMessage("Ingrese la fecha de salidad, no se puede enviar un campo vacio");
-                RuleFor(x => x.NroAula).NotEmpty().WithMessage("Ingrese el numero de aula, no se puede enviar un campo vacio");
-                RuleFor(x => x.IdGrupo).NotEmpty().WithMessage("Ingrese el grupo, no se puede enviar un campo vacio");
                 RuleFor(x => x.IdDia).NotEmpty().WithMessage("Ingrese el dia, no se puede enviar un campo vacio");
                 
             }
@@ -34,9 +32,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
             var horario = new HorarioDTO
             {
                 HoraInicio = request.HoraInicio,
-                HoraFin = request.HoraFin,
-                NroAula = request.NroAula,
-                IdGrupo = request.IdGrupo,
+                HoraFin = request.HoraFin,               
                 IdDia = request.IdDia
             };
 
