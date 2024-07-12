@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("student")]
+    [Route("estudiante")]
     [ApiController]
     public class EstudianteController : CustomControllerBase
     {
@@ -20,7 +20,7 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost]
-        public async Task<ActionResult<string>> CrearEstudiante(CreateEstudiante data)
+        public async Task<ActionResult<Guid>> CrearEstudiante(CreateEstudiante data)
         {
             return await Mediator.Send(data);
         }
@@ -34,18 +34,10 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete()]
-        public async Task<ActionResult<int>> EliminarEstudiante(string codEst)
+        public async Task<ActionResult<int>> EliminarEstudiante(Guid id, CancellationToken token)
         {
-            //try
-            //{
-            //    token.ThrowIfCancellationRequested();
-            //    await Task.Delay(5000, token);
-            //}
-            //catch (OperationCanceledException)
-            //{
-            //    return BadRequest();
-            //}
-            return await Mediator.Send(new DeleteEstudiante { CodEstudiante = codEst });
+            
+            return await Mediator.Send(new DeleteEstudiante { IdPersona = id });
         }
 
     }

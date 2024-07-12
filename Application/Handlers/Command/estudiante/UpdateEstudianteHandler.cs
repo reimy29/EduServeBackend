@@ -20,24 +20,27 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             public ValidaEstudiante()
             {
-                RuleFor(x => x.CodEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
+                //RuleFor(x => x.CodEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
                 RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
-                RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");
+                //RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");
+                RuleFor(x => x. IdTipoAdmision).NotEmpty(). WithMessage("El id de tipo de admision no puede estar vacio el campo");
             }
         }
 
         public async Task<int> Handle(UpdateEstudiante request, CancellationToken cancellationToken)
         {
-            var estudiante = await _context.Estudiante.FindAsync(request.CodEstudiante);
+            var estudiante = await _context.Estudiante.FindAsync(request.IdPersona);
             if (estudiante == null)
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "El estudiante no existe" });
             }
 
-            estudiante.IdPersona = request.IdPersona ?? estudiante.IdPersona;
-            estudiante.IdPrograma = request.IdPrograma ?? estudiante.IdPrograma;
+            //estudiante.IdPersona = request.IdPersona ?? estudiante.IdPersona;
+            //estudiante.IdPrograma = request.IdPrograma ?? estudiante.IdPrograma;
+            estudiante.Org_Social = request.Org_Social ?? estudiante.Org_Social;
+            estudiante.IdTipoAdmision = request.IdTipoAdmision != Guid.Empty ? request.IdTipoAdmision : estudiante.IdTipoAdmision;
 
-            var response = await _context.SaveChangesAsync();
+            var response = await _context.SaveChangesAsync(cancellationToken);
 
             if (response > 0)
             {

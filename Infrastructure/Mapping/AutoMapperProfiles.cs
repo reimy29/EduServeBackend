@@ -9,51 +9,80 @@ namespace EduServer_Plataform.Infrastructure.Mapping
     {
         public AutoMapperProfiles()
         {
-            CreateMap<Actividad, ActividadDTO>();
-            CreateMap<ActividadDTO,Actividad>();
+            CreateMap<CursoExtra, CursoExtraDTO>();
+            CreateMap<CursoExtraDTO, CursoExtra>();
 
-            CreateMap<AsistenciaEstudiante, AsistenciaEstudianteDTO>();
-            CreateMap<AsistenciaEstudianteDTO, AsistenciaEstudiante>();
+            CreateMap<CursoExtraPrograma, CursoExtraProgramaDTO>();
+            CreateMap<CursoExtraProgramaDTO, CursoExtraPrograma>();
 
-            CreateMap<Categoria, CategoriaDTO>();
+            CreateMap<Departamento, DepartamentoDTO>();
+            CreateMap<DepartamentoDTO, Departamento>();
 
-            CreateMap<DetallePago, DetallePagoDTO>();
+            CreateMap<Dia, DiaDTO>();
+            CreateMap<DiaDTO, Dia>();
 
             CreateMap<Docente, DocenteDTO>();
             CreateMap<DocenteDTO, Docente>();
 
-            CreateMap<DocenteMateria, DocenteMateriaDTO>();
-            CreateMap<DocenteMateriaDTO, DocenteMateria>();
+            CreateMap<DocenteIdioma, DocenteIdiomaDTO>();
+            CreateMap<DocenteIdiomaDTO, DocenteIdioma>();
+
+            CreateMap<EleccionIdioma, EleccionIdiomaDTO>();
+            CreateMap<EleccionIdiomaDTO, EleccionIdioma>();
 
             CreateMap<Estudiante, EstudianteDTO>();
             CreateMap<EstudianteDTO, Estudiante>();
 
+            CreateMap<Grupo, GrupoDTO>();
+            CreateMap<GrupoDTO, Grupo>();
 
-            CreateMap<Materia, MateriaDTO>();
-            CreateMap<MateriaDTO, Materia>();
+            CreateMap<GrupoTurno, GrupoTurnoDTO>();
+            CreateMap<GrupoTurnoDTO, GrupoTurno>();
 
-            CreateMap<Matricula, MatriculaDTO>();
+            CreateMap<Horario, HorarioDTO>();
+            CreateMap<HorarioDTO, Horario>();
+
+            CreateMap<Idioma, IdiomaDTO>();
+            CreateMap<IdiomaDTO, Idioma>();
+
+            CreateMap<Inscripcion, InscripcionDTO>();
+            CreateMap<InscripcionDTO, Inscripcion>();
+
+            CreateMap<Modalidad, ModalidadDTO>();
+            CreateMap<ModalidadDTO, Modalidad>();
 
             CreateMap<Modulo, ModuloDTO>();
             CreateMap<ModuloDTO, Modulo>();
 
-            CreateMap<Pago, PagoDto>();
-            CreateMap<PagoDto, Pago>();
+            CreateMap<Nivel, NivelDTO>();
+            CreateMap<NivelDTO, Nivel>();
+
+            CreateMap<Pais, PaisDTO>();
+            CreateMap<PaisDTO, Pais>();
 
             CreateMap<Persona, PersonaDTO>();
             CreateMap<PersonaDTO, Persona>();
 
             CreateMap<Programa, ProgramaDTO>();
+            CreateMap<ProgramaDTO, Programa>();
 
-            CreateMap<RegistroActividad,RegistroActividadDTO>();
-            CreateMap<RegistroActividadDTO, RegistroActividad>();
+            CreateMap<ProgramaIdioma, ProgramaIdiomaDTO>();
+            CreateMap<ProgramaIdiomaDTO, ProgramaIdioma>();
+
+            CreateMap<Provincia, ProvinciaDTO>();
+            CreateMap<ProvinciaDTO, Provincia>();
 
             CreateMap<Registro, RegistroDTO>();
             CreateMap<RegistroDTO, Registro>();
+            
+            CreateMap<TipoAdmision, TipoAdmisionDTO>();
+            CreateMap<TipoAdmisionDTO, TipoAdmision>();
 
-            CreateMap<TipoDTO, Tipo>();
-            CreateMap<Tipo, TipoDTO>();
+            CreateMap<Turno, TurnoDTO>();
+            CreateMap<TurnoDTO, Turno>();
 
+            CreateMap<Unidad, UnidadDTO>();
+            CreateMap<UnidadDTO, Unidad>();
         }
     }
 }

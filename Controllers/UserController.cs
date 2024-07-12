@@ -10,7 +10,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class UserController : CustomControllerBase
     {
-        [HttpPost("query")]
+        [HttpPost("login")]
         public async Task<ActionResult<UsuarioDto>> Login(Login.Ejecuta parametro)
         {
             return await Mediator.Send(parametro);

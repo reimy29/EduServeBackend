@@ -1,9 +1,18 @@
-﻿using System.Data;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa
 {
     public interface IPrograma
     {
-        Task<Guid> RegisterPrograma(DataTable data);
+        Task<IEnumerable<ProgramaDTO>> ObtenerPrograma();
+
+        Task<ProgramaDTO> ObtenerProgramaId(Guid id);
+
+        Task<Guid> RegisterPrograma(ProgramaDTO data, CancellationToken cancellationtoken);
+
+        Task<long> UpdatePrograma(ProgramaDTO param);
+
+        Task<long> DeletePrograma(long id);
+
     }
 }

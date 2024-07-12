@@ -6,16 +6,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("teacher")]
+    [Route("docente")]
     [ApiController]
     public class DocenteController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM,SECT,DOC")]
+        /*[Authorize(Roles = "ADM,SECT,DOC")]
         [HttpGet("{name}")]
         public async Task<ActionResult<List<object>>> GetDocenteName(string name)
         {
             return await Mediator.Send(new GetDocentebyName { nombreCompleto = name });
-        }
+        }*/
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
@@ -27,10 +27,9 @@ namespace EduServer_Plataform.Controllers
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data)
-        {
+        {   
             return await Mediator.Send(data);
         }
-
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPut()]
@@ -42,9 +41,9 @@ namespace EduServer_Plataform.Controllers
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{cod}")]
-        public async Task<ActionResult<int>> DeleteDocente(string cod)
+        public async Task<ActionResult<int>> DeleteDocente(Guid id)
         {
-            return await Mediator.Send(new DeleteDocente { CodDocente = cod });
+            return await Mediator.Send(new DeleteDocente { IdPersona = id });
         }
     }
 }

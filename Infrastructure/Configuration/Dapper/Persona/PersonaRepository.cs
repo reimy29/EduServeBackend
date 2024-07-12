@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+//using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
 using System.Net;
@@ -84,10 +85,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     correo = param.Correo,
                     ci = param.Ci,
                     fechaNacimiento = param.FechaNacimiento,
-                    departamento = param.Departamento,
                     sexo = param.Sexo,
                     anioAdmision = param.AnioAdmision,
-                    usuario = param.Usuarioid
+                    usuarioid = param.Usuarioid,
+                    departamentoid = param.Departamentoid,
+                    provinciaid = param.Provinciaid
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

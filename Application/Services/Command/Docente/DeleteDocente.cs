@@ -4,6 +4,6 @@ namespace EduServer_Plataform.Application.Services.Command.Docente
 {
     public class DeleteDocente : IRequest<int>
     {
-        public string CodDocente { get; set; }
+        public Guid IdPersona { get; set; }
     }
 }

@@ -1,4 +1,6 @@
 ﻿using Dapper;
+using EduServer_Plataform.Controllers.ModelsDTO;
+//using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
 using System.Net;
@@ -9,35 +11,92 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa
     {
         private readonly IFactoryConnection _factoryConnection;
 
-
         public ProgramaRepository(IFactoryConnection factoryConnection)
         {
             _factoryConnection = factoryConnection;
         }
 
-
-        public async Task<Guid> RegisterPrograma(DataTable data)
+        public Task<long> DeletePrograma(long id)
         {
-            var storeProcedure = "proc_registro_programa";
+            throw new NotImplementedException();
+        }
+
+        public async Task<ProgramaDTO> ObtenerProgramaId(Guid id)
+        {
+            var storeProcedure = "proc_obtener_programaId";
+            try
+            {
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("idPrograma", id);
+
+
+                var connection = _factoryConnection.GetConnection();
+                ProgramaDTO? programaId = await connection.QueryFirstAsync<ProgramaDTO>(
+                    storeProcedure,
+                    parameters,
+                    commandType: CommandType.StoredProcedure
+                );
+
+                _factoryConnection.CloseConnection();
+                return programaId;
+            }
+            catch
+            {
+                throw new Exception("No se logro encontrar el programa");
+            }
+
+        }
+
+        public async Task<IEnumerable<ProgramaDTO>> ObtenerPrograma()
+        {
+            IEnumerable<ProgramaDTO>? programaList = null;
+            var storeProcedure = "proc_obtener_programa";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
+                programaList = await connection.QueryAsync<ProgramaDTO>(storeProcedure, null, commandType: CommandType.StoredProcedure);
 
-                var parameters = new DynamicParameters();
-                parameters.Add("@Data", data.AsTableValuedParameter("ListProgram"));
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Error", e);
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardo el programa", server = e });
+            }
+            finally
+            {
+                _factoryConnection.CloseConnection();
+            }
 
+            return programaList;
+        }
 
-                var resultado = await connection.QuerySingleOrDefaultAsync<Guid>(storeProcedure, parameters,
-                commandType: CommandType.StoredProcedure);
-
+        public async Task<Guid> RegisterPrograma(ProgramaDTO param, CancellationToken cancellationToken)
+        {
+            var storeProcedure = "proc_reg_programa";
+            try
+            {
+                var connection = _factoryConnection.GetConnection();
+                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                {
+                    nombre = param.Nombre,
+                    duracion = param.Duracion,
+                    totalPrecio = param.TotalPrecio
+                },
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
                 return resultado;
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el programa", server = e.Message });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del programa", server = e });
             }
+        }
+
+        public Task<long> UpdatePrograma(ProgramaDTO param)
+        {
+            throw new NotImplementedException();
         }
     }
 }

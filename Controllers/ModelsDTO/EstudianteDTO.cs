@@ -2,8 +2,9 @@
 {
     public class EstudianteDTO
     {
-        public Guid? IdPersona { get; set; }
-        public Guid? IdPrograma { get; set; }
-        public string CodEstudiante { get; set; }
+        public Guid IdPersona { get; set; }
+        public string? Org_Social { get; set; }
+        public Guid IdTipoAdmision { get; set; }
+        
     }
 }

@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             public ValidaEstudiante()
             {
-                RuleFor(x => x.CodEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
+                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
             }
         }
 
@@ -30,7 +30,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             var est = await _context
                     .Estudiante
-                    .FindAsync(request.CodEstudiante);
+                    .FindAsync(request.IdPersona);
 
             if (est == null)
             {

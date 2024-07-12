@@ -1,9 +1,10 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Queries.Estudiante
 {
-    public class GetEstudianteByName : IRequest<List<object>>
+    public class GetEstudianteByName : IRequest<List<EstudianteDTO>>
     {
-        public string? nombreCompleto { get; set; }
+        public string? NombreCompleto { get; set; }
     }
 }

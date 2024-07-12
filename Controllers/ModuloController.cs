@@ -1,27 +1,29 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Modulo;
-using EduServer_Plataform.Application.Services.Queries.Modulo;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("/module")]
+    [Route("modulo")]
     [ApiController]
     public class ModuloController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
-        public async Task<ActionResult<int>> CreateModule(CreateModulo data)
+        public async Task<ActionResult<Guid>> CreateModulo(CreateModulo data, CancellationToken token)
         {
-            return await Mediator.Send(data);
+            return await Mediator.Send(data, token);
         }
 
-        [Authorize(Roles = "ADM,SECT,DOC,EST")]
-        [HttpGet("search/year/{year}")]
-        public async Task<ActionResult<List<object>>> GetActivityStudent(string year)
+        [HttpPut()]
+        public async Task<ActionResult<int>> UpdateModulo(UpdateModulo data, CancellationToken token)
         {
-            return await Mediator.Send(new GetModulo { Anio = year });
+            return await Mediator.Send(data, token);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult<int>> DeleteModulo(Guid id, CancellationToken token)
+        {
+            return await Mediator.Send(new DeleteModulo { IdModulo = id }, token);
         }
     }
 }

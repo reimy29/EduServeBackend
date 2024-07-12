@@ -5,7 +5,16 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
     public interface IEstudiante
     {
 
-        Task<string> RegisterEstudiante(EstudianteDTO param);
+        Task<IEnumerable<EstudianteDTO>> ObtenerEstudiante();
+
+        Task<EstudianteDTO> ObtenerEstudianteId(Guid id);
+
+        Task<Guid> RegisterEstudiante(EstudianteDTO data, CancellationToken cancellationtoken);
+
+        Task<long> UpdateEstudiante(EstudianteDTO param);
+
+        Task<long> DeleteEstudiante(long id);
+
 
     }
 }

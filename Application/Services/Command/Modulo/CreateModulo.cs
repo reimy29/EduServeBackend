@@ -2,11 +2,14 @@
 
 namespace EduServer_Plataform.Application.Services.Command.Modulo
 {
-    public class CreateModulo : IRequest<int>
+    public class CreateModulo : IRequest<Guid>
     {
-        //public Guid IdModulo { get; set; }
-        //public string Mes { get; set; }
-        //public string Semestre { get; set; }
-        //public string Anio { get; set; }
+        public string Nombre { get; set; }
+        public DateTime FechaInicio { get; set; }
+        public DateTime FechaFin { get; set; }
+        public string Estado { get; set; }
+        public Guid IdIdioma { get; set; }
+        public Guid IdNivel { get; set; }
+
     }
 }

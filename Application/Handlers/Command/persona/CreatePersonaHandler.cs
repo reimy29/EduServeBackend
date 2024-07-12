@@ -22,16 +22,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         {
             public ValidaPersona()
             {
-                RuleFor(x => x.NombreCompleto).NotEmpty();
-                RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso de numero telefonico es obligatorio").NotEqual(0).WithMessage("Ingrese un numero telefonico valido");
-                RuleFor(x => x.Correo).NotEmpty().WithMessage("No se puede enviar el campo vacio")
-                    .EmailAddress().WithMessage("Ingrese un correo valido");
-                RuleFor(x => x.Ci).Matches(@"^\d{5,10}([ -]\d[A-Z])?$").WithMessage("Ingrese una identificacion valida");
-                RuleFor(x => x.FechaNacimiento).NotEmpty().WithMessage("Campo Obligatorio")
-                     .Must(fecha => DateTime.Today.Subtract(fecha).TotalDays / 365.25 >= 13).WithMessage("Debes tener al menos 13 años");
-                RuleFor(x => x.Departamento).NotEmpty();
-                RuleFor(x => x.Sexo).NotEmpty();
-                RuleFor(x => x.AnioAdmision).NotEmpty();
+                RuleFor(x => x.NombreCompleto).NotEmpty().WithMessage("Ingrese el nombre completo no se puede envia un campo vacio");
+                //RuleFor(x => x.Ci).Matches(@"^\d{5,10}([ -]\d[A-Z])?$").WithMessage("Ingrese una identificacion valida");
+                //RuleFor(x => x.Correo).NotEmpty().WithMessage("No se puede enviar el campo vacio")
+                //.EmailAddress().WithMessage("Ingrese un correo valido");
+                RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso de numero telefonico es obligatorio").Matches(@"^\d+$").WithMessage("Ingrese un numero telefonico valido");
+                //RuleFor(x => x.AnioAdmision).NotEmpty();
+                RuleFor(x => x.Sexo).NotEmpty().WithMessage("Ingrese el dato de género no se puede envia un campo vacio");
+                RuleFor(x => x.Usuarioid).NotEmpty().WithMessage("Ingrese el usuario no puede estar un campo vacio");
+                RuleFor(x => x.Departamentoid).NotEmpty().WithMessage("Ingrese el departamento no puede estar un campo vacio");
+                //RuleFor(x => x.FechaNacimiento).NotEmpty().WithMessage("Campo Obligatorio")
+                     //.Must(fecha => DateTime.Today.Subtract(fecha).TotalDays / 365.25 >= 13).WithMessage("Debes tener al menos 13 años");
+
+
 
             }
         }
@@ -44,14 +47,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             var persona = new PersonaDTO
             {
                 NombreCompleto = request.NombreCompleto,
-                Celular = request.Celular,
-                Correo = request.Correo,
                 Ci = request.Ci,
-                FechaNacimiento = request.FechaNacimiento,
-                Departamento = request.Departamento,
-                Sexo = request.Sexo,
+                Correo = request.Correo,
+                Celular = request.Celular,
                 AnioAdmision = request.AnioAdmision,
-                Usuarioid = request.Usuario
+                Sexo = request.Sexo,
+                FechaNacimiento = request.FechaNacimiento,
+                Usuarioid = request.Usuarioid,
+                Departamentoid = request.Departamentoid,
+                Provinciaid = request.Provinciaid
             };
 
             var resultado = await _personarepository.RegisterPersona(persona, cancellationToken);

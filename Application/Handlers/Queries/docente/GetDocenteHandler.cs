@@ -1,43 +1,38 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Application.Services.Queries.Docente;
+using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.Docente
 {
-    public class GetDocenteHandler : IRequestHandler<GetDocentebyName, List<object>>
+    public class GetDocenteHandler : IRequestHandler<GetDocentebyName, List<DocenteDTO>>
     {
         private readonly eduserverContext _context;
-        private readonly IMapper _mapper;
+        //private readonly IMapper _mapper;
 
-        public GetDocenteHandler(eduserverContext context, IMapper mapper)
+        public GetDocenteHandler(eduserverContext context)
         {
             _context = context;
-            _mapper = mapper;
+            //_mapper = mapper;
         }
 
 
-        public async Task<List<object>> Handle(GetDocentebyName request, CancellationToken cancellationToken)
+        public async Task<List<DocenteDTO>> Handle(GetDocentebyName request, CancellationToken cancellationToken)
         {
             var query =
                     from doc in _context.Docente
                     join per in _context.Persona on doc.IdPersona equals per.IdPersona 
-                    where per.NombreCompleto.Contains(request.nombreCompleto)
-                    select new
+                    where per.NombreCompleto.Contains(request.NombreCompleto)
+                    select new DocenteDTO
                     {
-                        codDocente = doc.CodDocente,
-                        Nombre = per.NombreCompleto ?? string.Empty,
-                        per.Ci,
-                        per.FechaNacimiento,
-                        per.Sexo,
-                        per.AnioAdmision,
-                        per.Celular
+                        IdPersona = doc.IdPersona,
+                        Cv = doc.Cv
+                                           
                     };
 
-
-
-            var result = await query.Cast<object>().ToListAsync(cancellationToken: cancellationToken);
+            var result = await query.ToListAsync(cancellationToken);
             return result;
         }
     }

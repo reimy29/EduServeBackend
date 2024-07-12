@@ -1,0 +1,94 @@
+﻿using Dapper;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Infrastructure.Helpers;
+using System.Data;
+using System.Net;
+
+namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modalidad
+{
+    public class ModalidadRepository : IModalidad
+    {
+        private readonly IFactoryConnection _factoryConnection;
+
+        public ModalidadRepository(IFactoryConnection factoryConnection)
+        {
+            _factoryConnection = factoryConnection;
+        }
+
+        public Task<long> DeleteModalidad(long id)
+        {
+            throw new NotImplementedException();
+        }
+        public async Task<ModalidadDTO> ObtenerModalidadId(Guid id)
+        {
+            var storeProcedure = "proc_obtener_modalidadId";
+            try
+            {
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("idModalidad", id);
+
+
+                var connection = _factoryConnection.GetConnection();
+                ModalidadDTO? modalidadId = await connection.QueryFirstAsync<ModalidadDTO>(
+                    storeProcedure,
+                    parameters,
+                    commandType: CommandType.StoredProcedure
+                );
+
+                _factoryConnection.CloseConnection();
+                return modalidadId;
+            }
+            catch
+            {
+                throw new Exception("No se logro encontrar la modalidad");
+            }
+        }
+        public async Task<IEnumerable<ModalidadDTO>> ObtenerModalidad()
+        {
+            IEnumerable<ModalidadDTO>? modalidadList = null;
+            var storeProcedure = "proc_obtener_modalidad";
+
+            try
+            {
+                var connection = _factoryConnection.GetConnection();
+                modalidadList = await connection.QueryAsync<ModalidadDTO>(storeProcedure, null, commandType: CommandType.StoredProcedure);
+
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Error", e);
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardo el programa", server = e });
+            }
+            finally
+            {
+                _factoryConnection.CloseConnection();
+            }
+
+            return modalidadList;
+        }
+        public async Task<Guid> RegisterModalidad(ModalidadDTO param, CancellationToken cancellationToken)
+        {
+            var storeProcedure = "proc_reg_modalidad";
+            try
+            {
+                var connection = _factoryConnection.GetConnection();
+                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                {
+                    nombre = param.Nombre
+                },
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+
+                _factoryConnection.CloseConnection();
+                return resultado;
+            }
+            catch (Exception e)
+            {
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la modalidad", server = e });
+            }
+        }
+        public Task<long> UpdateModalidad(ModalidadDTO param)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

@@ -20,14 +20,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
         {
             public ValidaDocente()
             {
+                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
                 RuleFor(x => x.Cv).NotEmpty().WithMessage("El campo curriculum no puede estar vacio");
-                RuleFor(x => x.CodDocente).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
             }
         }
 
         public async Task<int> Handle(UpdateDocente request, CancellationToken cancellationToken)
         {
-            var doct = await _context.Docente.FindAsync(request.CodDocente);
+            var doct = await _context.Docente.FindAsync(request.IdPersona);
             if (doct == null)
             {
                 throw new HandlerException(HttpStatusCode.NotFound, new { info = "Los datos del docente son inexistentes" });
@@ -35,7 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Docente
 
             doct.Cv = request.Cv ?? doct.Cv;
 
-            var response = await _context.SaveChangesAsync();
+            var response = await _context.SaveChangesAsync(cancellationToken);
 
             if (response > 0)
             {

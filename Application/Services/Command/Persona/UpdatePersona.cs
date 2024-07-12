@@ -1,17 +1,35 @@
 ﻿using MediatR;
+//using System.ComponentModel.DataAnnotations;
 
 namespace EduServer_Plataform.Application.Services.Command.Persona
 {
     public class UpdatePersona : IRequest<int>
     {
-        public long IdPersona { get; set; }
-        public string? NombreCompleto { get; set; }
-        public long? Celular { get; set; }
-        public string? Correo { get; set; }
+        public Guid IdPersona { get; set; }
+
+        //[Required(ErrorMessage = "El nombre completo es obligatorio.")]
+        public string NombreCompleto { get; set; }
+
         public string? Ci { get; set; }
-        public DateTime? FechaNacimiento { get; set; }
-        public string? Departamento { get; set; }
-        public string? Sexo { get; set; }
+
+        public string? Correo { get; set; }
+
+        //[Required(ErrorMessage = "El celular es obligatorio.")]
+        public string Celular { get; set; }
         public DateTime? AnioAdmision { get; set; }
+
+        //[Required(ErrorMessage = "El sexo es obligatorio.")]
+        public string Sexo { get; set; }
+
+        public DateTime? FechaNacimiento { get; set; }
+
+        //[Required(ErrorMessage = "El departamento ID es obligatorio.")]
+        public Guid Departamentoid { get; set; }
+
+        //[Required(ErrorMessage = "El usuario ID es obligatorio.")]
+        public string Usuarioid { get; set; }
+        //[Required(ErrorMessage = "La provincia ID es obligatoria.")]
+        public Guid? Provinciaid { get; set; }
+
     }
 }

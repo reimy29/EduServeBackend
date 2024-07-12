@@ -1,0 +1,10 @@
+﻿using MediatR;
+
+namespace EduServer_Plataform.Application.Services.Command.ProgramaIdioma
+{
+    public class CreateProgramaIdioma : IRequest<Guid>
+    {
+        public Guid? IdPrograma { get; set; }
+        public Guid? IdIdioma { get; set; }
+    }
+}
