@@ -1,9 +1,6 @@
-﻿using AutoMapper;
-using EduServer_Plataform.Application.Services.Command.EstudianteMateria;
-using EduServer_Plataform.Controllers.ModelsDTO;
+﻿using EduServer_Plataform.Application.Services.Command.Registro;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Models;
 using MediatR;
 using System.Net;
 
@@ -19,16 +16,16 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
         }
         public async Task<int> Handle(DeleteRegistro request, CancellationToken cancellationToken)
         {
-            var estMat = await _context
+            var registro = await _context
                     .Registro
                     .FindAsync(request.IdRegistro);
 
-            if (estMat == null)
+            if (registro == null)
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "La asignacion del estudiante a la materia no existe" });
+                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del registro seleccionada" });
             }
 
-            _context.Remove(estMat);
+            _context.Remove(registro);
 
             var resultado = await _context.SaveChangesAsync();
 
@@ -37,7 +34,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 return resultado;
             }
 
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se ha logrado eliminar los datos, verifique que sea correcto" });
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos del registro" });
         }
     }
 }

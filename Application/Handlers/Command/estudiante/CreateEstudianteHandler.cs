@@ -7,54 +7,64 @@ using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
 using FluentValidation;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 {
-    public class CreateEstudianteHandler : IRequestHandler<CreateEstudiante, string>
+    public class CreateEstudianteHandler : IRequestHandler<CreateEstudiante, Guid>
     {
+        private readonly IEstudiante _estudianterepository;
 
-        private readonly IMapper _mapper;
-        private readonly eduserverContext _context;
-
-        public CreateEstudianteHandler(IMapper mapper, eduserverContext context)
+        public CreateEstudianteHandler(IEstudiante estudianterepository)
         {
-            _mapper = mapper;
-            _context = context;
+            _estudianterepository = estudianterepository;
         }
 
         public class ValidaEstudiante : AbstractValidator<CreateEstudiante>
         {
             public ValidaEstudiante()
             {
+<<<<<<< HEAD
                 /*RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");
                 RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");*/
+=======
+                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El Id Persona no puede estar con un campo vacio");
+                //RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("No se puede enviar el campo programa vacio");
+                RuleFor(x => x.IdTipoAdmision).NotEmpty().WithMessage("El Id Tipo de Admision no puede estar vacio");
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             }
         }
 
-
-        public async Task<string> Handle(CreateEstudiante request, CancellationToken cancellationToken)
+        public async Task<Guid> Handle(CreateEstudiante request, CancellationToken cancellationToken)
         {
-            var personaCi = await _context.Persona.FindAsync(request.IdPersona);
-
-            var estudianteDto = new EstudianteDTO
+            var estudiante = new EstudianteDTO
             {
+<<<<<<< HEAD
                /* CodEstudiante = "Est-" + personaCi.Ci,
                 IdPersona = request.IdPersona,
                 IdPrograma = request.IdPrograma*/
+=======
+                IdPersona = request.IdPersona,
+                Org_Social = request.Org_Social,
+                IdTipoAdmision = request.IdTipoAdmision
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             };
 
+            var resultado = await _estudianterepository.RegisterEstudiante(estudiante, cancellationToken);
 
-            var datos = _mapper.Map<Estudiante>(estudianteDto);
-            _context.Estudiante.Add(datos);
-
-            var resultado = await _context.SaveChangesAsync(cancellationToken);
-
-            if (resultado > 0)
+            if (resultado != Guid.Empty) 
             {
+<<<<<<< HEAD
                /* return estudianteDto.CodEstudiante;*/
+=======
+                return resultado;
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardó los datos del estudiante, verifique que sea correcto" });
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del estudiante, verifique que los datos enviados sean validos" });
         }
+        
     }
 }

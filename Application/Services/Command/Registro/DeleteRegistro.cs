@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace EduServer_Plataform.Application.Services.Command.EstudianteMateria
+namespace EduServer_Plataform.Application.Services.Command.Registro
 {
     public class DeleteRegistro : IRequest<int>
     {

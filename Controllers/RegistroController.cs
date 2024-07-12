@@ -1,17 +1,14 @@
-﻿using EduServer_Plataform.Application.Services.Command.EstudianteMateria;
-using EduServer_Plataform.Application.Services.Command.Registro;
-using EduServer_Plataform.Application.Services.Queries.Calificacion;
-using EduServer_Plataform.Application.Services.Queries.Registro;
+﻿using EduServer_Plataform.Application.Services.Command.Registro;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("student-matter")]
+    [Route("registro")]
     [ApiController]
     public class RegistroController : CustomControllerBase
     {
+<<<<<<< HEAD
         [Authorize(Roles = "ADM,EST")]
         [HttpGet("search/student/{student}")]
         public async Task<ActionResult<List<object>>> GetRegister(string student)
@@ -27,24 +24,24 @@ namespace EduServer_Plataform.Controllers
         }*/
 
         [Authorize(Roles = "ADM,SECT")]
+=======
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
         [HttpPost()]
-        public async Task<ActionResult<int>> CreateRegister(CreateRegistro data)
+        public async Task<ActionResult<Guid>> CreateRegistro(CreateRegistro data, CancellationToken token)
         {
-            return await Mediator.Send(data);
+            return await Mediator.Send(data, token);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
         [HttpPut()]
-        public async Task<ActionResult<int>> UpdateRegister(UpdateRegistro data)
+        public async Task<ActionResult<int>> UpdateRegistro(UpdateRegistro data, CancellationToken token)
         {
-            return await Mediator.Send(data);
+            return await Mediator.Send(data, token);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
-        [HttpDelete()]
-        public async Task<ActionResult<int>> DeleteRegister( Guid idregister)
+        [HttpDelete("{id}")]
+        public async Task<ActionResult<int>> DeleteRegistro(Guid id, CancellationToken token)
         {
-            return await Mediator.Send(new DeleteRegistro { IdRegistro = idregister });
+            return await Mediator.Send(new DeleteRegistro { IdRegistro = id }, token);
         }
     }
 }

@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("person")]
+    [Route("persona")]
     [ApiController]
     public class PersonaController : CustomControllerBase
     {
 
-        [Authorize(Roles = "ADM,SECT")]
+      //  [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
         public async Task<ActionResult<Guid>> CreatePersona(CreatePersona data, CancellationToken token)
         {
@@ -17,7 +17,7 @@ namespace EduServer_Plataform.Controllers
         }
 
 
-        [Authorize(Roles = "ADM,SECT")]
+        //[Authorize(Roles = "ADM,SECT")]
         [HttpPut()]
         public async Task<ActionResult<int>> UpdatePersona(UpdatePersona data, CancellationToken token)
         {
@@ -25,7 +25,7 @@ namespace EduServer_Plataform.Controllers
         }
 
 
-        [Authorize(Roles = "ADM,SECT")]
+       // [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeletePersona(Guid id, CancellationToken token)
         {

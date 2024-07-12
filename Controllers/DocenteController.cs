@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("teacher")]
+    [Route("docente")]
     [ApiController]
     public class DocenteController : CustomControllerBase
     {
@@ -27,10 +27,9 @@ namespace EduServer_Plataform.Controllers
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data)
-        {
+        {   
             return await Mediator.Send(data);
         }
-
 
         [Authorize(Roles = "ADM,SECT")]
         [HttpPut()]
@@ -40,11 +39,20 @@ namespace EduServer_Plataform.Controllers
         }
 
 
+<<<<<<< HEAD
        /* [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeleteDocente(string idDocente)
         {
             return await Mediator.Send(new DeleteDocente { IdDocente = idDocente });
         }*/
+=======
+        [Authorize(Roles = "ADM,SECT")]
+        [HttpDelete("{cod}")]
+        public async Task<ActionResult<int>> DeleteDocente(Guid id)
+        {
+            return await Mediator.Send(new DeleteDocente { IdPersona = id });
+        }
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
     }
 }

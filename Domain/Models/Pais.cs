@@ -3,7 +3,7 @@
 namespace EduServer_Plataform.Domain.Models
 {
     public class Pais:BaseEntity
-    {
+    { 
         public Guid IdPais { get; set; }
         public string Nombre { get; set; }
 

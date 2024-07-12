@@ -7,6 +7,7 @@ using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using EduServer_Plataform.Converts;
 using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace EduServer_Plataform.Infrastructure.Persistence
@@ -21,6 +22,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
             : base(options)
         {
         }
+<<<<<<< HEAD
         public virtual DbSet<Registro> Registro { get; set; }
         public virtual DbSet<Docente> Docente { get; set; }
         public virtual DbSet<DocenteIdioma> DocenteIdioma { get; set; }
@@ -32,6 +34,34 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<Programa> Programa { get; set; }
         public virtual DbSet<ProgramaIdioma> ProgramaIdioma { get; set; }
         public virtual DbSet<EleccionIdioma> EleccionIdioma { get; set; }
+=======
+
+        public virtual DbSet<Docente> Docente { get; set; }
+        public virtual DbSet<Estudiante> Estudiante { get; set; }
+        public virtual DbSet<Persona> Persona { get; set; }
+        public virtual DbSet<TipoAdmision> TipoAdmision { get; set; }
+        public virtual DbSet<Pais> Pais { get; set; }
+        public virtual DbSet<Departamento> Depatamento { get; set; }
+        public virtual DbSet<Provincia> Provincia { get; set; }
+        public virtual DbSet<Inscripcion> Inscripcion { get; set; }
+        public virtual DbSet<CursoExtra> CursoExtra { get; set; }
+        public virtual DbSet<Programa> Programa { get; set; }
+        public virtual DbSet<Idioma> Idioma { get; set; }
+        public virtual DbSet<EleccionIdioma> EleccionIdioma { get; set; }
+        public virtual DbSet<Modulo> Modulo { get; set; }
+        public virtual DbSet<Nivel> Nivel { get; set; }
+        public virtual DbSet<Grupo> Grupo { get; set; }
+        public virtual DbSet<Horario> Horario { get; set; }
+        public virtual DbSet<Dia> Dia { get; set; }
+        public virtual DbSet<Modalidad> Modalidad { get; set; }
+        public virtual DbSet<Turno> Turno { get; set; }
+        public virtual DbSet<GrupoTurno> GrupoTurno { get; set; }
+        public virtual DbSet<DocenteIdioma> DocenteIdioma { get; set; }
+        public virtual DbSet<ProgramaIdioma> ProgramaIdioma { get; set; }
+        public virtual DbSet<CursoExtraPrograma> CursoExtraPrograma { get; set; }
+        public virtual DbSet<Unidad> Unidad { get; set; }
+        public virtual DbSet<Registro> Registro { get; set; }
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
         public virtual DbSet<Inscripcion> Inscripcion { get; set; }
 
@@ -48,9 +78,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<Turno> Turno { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            var timeOnlyConverter = new TimeOnlyConverter(); // Instancia del conversor
             //IDENTITY    
             base.OnModelCreating(modelBuilder);
 
+<<<<<<< HEAD
             modelBuilder.Entity<TipoAdmision>(entity =>
             {
                 entity.ToTable("tipoAdmision");
@@ -419,17 +451,30 @@ namespace EduServer_Plataform.Infrastructure.Persistence
             modelBuilder.Entity<Docente>(entity =>
             {
                 entity.HasKey(e => e.IdDocente);
+=======
+
+            modelBuilder.Entity<Docente>(entity =>
+            {
+                entity.HasKey(e => e.IdPersona);
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
                 entity.ToTable("docente");
 
                 entity.HasIndex(e => e.IdPersona, "IX_docente_idPersona");
 
+<<<<<<< HEAD
                 entity.Property(e => e.IdDocente)
                     .HasColumnName("idDocente");
 
                 entity.Property(e => e.IdPersona)
                     .HasColumnName("idPersona")
                     .IsRequired();
+=======
+                entity.Property(e => e.IdPersona)
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnName("idPersona");
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
                 entity.Property(e => e.Cv)
                     .HasMaxLength(100)
@@ -443,6 +488,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasConstraintName("FK_docente_persona");
             });
 
+<<<<<<< HEAD
             modelBuilder.Entity<DocenteIdioma>(entity =>
             {
                 entity.HasKey(e => e.IdDocenteIdioma)
@@ -648,6 +694,281 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .WithOne(r => r.IdGrupoNavigation)
                     .HasForeignKey(r => r.IdGrupo)
                     .HasConstraintName("FK_registro_Grupo");
+=======
+            modelBuilder.Entity<Inscripcion>(entity =>
+            {
+                entity.HasKey(e => e.IdInscripcion);
+
+                entity.Property(e => e.FechaInscripcion)
+                    .IsRequired()
+                    .HasColumnName("fechainscripcion");
+
+                entity.Property(e => e.MetodoPago)
+                    .HasMaxLength(50)
+                    .HasColumnName("metodopago");
+
+                entity.Property(e => e.Descripcion)
+                    .HasMaxLength(255)
+                    .HasColumnName("descripcion");
+
+                entity.Property(e => e.IdPrograma)
+                    .HasColumnName("idprograma")
+                    .IsRequired(false);
+
+                entity.Property(e => e.IdPersona)
+                    .HasColumnName("idpersona")
+                    .IsRequired();
+
+                entity.Property(e => e.IdCursoExtra)
+                    .HasColumnName("idcursoextra")
+                    .IsRequired(false);
+
+                entity.HasOne(d => d.IdProgramaNavigation)
+                    .WithMany(p => p.Inscripcion)
+                    .HasForeignKey(d => d.IdPrograma)
+                    .HasConstraintName("FK_inscripcion_programa")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+
+                entity.HasOne(d => d.IdEstudianteNavigation)
+                    .WithMany(p => p.Inscripcion)
+                    .HasForeignKey(d => d.IdPersona)
+                    .HasConstraintName("FK_inscripcion_estudiante")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                entity.HasOne(d => d.IdCursoExtraNavigation)
+                    .WithMany(p => p.Inscripcion)
+                    .HasForeignKey(d => d.IdCursoExtra)
+                    .HasConstraintName("FK_inscripcion_cursoextra")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+            });
+
+            modelBuilder.Entity<CursoExtra>(entity =>
+            {
+                entity.HasKey(e => e.IdCursoExtra);
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("nombre");
+
+                entity.Property(e => e.HoraInicio)
+                    .IsRequired()
+                    .HasColumnName("horainicio");
+
+                entity.Property(e => e.HoraFin)
+                    .IsRequired()
+                    .HasColumnName("horafin");
+
+                entity.HasMany(d => d.Inscripcion)
+                    .WithOne(p => p.IdCursoExtraNavigation)
+                    .HasForeignKey(d => d.IdCursoExtra)
+                    .HasConstraintName("FK_cursoextra_inscripcion")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+            });
+
+            modelBuilder.Entity<Programa>(entity =>
+            {
+                entity.HasKey(e => e.IdPrograma);
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("nombre");
+
+                entity.Property(e => e.Duracion)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnName("duracion");
+
+                entity.Property(e => e.TotalPrecio)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnName("totalprecio");
+
+                entity.HasMany(d => d.Inscripcion)
+                    .WithOne(p => p.IdProgramaNavigation)
+                    .HasForeignKey(d => d.IdPrograma)
+                    .HasConstraintName("FK_programa_inscripcion")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+            });
+
+            modelBuilder.Entity<Idioma>(entity =>
+            {
+                entity.HasKey(e => e.IdIdioma);
+
+                entity.ToTable("idioma");
+
+                entity.HasIndex(e => e.IdIdioma, "IX_idioma_idIdioma");
+
+                entity.Property(e => e.IdIdioma)
+                    .HasColumnName("idIdioma");
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                // Relación uno a muchos con Modulo
+                entity.HasMany(e => e.Modulo)
+                    .WithOne(m => m.IdIdiomaNavigation)
+                    .HasForeignKey(m => m.IdIdioma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_modulo_idioma");
+
+                // Relación uno a muchos con EleccionIdioma
+                entity.HasMany(e => e.EleccionIdioma)
+                    .WithOne(ei => ei.IdIdiomaNavigation)
+                    .HasForeignKey(ei => ei.IdIdioma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_eleccionIdioma_idioma");
+            });
+
+            modelBuilder.Entity<DocenteIdioma>(entity =>
+            {
+                entity.HasKey(e => e.IdDocenteIdioma);
+
+                entity.ToTable("docenteidioma");
+
+                entity.Property(e => e.IdDocenteIdioma)
+                    .HasColumnName("iddocenteidioma");
+
+                entity.Property(e => e.IdPersona)
+                    .IsRequired()
+                    .HasColumnName("idpersona");
+
+                entity.Property(e => e.IdIdioma)
+                    .IsRequired()
+                    .HasColumnName("ididioma");
+
+                // Relación muchos a uno con Docente
+                entity.HasOne(di => di.IdDocenteNavigation)
+                    .WithMany(d => d.DocenteIdioma)
+                    .HasForeignKey(di => di.IdPersona)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_docenteidioma_docente");
+
+                // Relación muchos a uno con Idioma
+                entity.HasOne(di => di.IdIdiomaNavigation)
+                    .WithMany(i => i.DocenteIdioma)
+                    .HasForeignKey(di => di.IdIdioma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_docenteidioma_idioma");
+            });
+
+            modelBuilder.Entity<ProgramaIdioma>(entity =>
+            {
+                entity.HasKey(e => e.IdProgramaIdioma);
+
+                entity.ToTable("programaidioma");
+
+                entity.Property(e => e.IdProgramaIdioma)
+                    .HasColumnName("idprogramaidioma");
+
+                entity.Property(e => e.IdPrograma)
+                    .IsRequired()
+                    .HasColumnName("idprograma");
+
+                entity.Property(e => e.IdIdioma)
+                    .IsRequired()
+                    .HasColumnName("ididioma");
+
+                // Relación muchos a uno con Programa
+                entity.HasOne(pi => pi.IdProgramaNavigation)
+                    .WithMany(p => p.ProgramaIdioma)
+                    .HasForeignKey(pi => pi.IdPrograma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_programaidioma_programa");
+
+                // Relación muchos a uno con Idioma
+                entity.HasOne(pi => pi.IdIdiomaNavigation)
+                    .WithMany(i => i.ProgramaIdioma)
+                    .HasForeignKey(pi => pi.IdIdioma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_programaidioma_idioma");
+            });
+
+            modelBuilder.Entity<CursoExtraPrograma>(entity =>
+            {
+                entity.HasKey(e => e.IdCursoExtraPrograma);
+
+                entity.ToTable("cursoextraprograma");
+
+                entity.Property(e => e.IdCursoExtraPrograma)
+                    .HasColumnName("idcursoextraprograma");
+
+                entity.Property(e => e.IdCursoExtra)
+                    .IsRequired()
+                    .HasColumnName("idcursoextra");
+
+                entity.Property(e => e.IdPrograma)
+                    .IsRequired()
+                    .HasColumnName("idprograma");
+
+                // Relación muchos a uno con CursoExtra
+                entity.HasOne(cep => cep.IdCursoExtraNavigation)
+                    .WithMany(ce => ce.CursoExtraPrograma)
+                    .HasForeignKey(cep => cep.IdCursoExtra)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_cursoextraprograma_cursoextra");
+
+                // Relación muchos a uno con Programa
+                entity.HasOne(cep => cep.IdProgramaNavigation)
+                    .WithMany(p => p.CursoExtraPrograma)
+                    .HasForeignKey(cep => cep.IdPrograma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_cursoextraprograma_programa");
+            });
+
+            modelBuilder.Entity<EleccionIdioma>(entity =>
+            {
+                entity.HasKey(e => e.IdEleccionIdioma);
+
+                entity.ToTable("eleccionIdioma");
+
+                entity.HasIndex(e => e.IdEleccionIdioma, "IX_eleccionIdioma_idEleccionIdioma");
+
+                entity.Property(e => e.IdEleccionIdioma)
+                    .HasColumnName("idEleccionIdioma");
+
+                entity.Property(e => e.IdInscripcion)
+                    .IsRequired()
+                    .HasColumnName("idInscripcion");
+
+                entity.Property(e => e.IdIdioma)
+                    .IsRequired()
+                    .HasColumnName("idIdioma");
+
+                entity.Property(e => e.IdModulo)
+                    .IsRequired()
+                    .HasColumnName("idModulo");
+
+                // Relación uno a muchos con Inscripcion
+                entity.HasOne(e => e.IdInscripcionNavigation)
+                    .WithMany(i => i.EleccionIdioma)
+                    .HasForeignKey(e => e.IdInscripcion)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_eleccionIdioma_inscripcion");
+
+                // Relación uno a muchos con Idioma
+                entity.HasOne(e => e.IdIdiomaNavigation)
+                    .WithMany(i => i.EleccionIdioma)
+                    .HasForeignKey(e => e.IdIdioma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_eleccionIdioma_idioma");
+
+                // Relación uno a uno con Modulo
+                entity.HasOne(e => e.IdModuloNavigation)
+                   .WithOne(m => m.EleccionIdioma)
+                   .HasForeignKey<EleccionIdioma>(e => e.IdModulo)
+                   .OnDelete(DeleteBehavior.Restrict)
+                   .HasConstraintName("FK_eleccionIdioma_modulo");
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             });
 
             modelBuilder.Entity<Idioma>(entity =>
@@ -688,11 +1009,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
             modelBuilder.Entity<Modulo>(entity =>
             {
-                entity.HasKey(e => e.IdModulo)
-                    .HasName("PK_modulo");
+                entity.HasKey(m => m.IdModulo);
 
                 entity.ToTable("modulo");
 
+<<<<<<< HEAD
                 entity.Property(e => e.IdIdioma).IsRequired();
 
                 entity.Property(e => e.IdModulo)
@@ -741,6 +1062,538 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey(e => e.IdModulo)
                     .OnDelete(DeleteBehavior.Restrict)
                     .HasConstraintName("FK_modulo_eleccionIdioma");
+=======
+                entity.HasIndex(m => m.IdModulo, "IX_modulo_idModulo");
+
+                entity.Property(m => m.IdModulo)
+                    .HasColumnName("idModulo");
+
+                entity.Property(m => m.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                entity.Property(m => m.FechaInicio)
+                    .IsRequired()
+                    .HasColumnName("fechaInicio");
+
+                entity.Property(m => m.FechaFin)
+                    .IsRequired()
+                    .HasColumnName("fechaFin");
+
+                entity.Property(m => m.Estado)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("estado");
+
+                entity.Property(m => m.IdIdioma)
+                    .IsRequired()
+                    .HasColumnName("idIdioma");
+
+                entity.Property(m => m.IdNivel)
+                    .IsRequired()
+                    .HasColumnName("idNivel");
+
+                // Relación uno a muchos con Idioma
+                entity.HasOne(m => m.IdIdiomaNavigation)
+                    .WithMany(i => i.Modulo)
+                    .HasForeignKey(m => m.IdIdioma)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_modulo_idioma");
+
+                // Relación uno a uno con EleccionIdioma
+                entity.HasOne(m => m.EleccionIdioma)
+                    .WithOne(e => e.IdModuloNavigation)
+                    .HasForeignKey<EleccionIdioma>(e => e.IdModulo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_modulo_eleccionIdioma");
+
+                // Relación con Nivel
+                entity.HasOne(m => m.IdNivelNavigation)
+                    .WithMany(n => n.Modulo)
+                    .HasForeignKey(m => m.IdNivel)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_modulo_nivel");
+            });
+
+            modelBuilder.Entity<Unidad>(entity =>
+            {
+                entity.HasKey(e => e.IdUnidad);
+
+                entity.ToTable("unidad");
+
+                entity.Property(e => e.IdUnidad)
+                    .HasColumnName("idunidad");
+
+                entity.Property(e => e.NroUnidad)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnName("nrounidad");
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("nombre");
+
+                entity.Property(e => e.Descripcion)
+                    .HasMaxLength(500)
+                    .HasColumnName("descripcion");
+
+                entity.Property(e => e.Documento)
+                    .HasMaxLength(500)
+                    .HasColumnName("documento");
+
+                entity.Property(e => e.IdModulo)
+                    .IsRequired()
+                    .HasColumnName("idmodulo");
+
+                entity.HasOne(d => d.IdModuloNavigation)
+                    .WithMany(p => p.Unidad)
+                    .HasForeignKey(d => d.IdModulo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_unidad_modulo");
+            });
+
+            modelBuilder.Entity<Registro>(entity =>
+            {
+                entity.HasKey(e => e.IdRegistro);
+
+                entity.ToTable("registro");
+
+                entity.Property(e => e.IdRegistro)
+                    .HasColumnName("idregistro");
+
+                entity.Property(e => e.FechaRegistro)
+                    .IsRequired()
+                    .HasColumnName("fecharegistro");
+
+                entity.Property(e => e.Estado)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnName("estado");
+
+                entity.Property(e => e.NotaFinal)
+                    .IsRequired()
+                    .HasColumnName("notafinal");
+
+                entity.Property(e => e.TotalPrecio)
+                    .IsRequired()
+                    .HasColumnName("totalprecio");
+
+                entity.Property(e => e.IdGrupo)
+                    .IsRequired()
+                    .HasColumnName("idgrupo");
+
+                entity.Property(e => e.IdPersona)
+                    .IsRequired()
+                    .HasColumnName("idpersona");
+
+                // Relación con Grupo
+                entity.HasOne(d => d.IdGrupoNavigation)
+                    .WithMany(p => p.Registro)  // Si tienes una colección en Grupo
+                    .HasForeignKey(d => d.IdGrupo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_registro_grupo");
+
+                // Relación con Estudiante
+                entity.HasOne(d => d.IdEstudianteNavigation)
+                    .WithMany(p => p.Registro)  // Si tienes una colección en Estudiante
+                    .HasForeignKey(d => d.IdPersona)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_registro_estudiante");
+            });
+
+            modelBuilder.Entity<Nivel>(entity =>
+            {
+                entity.HasKey(n => n.IdNivel);
+
+                entity.ToTable("nivel");
+
+                entity.HasIndex(n => n.IdNivel, "IX_nivel_idNivel");
+
+                entity.Property(n => n.IdNivel)
+                    .HasColumnName("idNivel");
+
+                entity.Property(n => n.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                entity.HasMany(n => n.Modulo)
+                    .WithOne(m => m.IdNivelNavigation)
+                    .HasForeignKey(m => m.IdNivel)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_nivel_modulo");
+            });
+
+            modelBuilder.Entity<Estudiante>(entity =>
+            {
+                entity.ToTable("estudiante");
+
+                entity.HasKey(e => e.IdPersona);
+
+                entity.HasIndex(e => e.IdPersona, "IX_estudiante_idPersona");
+
+                entity.Property(e => e.IdPersona)
+                    .HasColumnName("idPersona")
+                    .IsRequired();
+
+                entity.HasOne(d => d.IdPersonaNavigation)
+                    .WithMany(p => p.Estudiante)
+                    .HasForeignKey(d => d.IdPersona)
+                    .HasConstraintName("FK_estudiante_persona")
+                    .IsRequired();
+
+                entity.Property(e => e.Org_Social)
+                    .HasMaxLength(200)
+                    .IsUnicode(false)
+                    .HasColumnName("org_Social");
+
+                entity.Property(e => e.IdTipoAdmision)
+                    .HasColumnName("idtipoadmision")
+                    .IsRequired(); 
+
+                entity.HasOne(p => p.IdTipoAdmisionNavigation)
+                    .WithMany(d => d.Estudiante)
+                    .HasForeignKey(p => p.IdTipoAdmision)
+                    .HasConstraintName("FK_estudiante_tipoadmision")
+                    .IsRequired(); 
+              
+            });
+
+            modelBuilder.Entity<TipoAdmision>(entity =>
+            {
+                entity.ToTable("tipoAdmision");
+
+                entity.HasKey(e => e.IdTipoAdmision)
+                    .HasName("PK_tipoAdmision");
+
+                entity.Property(e => e.IdTipoAdmision)
+                    .HasColumnName("idTipoAdmision")
+                    .HasDefaultValueSql("(newid())");
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                // Relación con Estudiante
+                entity.HasMany(e => e.Estudiante)
+                    .WithOne(s => s.IdTipoAdmisionNavigation)
+                    .HasForeignKey(s => s.IdTipoAdmision)
+                    .HasConstraintName("FK_estudiante_tipoAdmision");
+            });
+
+
+            modelBuilder.Entity<Grupo>(entity =>
+            {
+                entity.HasKey(e => e.IdGrupo);
+
+                entity.Property(e => e.GrupoNombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("gruponombre");
+
+                entity.Property(e => e.Cupos)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnName("cupos");
+
+                entity.Property(e => e.CuentaZoom)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnName("cuentazoom");
+
+                entity.Property(e => e.Contraseña)
+                   .IsRequired()
+                   .HasMaxLength(50)
+                   .HasColumnName("contraseña");
+
+                entity.Property(e => e.NombreAuxiliar)
+                   .HasMaxLength(50)
+                   .HasColumnName("nombreauxiliar");
+
+                entity.Property(e => e.CelularAuxiliar)
+                   .HasMaxLength(50)
+                   .HasColumnName("celularauxiliar");
+
+                entity.Property(e => e.IdModulo)
+                    .IsRequired()
+                    .HasColumnName("idmodulo");
+
+                entity.Property(e => e.IdPersona)
+                    .IsRequired()
+                    .HasColumnName("idpersona");
+
+                entity.Property(e => e.IdModalidad)
+                   .IsRequired()
+                   .HasColumnName("idmodalidad");
+
+                entity.HasOne(d => d.IdModuloNavigation)
+                    .WithMany(p => p.Grupo)
+                    .HasForeignKey(d => d.IdModulo)
+                    .HasConstraintName("FK_grupo_modulo")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(d => d.IdDocenteNavigation)
+                    .WithMany(p => p.Grupo)
+                    .HasForeignKey(d => d.IdPersona)
+                    .HasConstraintName("FK_grupo_docente")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(d => d.IdModalidadNavigation)
+                    .WithMany(p => p.Grupo)
+                    .HasForeignKey(d => d.IdModalidad)
+                    .HasConstraintName("FK_grupo_modalidad")
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Relación uno a muchos con Horario
+                entity.HasMany(g => g.Horario)
+                    .WithOne(h => h.IdGrupoNavigation)
+                    .HasForeignKey(h => h.IdGrupo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_grupo_horario");
+
+                // Relación muchos a muchos con Grupo Turno
+                entity.HasMany(g => g.GrupoTurno)
+                    .WithOne(gt => gt.IdGrupoNavigation)
+                    .HasForeignKey(gt => gt.IdGrupo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_grupo_grupoturno");
+            });
+
+            modelBuilder.Entity<Turno>(entity =>
+            {
+                entity.HasKey(t => t.IdTurno);
+
+                entity.ToTable("turno");
+
+                entity.HasIndex(t => t.IdTurno, "IX_turno_idTurno");
+
+                entity.Property(t => t.IdTurno)
+                    .HasColumnName("idTurno");
+
+                entity.Property(t => t.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                // Relación con GrupoTurno
+                entity.HasMany(t => t.GrupoTurno)
+                    .WithOne(gt => gt.IdTurnoNavigation)
+                    .HasForeignKey(gt => gt.IdTurno)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_turno_grupoturno");
+            });
+
+            modelBuilder.Entity<GrupoTurno>(entity =>
+            {
+                entity.HasKey(gt => gt.IdGrupoTurno);
+
+                entity.ToTable("grupoturno");
+
+                entity.HasIndex(gt => gt.IdGrupoTurno, "IX_grupoturno_idGrupoTurno");
+
+                entity.Property(gt => gt.IdGrupoTurno)
+                    .HasColumnName("idGrupoTurno");
+
+                entity.Property(gt => gt.IdGrupo)
+                    .IsRequired()
+                    .HasColumnName("idGrupo");
+
+                entity.Property(gt => gt.IdTurno)
+                    .IsRequired()
+                    .HasColumnName("idTurno");
+
+                // Relación muchos a muchos con Grupo
+                entity.HasOne(gt => gt.IdGrupoNavigation)
+                    .WithMany(g => g.GrupoTurno)
+                    .HasForeignKey(gt => gt.IdGrupo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_grupoturno_grupo");
+
+                // Relación muchos a muchos con Turno
+                entity.HasOne(gt => gt.IdTurnoNavigation)
+                    .WithMany(t => t.GrupoTurno)
+                    .HasForeignKey(gt => gt.IdTurno)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_grupoturno_turno");
+            });
+
+            modelBuilder.Entity<Modalidad>(entity =>
+            {
+                entity.HasKey(e => e.IdModalidad);
+
+                entity.ToTable("modalidad");
+
+                entity.Property(e => e.IdModalidad)
+                    .HasColumnName("idmodalidad");
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                // Relación uno a muchos con Grupo
+                entity.HasMany(m => m.Grupo)
+                    .WithOne(g => g.IdModalidadNavigation)
+                    .HasForeignKey(g => g.IdModalidad)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_modalidad_grupo");
+            });
+
+            modelBuilder.Entity<Horario>(entity =>
+            {
+                entity.HasKey(h => h.IdHorario);
+
+                entity.ToTable("horario");
+
+                entity.HasIndex(h => h.IdHorario, "IX_horario_idHorario");
+
+                entity.Property(h => h.IdHorario)
+                    .HasColumnName("idHorario");
+
+                entity.Property(h => h.HoraInicio)
+                 .IsRequired()
+                 .HasColumnName("horaInicio")
+                 .HasConversion(timeOnlyConverter); // Aplicación del conversor
+
+                entity.Property(h => h.HoraFin)
+                    .IsRequired()
+                    .HasColumnName("horaFin")
+                    .HasConversion(timeOnlyConverter); // Aplicación del conversor
+
+                entity.Property(h => h.NroAula)
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("nroAula");
+
+                entity.Property(h => h.IdGrupo)
+                    .IsRequired()
+                    .HasColumnName("idGrupo");
+
+                entity.Property(h => h.IdDia)
+                    .IsRequired()
+                    .HasColumnName("idDia");
+
+                // Relación uno a muchos con Grupo
+                entity.HasOne(h => h.IdGrupoNavigation)
+                    .WithMany(g => g.Horario)
+                    .HasForeignKey(h => h.IdGrupo)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_horario_grupo");
+
+                entity.HasOne(h => h.IdDiaNavigation)
+                    .WithMany(g => g.Horario)
+                    .HasForeignKey(h => h.IdDia)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_dia");
+            });
+
+            modelBuilder.Entity<Dia>(entity =>
+            {
+                entity.HasKey(h => h.IdDia);
+
+                entity.ToTable("dia");
+
+                entity.HasIndex(h => h.IdDia, "IX_dia_idDia");
+
+                entity.Property(h => h.IdDia)
+                    .HasColumnName("idDia");
+
+                entity.Property(h => h.NombreDia)
+                    .IsRequired()
+                    .HasColumnName("nombreDia");
+
+                // Relación uno a muchos con Horario
+                entity.HasMany(d => d.Horario)
+                    .WithOne(h => h.IdDiaNavigation)
+                    .HasForeignKey(h => h.IdDia)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_dia_horario");
+            });
+
+
+            modelBuilder.Entity<Pais>(entity =>
+            {
+                entity.HasKey(e => e.IdPais)
+                    .HasName("PK_pais");
+
+                entity.ToTable("pais");
+
+                entity.Property(e => e.IdPais)
+                    .HasDefaultValueSql("(newid())")
+                    .HasColumnName("idpais");
+                
+                entity.Property(e => e.NombrePais)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("nombrePais");
+            });
+
+            modelBuilder.Entity<Departamento>(entity =>
+            {
+                entity.HasKey(e => e.IdDepartamento)
+                    .HasName("PK_departamento");
+
+                entity.ToTable("departamento");
+
+                entity.Property(e => e.IdDepartamento)
+                    .HasDefaultValueSql("(newid())")
+                    //.ValueGeneratedNever()   Asumiendo que el IdDepartamento no es autoincremental y es de tipo Guid
+                    .HasColumnName("idDepartamento");
+
+                entity.Property(e => e.NombreDepartamento)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("nombreDepartamento");
+
+                entity.Property(e => e.IdPais)
+                    .IsRequired()
+                    .HasColumnName("idpais");
+
+                entity.HasOne(d => d.IdPaisNavigation)
+                   .WithMany(p => p.Departamento)
+                   .HasForeignKey(d => d.IdPais)
+                   .HasConstraintName("FK_departamento_pais")
+                   .OnDelete(DeleteBehavior.Restrict) // Cambia a Restrict o NoAction según tus necesidades
+                   .IsRequired();
+            });
+
+            modelBuilder.Entity<Provincia>(entity =>
+            {
+                entity.HasKey(e => e.IdProvincia)
+                    .HasName("PK_provincia");
+
+                entity.ToTable("provincia");
+
+                entity.Property(e => e.IdProvincia)
+                     .HasDefaultValueSql("(newid())")
+                     .HasColumnName("idprovincia");
+
+                entity.Property(e => e.NombreProvincia)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnName("nombreProvincia");
+
+                entity.Property(e => e.IdDepartamento)
+                    .IsRequired()
+                    .HasColumnName("iddepartamento");
+
+                entity.HasOne(p => p.IdDepartamentoNavigation)
+                    .WithMany(d => d.Provincia)
+                    .HasForeignKey(p => p.IdDepartamento)
+                    .HasConstraintName("FK_provincia_departamento")
+                    .OnDelete(DeleteBehavior.Restrict) // Cambia a Restrict o NoAction según tus necesidades
+                    .IsRequired();
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             });
 
             modelBuilder.Entity<Persona>(entity =>
@@ -761,12 +1614,41 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasDefaultValueSql("(newid())")
                     .HasColumnName("idPersona");
 
+                entity.Property(e => e.Provinciaid)
+                    .HasColumnName("provinciaid")
+                    .IsRequired(); 
+
+                entity.Property(e => e.Departamentoid)
+                    .HasColumnName("departamentoid")
+                    .IsRequired(); 
+
+                entity.HasOne(p => p.IdProvinciaNavigation)
+                    .WithMany(pr => pr.Persona) // Puedes configurar WithOne si la relación es uno a uno
+                    .HasForeignKey(p => p.Provinciaid)
+                    .HasConstraintName("FK_persona_provincia")
+                    .OnDelete(DeleteBehavior.Restrict) // Ajusta según tus necesidades
+                    .IsRequired();  // Nombre de la restricción de clave externa
+
+                // Relación con Departamento
+                entity.HasOne(p => p.IdDepartamentoNavigation)
+                    .WithMany(d => d.Persona) // Puedes configurar WithOne si la relación es uno a uno
+                    .HasForeignKey(p => p.Departamentoid)
+                    .HasConstraintName("FK_persona_departamento")
+                    .OnDelete(DeleteBehavior.Restrict) // Ajusta según tus necesidades
+                    .IsRequired();  // Nombre de la restricción de clave externa
+
                 entity.Property(e => e.AnioAdmision)
                     .HasColumnType("date")
                     .IsRequired(false)
                     .HasColumnName("anioAdmision");
 
+<<<<<<< HEAD
                 entity.Property(e => e.Celular).HasColumnName("celular").IsRequired();
+=======
+                entity.Property(e => e.Celular)
+                    .HasColumnName("celular")
+                    .IsRequired(); 
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
                 entity.Property(e => e.Ci)
                     .IsRequired(false)
@@ -780,6 +1662,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("correo");
 
+<<<<<<< HEAD
                 entity.Property(e => e.IdDepartamento)
                     .IsRequired()
                     .HasMaxLength(100)
@@ -797,6 +1680,8 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasColumnType("date")
                     .HasColumnName("fechaNacimiento");
 
+=======
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
                 entity.Property(e => e.NombreCompleto)
                     .IsRequired()
                     .HasMaxLength(100)
@@ -807,8 +1692,10 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsRequired()
                     .HasMaxLength(10)
                     .IsUnicode(false)
-                    .HasColumnName("sexo");
+                    .HasColumnName("sexo")
+                    .IsRequired(); 
 
+<<<<<<< HEAD
                 entity.Property(e => e.Usuarioid).HasColumnName("usuarioid");
 
                 entity.HasOne(d => d.IdDepartamentoNavigation)
@@ -821,8 +1708,37 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey(d => d.IdProvincia)
                     .HasConstraintName("FK_persona_provincia");
             });
+=======
+                entity.Property(e => e.FechaNacimiento)
+                    .HasColumnType("date")
+                    .HasColumnName("fechaNacimiento");
 
-            modelBuilder.Entity<Programa>(entity =>
+                entity.Property(e => e.Usuarioid)
+                    .HasColumnName("usuarioid")
+                    .IsRequired(); 
+            });
+
+            /*modelBuilder.Entity<PersonalApoyo>(entity =>
+            {
+                entity.HasKey(e => e.IdPersonalApoyo)
+                    .HasName("PK_personalApoyo");
+
+                entity.ToTable("personalApoyo");
+
+                entity.Property(e => e.IdPersonalApoyo)
+                    .ValueGeneratedNever()
+                    .HasColumnName("idpersonalApoyo");
+
+                entity.Property(e => e.Nombre).HasColumnName("nombre");
+
+                entity.Property(e => e.Numero).HasColumnName("numero");
+
+
+                
+            });*/
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
+
+            /*modelBuilder.Entity<Programa>(entity =>
             {
                 entity.HasKey(e => e.IdPrograma)
                     .HasName("PK_programa");
@@ -874,10 +1790,10 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                    .OnDelete(DeleteBehavior.Restrict)
                    .HasConstraintName("FK_programaidioma_idioma");
 
-            });
+            });*/
 
 
-            modelBuilder.Entity<Registro>(entity =>
+            /*modelBuilder.Entity<Registro>(entity =>
             {
                 entity.HasKey(e => e.IdRegistro)
                     .HasName("PK_registro");
@@ -931,7 +1847,56 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
             modelBuilder.HasSequence<int>("IdUnicoGlobal").StartsAt(1);
 
+<<<<<<< HEAD
             //modelBuilder.HasSequence<int>("idCodIdioma");
+=======
+                entity.ToTable("registroActividad");
+
+                entity.HasIndex(e => e.IdActividad, "IX_actividad_registroActividad");
+
+                entity.HasIndex(e => e.IdRegistro, "IX_registro_registroActividad");
+
+
+                entity.Property(e => e.IdRegistroActividad)
+                    .HasColumnName("idRegistroActividad");
+
+                entity.Property(e => e.IdRegistro).HasColumnName("idRegistro");
+
+                entity.Property(e => e.IdActividad).HasColumnName("idActividad");
+
+                entity.HasOne(d => d.IdActividadNavigation)
+                   .WithMany(p => p.RegistroActividad)
+                   .HasForeignKey(d => d.IdActividad)
+                   .HasConstraintName("FK_registroActividad_actividad");
+
+                entity.HasOne(d => d.IdRegistroNavigation)
+                   .WithMany(p => p.RegistroActividades)
+                   .HasForeignKey(d => d.IdRegistro)
+                   .HasConstraintName("FK_registroActividad_registro");
+
+            });*/
+
+            /*modelBuilder.Entity<Tipo>(entity =>
+            {
+                entity.HasKey(e => e.IdTipo)
+                    .HasName("PK_tipo_1");
+
+                entity.ToTable("tipo");
+
+                entity.Property(e => e.IdTipo)
+                    .ValueGeneratedNever()
+                    .HasColumnName("idTipo");
+
+                entity.Property(e => e.Descripcion)
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnName("descripcion");
+            });*/
+
+            //modelBuilder.HasSequence<int>("codDoc").StartsAt(100);
+
+            //modelBuilder.HasSequence<int>("idCodMateria");
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
 
             OnModelCreatingPartial(modelBuilder);
         }

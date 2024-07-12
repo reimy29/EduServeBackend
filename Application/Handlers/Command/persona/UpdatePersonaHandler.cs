@@ -24,14 +24,22 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             }
 
             persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
-            persona.Celular = request.Celular ?? persona.Celular;
-            persona.Correo = request.Correo ?? persona.Correo;
             persona.Ci = request.Ci ?? persona.Ci;
+<<<<<<< HEAD
             persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;
             persona.IdDepartamento = request.IdDepartamento ?? persona.IdDepartamento;
             persona.IdProvincia = request.IdProvincia ?? persona.IdProvincia;
             /*persona.Sexo = request.Sexo ?? persona.Sexo;*/
+=======
+            persona.Correo = request.Correo ?? persona.Correo;
+            persona.Celular = request.Celular ?? persona.Celular;
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
             persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
+            persona.Sexo = request.Sexo ?? persona.Sexo;
+            persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;
+            persona.Provinciaid = request.Provinciaid ?? persona.Provinciaid;
+
+
 
             var response = await _context.SaveChangesAsync();
 

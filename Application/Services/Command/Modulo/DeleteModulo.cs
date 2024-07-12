@@ -1,6 +1,8 @@
-﻿namespace EduServer_Plataform.Application.Services.Command.Modulo
+﻿using MediatR;
+
+namespace EduServer_Plataform.Application.Services.Command.Modulo
 {
-    public class DeleteModulo
+    public class DeleteModulo : IRequest<int>
     {
         public Guid IdModulo { get; set; }
     }

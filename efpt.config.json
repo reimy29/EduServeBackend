@@ -20,7 +20,11 @@
       "ObjectType": 0
     }
   ],
+<<<<<<< HEAD
   "UiHint": "192.168.0.18.eduserverDB.dbo",
+=======
+  "UiHint": "localhost.masterDB.dbo",
+>>>>>>> 835cb38a53a346ed8332be393d5eea358efe7763
   // "UiHint": "144.217.189.45.eduserver.dbo",
   //de aqui abajo ya estaba asi
   //"UiHint": "cristian-standard-pc-i440fx-piix-1996.eduserver.dbo",
