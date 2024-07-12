@@ -1367,7 +1367,7 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("ActualizadoPor")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("AnioAdmision")
+                    b.Property<DateTime>("AnioAdmision")
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 
