@@ -1371,8 +1371,9 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 
-                    b.Property<long>("Celular")
-                        .HasColumnType("bigint")
+                    b.Property<string>("Celular")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("celular");
 
                     b.Property<string>("Ci")
