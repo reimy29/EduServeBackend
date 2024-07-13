@@ -3,6 +3,7 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 //using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
+using System.Data.Common;
 using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
@@ -45,6 +46,26 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
             {
 
                 throw new Exception("No se logro encontrar el pais");
+            }
+        }
+
+        public async Task<List<PaisDTO>> ObtenerAllPais()
+        {
+            var storeProcedure = "proc_obtener_all_pais";
+            try
+            {
+                var connection = _factoryConnection.GetConnection();
+                var paises = await connection.QueryAsync<PaisDTO>(
+                    storeProcedure,
+                    commandType: CommandType.StoredProcedure
+                );
+
+                _factoryConnection.CloseConnection();
+                return paises.AsList();
+            }
+            catch
+            {
+                throw new Exception("No se logró obtener los países");
             }
         }
 
