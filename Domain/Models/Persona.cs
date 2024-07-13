@@ -17,7 +17,7 @@ namespace EduServer_Plataform.Models
         public string? Correo { get; set; }
         public string? Ci { get; set; }
         public DateTime? FechaNacimiento { get; set; }
-        public DateTime AnioAdmision { get; set; }
+        public DateTime? AnioAdmision { get; set; }
         public Guid IdDepartamento { get; set; }
         public Guid? IdProvincia { get; set; }
         public PersonaSexo Sexo { get; set; } = PersonaSexo.Otro;

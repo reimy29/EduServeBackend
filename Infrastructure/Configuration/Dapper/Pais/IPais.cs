@@ -9,10 +9,13 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
 
         Task<PaisDTO> ObtenerPaisId(Guid id);
 
+        Task<List<PaisDTO>> ObtenerAllPais();
+
         Task<Guid> RegisterPais(PaisDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdatePais(PaisDTO param);
 
         Task<long> DeletePais(long id);
+
     }
 }
