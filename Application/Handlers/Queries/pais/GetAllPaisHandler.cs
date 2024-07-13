@@ -16,7 +16,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.pais
 
         public async Task<List<PaisDTO>> Handle(GetAllPais request, CancellationToken cancellationToken)
         {
-            return await _IPais.ObtenerAllPais();
+            var paises = await _IPais.ObtenerAllPais();
+            return paises.ToList();  // Conversión explícita a List<PaisDTO>
         }
     }
 }

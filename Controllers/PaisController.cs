@@ -15,11 +15,22 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-        [HttpPut()]
+        
+        [HttpPut("{id}")]
+        public async Task<ActionResult<int>> UpdatePais(Guid id, UpdatePais data, CancellationToken token)
+        {
+            if (id != data.IdPais)
+            {
+                return BadRequest(); // Manejar errores si el ID en la ruta y el ID en los datos no coinciden
+            }
+
+            return await Mediator.Send(data, token);
+        }
+        /*[HttpPut()]
         public async Task<ActionResult<int>> UpdatePais (UpdatePais data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
-        }
+        }*/
         [HttpDelete("{id}")]
         public async Task<ActionResult<int>> DeletePais (Guid id, CancellationToken token)
         {
@@ -29,7 +40,8 @@ namespace EduServer_Plataform.Controllers
         [HttpGet()]
         public async Task<ActionResult<List<PaisDTO>>> GetAllPais(CancellationToken token)
         {
-            return await Mediator.Send(new GetAllPais(), token);
+            var paises = await Mediator.Send(new GetAllPais(), token);  // Utiliza la propiedad Mediator
+            return Ok(paises);
         }
 
         // GET("{id}"): getOnePais
