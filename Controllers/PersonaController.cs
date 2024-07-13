@@ -1,4 +1,5 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Persona;
+using EduServer_Plataform.Controllers.ModelsDTO;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +12,7 @@ namespace EduServer_Plataform.Controllers
 
       //  [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreatePersona(CreatePersona data, CancellationToken token)
+        public async Task<ActionResult<PersonaDTO>> CreatePersona(CreatePersona data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }

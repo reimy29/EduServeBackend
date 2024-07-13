@@ -72,13 +72,13 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             return personaList;
         }
 
-        public async Task<Guid> RegisterPersona(PersonaDTO param, CancellationToken cancellationToken)
+        public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_persona";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var resultado = await connection.QueryFirstOrDefaultAsync<PersonaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombreCompleto = param.NombreCompleto,
                     celular = param.Celular,

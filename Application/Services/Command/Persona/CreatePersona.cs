@@ -1,9 +1,10 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 //using System.ComponentModel.DataAnnotations;
 
 namespace EduServer_Plataform.Application.Services.Command.Persona
 {
-    public class CreatePersona : IRequest<Guid>
+    public class CreatePersona : IRequest<PersonaDTO>
     {
         public string NombreCompleto { get; set; }
         public string Celular { get; set; }

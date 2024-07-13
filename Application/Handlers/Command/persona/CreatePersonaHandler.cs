@@ -8,7 +8,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.persona
 {
-    public class CreatePersonaHandler : IRequestHandler<CreatePersona, Guid>
+    public class CreatePersonaHandler : IRequestHandler<CreatePersona, PersonaDTO>
     {
 
         private readonly IPersona _personarepository;
@@ -37,7 +37,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
 
 
-        public async Task<Guid> Handle(CreatePersona request, CancellationToken cancellationToken)
+        public async Task<PersonaDTO> Handle(CreatePersona request, CancellationToken cancellationToken)
         {
 
             var persona = new PersonaDTO
@@ -54,12 +54,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 IdProvincia = request.IdProvincia
             };
 
-            var resultado = await _personarepository.RegisterPersona(persona, cancellationToken);
+            var nuevaPersona = await _personarepository.RegisterPersona(persona, cancellationToken);
 
-            if (resultado != Guid.Empty)
-            {
-                return resultado;
-            }
+            /*if (nuevaPersona)
+            {*/
+                return nuevaPersona;
+            //}
             throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de la persona, verifique que los datos enviados sean validos" });
         }
     }
