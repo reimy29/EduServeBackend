@@ -47,6 +47,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<Turno> Turno { get; set; }
         public virtual DbSet<Modalidad> Modalidad { get; set; }
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; }
+        public virtual DbSet<OrganizacionSocial> OrganizacionSocial { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
