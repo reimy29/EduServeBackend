@@ -49,7 +49,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
             }
         }
 
-        public async Task<List<PaisDTO>> ObtenerAllPais()
+        /*public async Task<List<PaisDTO>> ObtenerAllPais()
         {
             var storeProcedure = "proc_obtener_all_pais";
             try
@@ -67,12 +67,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
             {
                 throw new Exception("No se logró obtener los países");
             }
-        }
+        }*/
 
-        public async Task<IEnumerable<PaisDTO>> ObtenerPais()
+        public async Task<IEnumerable<PaisDTO>> ObtenerAllPais()
         {
             IEnumerable<PaisDTO>? paisList = null;
-            var storeProcedure = "proc_obtener_pais";
+            var storeProcedure = "proc_obtener_all_pais";
 
             try
             {
@@ -115,12 +115,25 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
                 throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del pais", server = e });
             }
         }
+        public async Task<int> UpdatePais(PaisDTO param)
+        {
+            string sql = "UPDATE Pais SET Nombre = @Nombre WHERE IdPais = @IdPais";
+            try
+            {
+                var connection = _factoryConnection.GetConnection();
+                var affectedRows = await connection.ExecuteAsync(sql, new { IdPais = param.IdPais, Nombre = param.Nombre });
 
-        public Task<long> UpdatePais(PaisDTO param)
+                _factoryConnection.CloseConnection();
+                return affectedRows;
+            }
+            catch (Exception e)
+            {
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al actualizar el país", server = e });
+            }
+        }
+        /*public Task<long> UpdatePais(PaisDTO param)
         {
             throw new NotImplementedException();
-        }
-
-
+        }*/
     }
 }
