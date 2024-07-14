@@ -12,7 +12,7 @@ namespace EduServer_Plataform.Controllers
     {
         [HttpPost()]
         public async Task<ActionResult<IdiomaDTO>> CreateIdioma(CreateIdioma data, CancellationToken token)
-        {
+        {         
             return await Mediator.Send(data, token);
         }
 

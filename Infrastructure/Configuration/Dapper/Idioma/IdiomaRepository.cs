@@ -79,12 +79,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
                 var resultado = await connection.QueryFirstOrDefaultAsync<IdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    sigla = "HOLA",
-                    creadoPor = (string?)null,
+                    sigla = param.Sigla,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
                     actualizadoPor = (string?)null,
                     eliminadoPor = (string?)null,
                     eliminadoEn = (DateTime?)null
-
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

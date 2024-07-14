@@ -26,11 +26,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
             }
         }
         public async Task<IdiomaDTO> Handle(CreateIdioma request, CancellationToken cancellationToken)
-        {
+        {      
 
             var idioma = new IdiomaDTO
             {
-                Nombre = request.Nombre
+                Nombre = request.Nombre,
+                Sigla = request.Sigla
                 
             };
 
