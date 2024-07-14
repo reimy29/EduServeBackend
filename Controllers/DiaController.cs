@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
+        [HttpPut("{id}")]
         public async Task<ActionResult<int>> UpdateDia(UpdateDia data, CancellationToken token)
         {
             return await Mediator.Send(data, token);

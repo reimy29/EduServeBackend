@@ -68,16 +68,23 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
 
             return idiomaList;
         }
-        public async Task<Guid> RegisterIdioma(IdiomaDTO param, CancellationToken cancellationToken)
+        public async Task<IdiomaDTO> RegisterIdioma(IdiomaDTO param, CancellationToken cancellationToken)
         {
+            var paramJson = System.Text.Json.JsonSerializer.Serialize(param);
+            Console.WriteLine($"Param recibido: {paramJson}");
             var storeProcedure = "proc_reg_idioma";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var resultado = await connection.QueryFirstOrDefaultAsync<IdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombre = param.Nombre
-                    
+                    nombre = param.Nombre,
+                    sigla = "HOLA",
+                    creadoPor = (string?)null,
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
+
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

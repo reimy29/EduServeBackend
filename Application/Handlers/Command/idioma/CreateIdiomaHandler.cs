@@ -8,7 +8,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.idioma
 {
-    public class CreateIdiomaHandler : IRequestHandler<CreateIdioma, Guid>
+    public class CreateIdiomaHandler : IRequestHandler<CreateIdioma, IdiomaDTO>
     {
         private readonly IIdioma _idiomarepository;
 
@@ -20,11 +20,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
         {
             public ValidaIdioma()
             {
-                RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el nombre no se puede envia un campo vacio");
-                
+                RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el nombre no se puede enviar un campo vacío");
+                RuleFor(x => x.Sigla).NotEmpty().WithMessage("Ingrese la sigla no se puede enviar un campo vacío");
+
             }
         }
-        public async Task<Guid> Handle(CreateIdioma request, CancellationToken cancellationToken)
+        public async Task<IdiomaDTO> Handle(CreateIdioma request, CancellationToken cancellationToken)
         {
 
             var idioma = new IdiomaDTO
@@ -35,10 +36,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
 
             var resultado = await _idiomarepository.RegisterIdioma(idioma, cancellationToken);
 
-            if (resultado != Guid.Empty)
-            {
+            /*if (resultado.IdIdioma != Guid.Empty)
+            {*/
                 return resultado;
-            }
+            //}
             throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del idioma, verifique que los datos enviados sean validos" });
         }
     }

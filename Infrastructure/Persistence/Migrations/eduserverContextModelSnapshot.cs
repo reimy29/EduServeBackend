@@ -38,7 +38,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -86,7 +85,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -132,7 +130,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -179,7 +176,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -219,7 +215,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -268,7 +263,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -332,7 +326,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("CuentaZoom")
@@ -414,7 +407,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -463,7 +455,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -514,7 +505,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Descripcion")
@@ -592,7 +582,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -659,7 +648,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -700,7 +688,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Descripcion")
@@ -747,7 +734,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -788,7 +774,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Duracion")
@@ -840,7 +825,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -886,7 +870,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -934,7 +917,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1007,7 +989,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1048,7 +1029,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1089,7 +1069,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Descripcion")
@@ -1220,7 +1199,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Cv")
@@ -1267,7 +1245,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1319,7 +1296,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1367,7 +1343,8 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("ActualizadoPor")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("AnioAdmision")
+                    b.Property<DateTime?>("AnioAdmision")
+                        .IsRequired()
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 
@@ -1388,7 +1365,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreadoPor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("EliminadoEn")
