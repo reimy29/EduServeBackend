@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Turno
 
         Task<TurnoDTO> ObtenerTurnoId(Guid id);
 
-        Task<Guid> RegisterTurno(TurnoDTO data, CancellationToken cancellationtoken);
+        Task<TurnoDTO> RegisterTurno(TurnoDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateTurno(TurnoDTO param);
 

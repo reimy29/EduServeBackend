@@ -1,50 +1,90 @@
-﻿using EduServer_Plataform.Application.Services.Command.Modulo;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.Idioma;
+using EduServer_Plataform.Application.Services.Command.Modulo;
+using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
+using FluentValidation;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.modulo
 {
-    public class UpdateModuloHandler : IRequestHandler<UpdateModulo, int>
+    public class UpdateModuloHandler : IRequestHandler<UpdateModulo, ModuloDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdateModuloHandler(eduserverContext context)
+        public UpdateModuloHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(UpdateModulo request, CancellationToken cancellationToken)
+
+        public class ValidaModulo : AbstractValidator<UpdateIdioma>
         {
-            var modulo = await _context.Modulo.FindAsync(request.IdModulo);
-            if (modulo == null)
+            public ValidaModulo()
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del modulo seleccionada" });
+                RuleFor(x => x.Nombre)
+                    .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                    .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
+
+                RuleFor(x => x.Sigla)
+                    .NotEmpty().WithMessage("Ingrese la sigla, no se puede enviar un campo vacío")
+                    .MaximumLength(15).WithMessage("La sigla no puede exceder los 15 caracteres");
+            }
+        }
+
+        public async Task<ModuloDTO> Handle(UpdateModulo request, CancellationToken cancellationToken)
+        {
+            var modulo = (Modulo)_httpContextAccessor.HttpContext.Items["Modulo"];
+
+            if (await NombreExiste(request.Nombre, request.IdModulo, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
 
-            modulo.Nombre = request.Nombre ?? modulo.Nombre;         
-           /* modulo.Estado = request.Estado ?? modulo.Estado;*/
-            modulo.IdIdioma = request.IdIdioma ?? modulo.IdIdioma;
-            modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
+            if (await SiglaExiste(request.Sigla, request.IdModulo, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
+            }
 
-            if (Enum.TryParse(request.Estado, out ModuloEstado estado))
+
+            modulo.Nombre = request.Nombre ?? modulo.Nombre;
+            modulo.Sigla = request.Sigla ?? modulo.Sigla;
+            modulo.IdModulo = request.IdModulo ?? modulo.IdIdioma;
+            modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
+            modulo.ActualizadoEn = DateTime.Now;
+            modulo.ActualizadoPor = "hola, yo luis lo actulize";
+            if (Enum.TryParse(request.Estado, out   ModuloEstado estado))
             {
                 modulo.Estado = estado;
             }
             else
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de Sexo no es válido" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de Modulo no es válido" });
             }
 
-            var response = await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
+            var moduloActualizado = _mapper.Map<ModuloDTO>(modulo);
+            return moduloActualizado;
+        }
 
-            if (response > 0)
-            {
-                return response;
-            }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron editar los datos, intente nuevamente" });
+        private async Task<bool> NombreExiste(string nombre, Guid? idIdioma, CancellationToken cancellationToken)
+        {
+            return await _context.Idioma
+                .AnyAsync(i => i.Nombre == nombre && i.IdIdioma != idIdioma && i.Habilitado == true, cancellationToken);
+        }
+
+        private async Task<bool> SiglaExiste(string sigla, Guid? idIdioma, CancellationToken cancellationToken)
+        {
+            return await _context.Idioma
+                .AnyAsync(i => i.Sigla == sigla && i.IdIdioma != idIdioma && i.Habilitado == true, cancellationToken);
         }
 
     }

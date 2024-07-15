@@ -66,20 +66,24 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel
 
             return nivelList;
         }
-        public async Task<Guid> RegisterNivel(NivelDTO param, CancellationToken cancellationToken)
+        public async Task<NivelDTO> RegisterNivel(NivelDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_nivel";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var nivelCreado = await connection.QueryFirstOrDefaultAsync<NivelDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombre = param.Nombre
+                    nombre = param.Nombre,                  
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return nivelCreado;
             }
             catch (Exception e)
             {

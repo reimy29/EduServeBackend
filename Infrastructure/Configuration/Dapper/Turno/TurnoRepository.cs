@@ -66,24 +66,28 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Turno
 
             return turnoList;
         }
-        public async Task<Guid> RegisterTurno(TurnoDTO param, CancellationToken cancellationToken)
+        public async Task<TurnoDTO> RegisterTurno(TurnoDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_turno";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var turnoCreado = await connection.QueryFirstOrDefaultAsync<TurnoDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombre = param.Nombre
+                    nombre = param.Nombre,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return turnoCreado;
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de los turnos", server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del turno", server = e });
             }
         }
         public Task<long> UpdateTurno(TurnoDTO param)

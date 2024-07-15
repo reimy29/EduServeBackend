@@ -43,6 +43,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Reflection;
 using System.Text;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -111,6 +112,9 @@ builder.Services.AddScoped<IDocenteIdioma, DocenteIdiomaRepository>();
 builder.Services.AddScoped<IProgramaIdioma, ProgramaIdiomaRepository>();
 builder.Services.AddScoped<ICursoExtraPrograma, CursoExtraProgramaRepository>();
 builder.Services.AddScoped<IOrganizacionSocial, OrganizacionSocialRepository>();
+
+//Filtros
+builder.Services.AddScoped(typeof(ValidarExisteEntidadById<>));
 
 //MediaTR                                                             typeof(consulta.Manejador).Assembly
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));

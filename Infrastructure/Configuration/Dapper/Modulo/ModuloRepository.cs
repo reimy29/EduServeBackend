@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using System;
 using System.Data;
 using System.Net;
 
@@ -68,23 +69,29 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo
 
             return moduloList;
         }
-        public async Task<Guid> RegisterModulo(ModuloDTO param, CancellationToken cancellationToken)
+        public async Task<ModuloDTO> RegisterModulo(ModuloDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_modulo";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var moduloCreado = await connection.QueryFirstOrDefaultAsync<ModuloDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    estado = param.Estado,
+                    sigla = param.Sigla,
                     idIdioma = param.IdIdioma,
-                    idNivel = param.IdNivel
+                   
+                    idNivel = param.IdNivel,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return moduloCreado;
+
             }
             catch (Exception e)
             {

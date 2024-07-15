@@ -1,4 +1,11 @@
-﻿using EduServer_Plataform.Application.Services.Command.Modulo;
+﻿using EduServer_Plataform.Application.Handlers.Queries.modulo;
+using EduServer_Plataform.Application.Services.Command.Modulo;
+using EduServer_Plataform.Application.Services.Command.Turno;
+using EduServer_Plataform.Application.Services.Queries.Modulo;
+using EduServer_Plataform.Application.Services.Queries.Turno;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,19 +16,36 @@ namespace EduServer_Plataform.Controllers
     public class ModuloController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreateModulo(CreateModulo data, CancellationToken token)
+        public async Task<ActionResult<ModuloDTO>> CreateModulo(CreateModulo data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdateModulo(UpdateModulo data, CancellationToken token)
+        [HttpGet()]
+        public async Task<ActionResult<IEnumerable<ModuloDTO>>> GetAllModulo()
         {
-            return await Mediator.Send(data, token);
+            return await Mediator.Send(new GetAllModulos());
+        }
+
+        [HttpGet("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Modulo>))]
+        public async Task<ActionResult<ModuloDTO>> GetOneModulo(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetModuloId { IdModulo = id }, cancellationToken);
+        }
+
+
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Modulo>))]
+        public async Task<ActionResult<ModuloDTO>> UpdateModulo(Guid id, UpdateModulo data, CancellationToken cancellationToken)
+        {
+            data.IdModulo = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeleteModulo(Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Modulo>))]
+        public async Task<IActionResult> DeleteModulo(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteModulo { IdModulo = id }, token);
         }

@@ -43,7 +43,6 @@
 
   <ItemGroup>
     <Folder Include="Infrastructure\Configuration\Dapper\DocenteMateria\" />
-    <Folder Include="Infrastructure\Helpers\" />
   </ItemGroup>
 
 </Project>

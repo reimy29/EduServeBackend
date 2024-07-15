@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo
 
         Task<ModuloDTO> ObtenerModuloId(Guid id);
 
-        Task<Guid> RegisterModulo(ModuloDTO data, CancellationToken cancellationtoken);
+        Task<ModuloDTO> RegisterModulo(ModuloDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateModulo(ModuloDTO param);
 

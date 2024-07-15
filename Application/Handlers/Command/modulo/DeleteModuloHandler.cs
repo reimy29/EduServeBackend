@@ -1,40 +1,35 @@
-﻿using EduServer_Plataform.Application.Services.Command.Modulo;
+﻿using EduServer_Plataform.Application.Services.Command.Idioma;
+using EduServer_Plataform.Application.Services.Command.Modulo;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using EduServer_Plataform.Models;
+using EduServer_Plataform.Domain.Models;
 
 namespace EduServer_Plataform.Application.Handlers.Command.modulo
 {
-    public class DeleteModuloHandler : IRequestHandler<DeleteModulo, int>
+    public class DeleteModuloHandler : IRequestHandler<DeleteModulo, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteModuloHandler(eduserverContext context)
+        public DeleteModuloHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteModulo request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteModulo request, CancellationToken cancellationToken)
         {
-            var modulo = await _context
-                    .Modulo
-                    .FindAsync(request.IdModulo);
+            var idioma = (Modulo)_httpContextAccessor.HttpContext.Items["Modulo"];
 
-            if (modulo == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del modulo seleccionada" });
-            }
-
-            _context.Remove(modulo);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos del modulo" });
+            idioma.EliminadoEn = DateTime.Now;
+            idioma.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            idioma.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
 
     }

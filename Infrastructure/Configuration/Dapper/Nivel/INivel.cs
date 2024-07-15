@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel
 
         Task<NivelDTO> ObtenerNivelId(Guid id);
 
-        Task<Guid> RegisterNivel(NivelDTO data, CancellationToken cancellationtoken);
+        Task<NivelDTO> RegisterNivel(NivelDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateNivel(NivelDTO param);
 

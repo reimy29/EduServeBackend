@@ -2,46 +2,76 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
 using System.Net;
+using Microsoft.EntityFrameworkCore;
 
 namespace EduServer_Plataform.Application.Handlers.Command.idioma
 {
     public class CreateIdiomaHandler : IRequestHandler<CreateIdioma, IdiomaDTO>
     {
         private readonly IIdioma _idiomarepository;
-
-        public CreateIdiomaHandler(IIdioma idiomarepository)
+        private readonly eduserverContext _context;
+        public CreateIdiomaHandler(IIdioma idiomarepository, eduserverContext context)
         {
             _idiomarepository = idiomarepository;
+            _context = context;
         }
         public class ValidaIdioma : AbstractValidator<CreateIdioma>
         {
-            public ValidaIdioma()
+            
+            public ValidaIdioma(eduserverContext context)
             {
-                RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el nombre no se puede enviar un campo vacío");
-                RuleFor(x => x.Sigla).NotEmpty().WithMessage("Ingrese la sigla no se puede enviar un campo vacío");
 
-            }
+                RuleFor(x => x.Nombre)
+                   .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                   .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
+
+                RuleFor(x => x.Sigla)
+                    .NotEmpty().WithMessage("Ingrese la sigla, no se puede enviar un campo vacío")
+                    .MaximumLength(15).WithMessage("La sigla no puede exceder los 15 caracteres");
+            }          
         }
         public async Task<IdiomaDTO> Handle(CreateIdioma request, CancellationToken cancellationToken)
-        {      
+        {
+            if (await NombreExiste(request.Nombre, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+            }
 
-            var idioma = new IdiomaDTO
+            if (await SiglaExiste(request.Sigla, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
+            }
+
+            var idiomaData = new IdiomaDTO
             {
                 Nombre = request.Nombre,
                 Sigla = request.Sigla
-                
+
             };
 
-            var resultado = await _idiomarepository.RegisterIdioma(idioma, cancellationToken);
+            var nuevoIdioma = await _idiomarepository.RegisterIdioma(idiomaData, cancellationToken);
 
-            /*if (resultado.IdIdioma != Guid.Empty)
-            {*/
-                return resultado;
-            //}
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del idioma, verifique que los datos enviados sean validos" });
+            if (nuevoIdioma == null)
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del idioma, verifique que los datos enviados sean validos" });             
+            }
+            return nuevoIdioma;
+        }
+
+        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
+        {
+            return await _context.Idioma
+                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+        }
+
+        private async Task<bool> SiglaExiste(string sigla, CancellationToken cancellationToken)
+        {
+            return await _context.Idioma
+                .AnyAsync(i => i.Sigla == sigla && i.Habilitado == true, cancellationToken);
         }
     }
 }

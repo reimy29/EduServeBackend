@@ -1,40 +1,34 @@
-﻿using EduServer_Plataform.Application.Services.Command.Nivel;
+﻿using EduServer_Plataform.Application.Services.Command.Idioma;
+using EduServer_Plataform.Application.Services.Command.Nivel;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.nivel
 {
-    public class DeleteNivelHandler : IRequestHandler<DeleteNivel, int>
+    public class DeleteNivelHandler : IRequestHandler<DeleteNivel, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteNivelHandler(eduserverContext context)
+        public DeleteNivelHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteNivel request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteNivel request, CancellationToken cancellationToken)
         {
-            var nivel = await _context
-                    .Nivel
-                    .FindAsync(request.IdNivel);
+            var idioma = (Nivel)_httpContextAccessor.HttpContext.Items["Nivel"];
 
-            if (nivel == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del nivel seleccionada" });
-            }
-
-            _context.Remove(nivel);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos del nivel" });
+            idioma.EliminadoEn = DateTime.Now;
+            idioma.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            idioma.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
 
     }

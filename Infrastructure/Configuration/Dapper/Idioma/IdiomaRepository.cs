@@ -69,14 +69,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
             return idiomaList;
         }
         public async Task<IdiomaDTO> RegisterIdioma(IdiomaDTO param, CancellationToken cancellationToken)
-        {
-            var paramJson = System.Text.Json.JsonSerializer.Serialize(param);
-            Console.WriteLine($"Param recibido: {paramJson}");
+        {          
             var storeProcedure = "proc_reg_idioma";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<IdiomaDTO>(new CommandDefinition(storeProcedure, new
+                var idiomaCreado = await connection.QueryFirstOrDefaultAsync<IdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
                     sigla = param.Sigla,
@@ -88,11 +86,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return idiomaCreado;
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del idioma", server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardo el idioma", error = e.Message });
             }
         }
         public Task<long> UpdateIdioma(IdiomaDTO param)
