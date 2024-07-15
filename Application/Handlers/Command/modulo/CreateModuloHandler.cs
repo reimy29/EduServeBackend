@@ -50,17 +50,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             if (await SiglaExiste(request.Sigla, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
-            }
-
-            if (!await IdiomaExiste(request.IdIdioma, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = $"El idioma con id: {request.IdIdioma} no existe" });
-            }
-
-            if (!await NivelExiste(request.IdNivel, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = $"El nivel con id: {request.IdNivel} no existe" });
-            }
+            }  
 
             var moduloData = new ModuloDTO
             {
@@ -88,19 +78,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
         {
             return await _context.Modulo
                 .AnyAsync(i => i.Sigla == sigla && i.Habilitado == true, cancellationToken);
-        }
-
-        private async Task<bool> IdiomaExiste(Guid idIdioma, CancellationToken cancellationToken)
-        {
-            return await _context.Idioma
-                .AnyAsync(i => i.IdIdioma == idIdioma && i.Habilitado == true, cancellationToken);
-        }
-
-        private async Task<bool> NivelExiste(Guid idNivel, CancellationToken cancellationToken)
-        {
-            return await _context.Nivel
-                .AnyAsync(n => n.IdNivel == idNivel && n.Habilitado == true, cancellationToken);
-        }
-
+        }      
     }
 }

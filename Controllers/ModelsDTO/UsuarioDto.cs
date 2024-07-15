@@ -7,7 +7,7 @@
         public string? Username { get; set; }
         public string Token { get; set; }
         public string? NombreCompleto { get; set; }
-        public Guid? IdEstudiante { get;set; }
+        public Guid? IdEstudiante { get; set; }
         public Boolean? Response { get; set; }
         public DateTime EndDate { get; set; }
     }
