@@ -115,8 +115,10 @@ builder.Services.AddScoped<IOrganizacionSocial, OrganizacionSocialRepository>();
 
 //Filtros
 builder.Services.AddScoped(typeof(ValidarExisteEntidadById<>));
+builder.Services.AddScoped(typeof(ValidarExisteEntidadByBodyId<>));
+builder.Services.AddControllers();
 
-//MediaTR                                                             typeof(consulta.Manejador).Assembly
+//MediaTR typeof(consulta.Manejador).Assembly
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));
 
 //inyeccion newtonsoftJson

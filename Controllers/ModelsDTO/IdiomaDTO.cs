@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class IdiomaDTO:BaseEntity
+    public class IdiomaDTO : BaseEntity
     {
         public Guid? IdIdioma { get; set; }
         public string Sigla { get; set; }

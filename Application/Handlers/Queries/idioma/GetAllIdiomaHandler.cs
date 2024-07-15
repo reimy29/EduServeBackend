@@ -4,6 +4,7 @@ using EduServer_Plataform.Application.Services.Queries.Idioma;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+
 namespace EduServer_Plataform.Application.Handlers.Queries.idioma
 {
     public class GetAllIdiomasHandler : IRequestHandler<GetAllIdiomas, List<IdiomaDTO>>

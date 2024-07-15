@@ -6,6 +6,7 @@ using EduServer_Plataform.Application.Services.Queries.Turno;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,6 +17,8 @@ namespace EduServer_Plataform.Controllers
     public class ModuloController : CustomControllerBase
     {
         [HttpPost()]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Idioma>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Nivel>))]
         public async Task<ActionResult<ModuloDTO>> CreateModulo(CreateModulo data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
@@ -37,6 +40,8 @@ namespace EduServer_Plataform.Controllers
 
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Modulo>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Idioma>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Nivel>))]
         public async Task<ActionResult<ModuloDTO>> UpdateModulo(Guid id, UpdateModulo data, CancellationToken cancellationToken)
         {
             data.IdModulo = id;

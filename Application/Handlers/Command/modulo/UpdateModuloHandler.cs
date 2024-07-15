@@ -5,7 +5,6 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Models;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -54,10 +53,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
             }
 
+            /*if (request.IdIdioma.HasValue && !await IdIdiomaExiste(request.IdIdioma.Value, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El IdIdioma no existe" });
+            }
+
+            if (request.IdNivel.HasValue && !await IdNivelExiste(request.IdNivel.Value, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El IdNivel no existe" });
+            }*/
 
             modulo.Nombre = request.Nombre ?? modulo.Nombre;
             modulo.Sigla = request.Sigla ?? modulo.Sigla;
-            modulo.IdModulo = request.IdModulo ?? modulo.IdIdioma;
+            modulo.IdIdioma = request.IdIdioma ?? modulo.IdIdioma;
             modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
             modulo.ActualizadoEn = DateTime.Now;
             modulo.ActualizadoPor = "hola, yo luis lo actulize";
@@ -86,6 +94,18 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             return await _context.Idioma
                 .AnyAsync(i => i.Sigla == sigla && i.IdIdioma != idIdioma && i.Habilitado == true, cancellationToken);
         }
+
+       /* private async Task<bool> IdIdiomaExiste(Guid idIdioma, CancellationToken cancellationToken)
+        {
+            return await _context.Idioma
+                .AnyAsync(i => i.IdIdioma == idIdioma && i.Habilitado == true, cancellationToken);
+        }
+
+        private async Task<bool> IdNivelExiste(Guid idNivel, CancellationToken cancellationToken)
+        {
+            return await _context.Nivel
+                .AnyAsync(n => n.IdNivel == idNivel && n.Habilitado == true, cancellationToken);
+        }*/
 
     }
 }

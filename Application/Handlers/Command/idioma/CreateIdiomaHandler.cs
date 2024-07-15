@@ -20,9 +20,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
             _context = context;
         }
         public class ValidaIdioma : AbstractValidator<CreateIdioma>
-        {
-            
-            public ValidaIdioma(eduserverContext context)
+        {           
+            public ValidaIdioma()
             {
 
                 RuleFor(x => x.Nombre)
@@ -61,7 +60,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
             }
             return nuevoIdioma;
         }
-
         private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
         {
             return await _context.Idioma
