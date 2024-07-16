@@ -1,10 +1,11 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.TipoAdmision
 {
-    public class UpdateTipoAdmision : IRequest<int>
+    public class UpdateTipoAdmision : IRequest<TipoAdmisionDTO>
     {
-        public long IdTipoAdmision { get; set; }
+        public Guid IdTipoAdmision { get; set; }
         public string? Nombre { get; set; }
     }
 }

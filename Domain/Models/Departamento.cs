@@ -2,7 +2,7 @@ using EduServer_Plataform.Models;
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class Departamento: BaseEntity
+    public partial class Departamento: BaseEntity
     {
         public Guid IdDepartamento { get; set; }
         public string Nombre { get; set; }

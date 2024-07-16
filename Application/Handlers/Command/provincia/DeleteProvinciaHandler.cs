@@ -1,41 +1,32 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Provincia;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.provincia
 {
-    public class DeleteProvinciaHandler : IRequestHandler<DeleteProvincia, int>
+    public class DeleteProvinciaHandler : IRequestHandler<DeleteProvincia, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteProvinciaHandler(eduserverContext context)
+        public DeleteProvinciaHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task<int> Handle(DeleteProvincia request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteProvincia request, CancellationToken cancellationToken)
         {
-            var provincia = await _context
-                .Provincia
-                .FindAsync(request.IdProvincia);
+            var provincia = (Provincia)_httpContextAccessor.HttpContext.Items["Provincia"];
 
-            if (provincia == null) 
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro la provincia seleccionada"});
-            }
-
-            _context.Remove(provincia);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar el dato de la provincia" });
+            provincia.EliminadoEn = DateTime.Now;
+            provincia.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            provincia.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

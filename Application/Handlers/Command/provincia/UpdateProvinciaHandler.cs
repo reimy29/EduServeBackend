@@ -1,39 +1,60 @@
-﻿using EduServer_Plataform.Application.Services.Command.Provincia;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.Provincia;
+using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using FluentValidation;
 using MediatR;
 using System.Net;
+using EduServer_Plataform.Domain.Models;
 
 namespace EduServer_Plataform.Application.Handlers.Command.provincia
 {
-    public class UpdateProvinciaHandler : IRequestHandler<UpdateProvincia, int>
+    public class UpdateProvinciaHandler : IRequestHandler<UpdateProvincia, ProvinciaDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdateProvinciaHandler(eduserverContext context)
+        public UpdateProvinciaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
-
-        public async Task<int> Handle(UpdateProvincia request, CancellationToken cancellationToken)
+        public class ValidaProvincia : AbstractValidator<UpdateProvincia>
         {
-            var provincia = await _context.Provincia.FindAsync(request.IdProvincia);
-
-            if (provincia == null) 
+            public ValidaProvincia()
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro la provincia seleccionada"});
+                RuleFor(x => x.Nombre)
+                   .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                   .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
+
+            }
+        }
+        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
+        {
+            return await _context.Provincia
+                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+        }
+        public async Task<ProvinciaDTO> Handle(UpdateProvincia request, CancellationToken cancellationToken)
+        {
+            var provincia = (Provincia)_httpContextAccessor.HttpContext.Items["Provincia"];
+
+            if (await NombreExiste(request.Nombre, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
 
             provincia.Nombre = request.Nombre ?? provincia.Nombre;
+            provincia.IdDepartamento = request.IdDepartamento ?? provincia.IdDepartamento;
+            provincia.ActualizadoEn = DateTime.Now;
+            provincia.ActualizadoPor = "hola, yo luis lo actulize";
 
-            var response = await _context.SaveChangesAsync();
-
-            if (response > 0)
-            {
-                return response;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron editar los datos, intente nuevamente" });
+            await _context.SaveChangesAsync(cancellationToken);
+            var provinciaActualizado = _mapper.Map<ProvinciaDTO>(provincia);
+            return provinciaActualizado;
         }
     }
 }

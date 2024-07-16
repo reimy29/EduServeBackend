@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Departamento
 
         Task<DepartamentoDTO> ObtenerDepartamentoId(Guid id);
 
-        Task<Guid> RegisterDepartamento(DepartamentoDTO data, CancellationToken cancellationToken);
+        Task<DepartamentoDTO> RegisterDepartamento(DepartamentoDTO data, CancellationToken cancellationToken);
 
         Task<long> UpdateDepartamento(DepartamentoDTO param);
 

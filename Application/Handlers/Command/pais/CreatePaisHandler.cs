@@ -2,43 +2,59 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.pais
 {
-    public class CreatePaisHandler : IRequestHandler<CreatePais, Guid>
+    public class CreatePaisHandler : IRequestHandler<CreatePais, PaisDTO>
     {
         private readonly IPais _paisrepository;
-
-        public CreatePaisHandler (IPais paisrepository ) 
+        private readonly eduserverContext _context;
+        public CreatePaisHandler (IPais paisrepository, eduserverContext context ) 
         {
             _paisrepository = paisrepository;
+            _context = context;
         }
 
         public class ValidaPais : AbstractValidator<CreatePais>
         {
             public ValidaPais()
             {
-                RuleFor(x => x.Nombre).NotEmpty();
+                RuleFor(x => x.Nombre)
+                  .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                  .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
             }
         }
 
-        public async Task<Guid> Handle(CreatePais request, CancellationToken cancellationToken)
+        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
         {
-            var pais = new PaisDTO
+            return await _context.Pais
+                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+        }
+
+        public async Task<PaisDTO> Handle(CreatePais request, CancellationToken cancellationToken)
+        {
+            if (await NombreExiste(request.Nombre, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+            }
+
+            var paisData = new PaisDTO
             {
                 Nombre = request.Nombre
             };
 
-            var resultado = await _paisrepository.RegisterPais(pais, cancellationToken);
+            var nuevoPais = await _paisrepository.RegisterPais(paisData, cancellationToken);
 
-            if(resultado != Guid.Empty) 
+            if (nuevoPais == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del pais, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del Pais, verifique que los datos enviados sean validos"});
+            return nuevoPais;
         }
     }
 }

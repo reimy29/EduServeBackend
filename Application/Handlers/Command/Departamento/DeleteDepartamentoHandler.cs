@@ -1,41 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Departamento;
-using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.Departamento
 {
-    public class DeleteDepartamentoHandler : IRequestHandler<DeleteDepartamento, int>
+    public class DeleteDepartamentoHandler : IRequestHandler<DeleteDepartamento, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteDepartamentoHandler(eduserverContext context)
+        public DeleteDepartamentoHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task<int> Handle(DeleteDepartamento request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteDepartamento request, CancellationToken cancellationToken)
         {
-            var departamento = await _context
-                .Departamento
-                .FindAsync(request.IdDepartamento);
+            var departamento = (EduServer_Plataform.Domain.Models.Departamento)_httpContextAccessor.HttpContext.Items["Departamento"];
 
-            if (departamento == null) 
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el departamento seleccionada"});
-            }
-
-            _context.Remove(departamento);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar el dato departamento" });
+            departamento.EliminadoEn = DateTime.Now;
+            departamento.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            departamento.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

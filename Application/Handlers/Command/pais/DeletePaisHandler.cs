@@ -1,41 +1,33 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Pais;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.pais
 {
-    public class DeletePaisHandler : IRequestHandler<DeletePais, int>
+    public class DeletePaisHandler : IRequestHandler<DeletePais, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeletePaisHandler(eduserverContext context) 
+       public DeletePaisHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-
-        public async Task<int> Handle(DeletePais request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeletePais request, CancellationToken cancellationToken)
         {
-            var pais = await _context
-                .Pais
-                .FindAsync(request.IdPais);
+            var pais = (Pais)_httpContextAccessor.HttpContext.Items["Pais"];
 
-            if (pais == null) 
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el pais seleccionada"});
-            }
-
-            _context.Remove(pais);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0) 
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar el dato de pais" });
+            pais.EliminadoEn = DateTime.Now;
+            pais.EliminadoPor = "yo luis, te elimine";
+            pais.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
+                
         }
     }
 }

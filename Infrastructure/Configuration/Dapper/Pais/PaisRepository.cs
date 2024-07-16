@@ -24,7 +24,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
 
         public async Task<PaisDTO> ObtenerPaisId(Guid id)
         {
-            var storeProcedure = "proc_obtener_pais";
+            var storeProcedure = "proc_obtener_paisId";
             try
             {
                 DynamicParameters parameters = new DynamicParameters();
@@ -49,30 +49,10 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
             }
         }
 
-        /*public async Task<List<PaisDTO>> ObtenerAllPais()
-        {
-            var storeProcedure = "proc_obtener_all_pais";
-            try
-            {
-                var connection = _factoryConnection.GetConnection();
-                var paises = await connection.QueryAsync<PaisDTO>(
-                    storeProcedure,
-                    commandType: CommandType.StoredProcedure
-                );
-
-                _factoryConnection.CloseConnection();
-                return paises.AsList();
-            }
-            catch
-            {
-                throw new Exception("No se logró obtener los países");
-            }
-        }*/
-
-        public async Task<IEnumerable<PaisDTO>> ObtenerAllPais()
+        public async Task<IEnumerable<PaisDTO>> ObtenerPais()
         {
             IEnumerable<PaisDTO>? paisList = null;
-            var storeProcedure = "proc_obtener_all_pais";
+            var storeProcedure = "proc_obtener_pais";
 
             try
             {
@@ -94,46 +74,33 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
 
         }
 
-        public async Task<Guid> RegisterPais(PaisDTO param, CancellationToken cancellationToken)
+        public async Task<PaisDTO> RegisterPais(PaisDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_pais";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var paisCreado = await connection.QueryFirstOrDefaultAsync<PaisDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return paisCreado;
             }
             catch (Exception e)
             {
                 throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del pais", server = e });
             }
         }
-        public async Task<int> UpdatePais(PaisDTO param)
-        {
-            string sql = "UPDATE Pais SET Nombre = @Nombre WHERE IdPais = @IdPais";
-            try
-            {
-                var connection = _factoryConnection.GetConnection();
-                var affectedRows = await connection.ExecuteAsync(sql, new { IdPais = param.IdPais, Nombre = param.Nombre });
-
-                _factoryConnection.CloseConnection();
-                return affectedRows;
-            }
-            catch (Exception e)
-            {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al actualizar el país", server = e });
-            }
-        }
-        /*public Task<long> UpdatePais(PaisDTO param)
+        public Task<long> UpdatePais(PaisDTO param)
         {
             throw new NotImplementedException();
-        }*/
+        }
     }
 }

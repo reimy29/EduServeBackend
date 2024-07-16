@@ -1,29 +1,31 @@
-﻿using EduServer_Plataform.Application.Services.Queries.Pais;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Queries.Pais;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.pais
 {
     public class GetPaisIdHandler : IRequestHandler<GetPaisId, PaisDTO>
     {
-        private readonly IPais _IPais;
+        private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public GetPaisIdHandler(IPais pais) 
+        public GetPaisIdHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
         {
-            _IPais = pais;
+            _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<PaisDTO> Handle(GetPaisId request, CancellationToken cancellationToken)
         {
-            var pais = await _IPais.ObtenerPaisId(request.IdPais);
-
-            if (pais == null) 
-            {
-                throw new Exception("No se encontro el registro del pais");
-            }
-
-            return pais;
+            var pais = (Pais)_httpContextAccessor.HttpContext.Items["Pais"];
+            var paisEncontrado = _mapper.Map<PaisDTO>(pais);
+            return paisEncontrado;
         }
     }
 }

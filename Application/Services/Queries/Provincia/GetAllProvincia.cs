@@ -3,8 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Queries.Provincia
 {
-    public class GetProvincia : IRequest<ProvinciaDTO>
+    public class GetAllProvincia : IRequest<List<ProvinciaDTO>>
     {
-        public Guid IdProvincia { get; set; }
     }
 }

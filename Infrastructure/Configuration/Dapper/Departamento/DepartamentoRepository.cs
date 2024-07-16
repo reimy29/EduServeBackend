@@ -23,7 +23,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Departamento
 
         public async Task<DepartamentoDTO> ObtenerDepartamentoId(Guid id)
         {
-            var storeProcedure = "proc_obtener_departamento";
+            var storeProcedure = "proc_obtener_departamentoId";
             try
             {
                 DynamicParameters parameters = new DynamicParameters();
@@ -68,29 +68,33 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Departamento
             return departamentoList;
         }
 
-        public async Task<Guid> RegisterDepartamento(DepartamentoDTO param, CancellationToken cancellationToken)
+        public async Task<DepartamentoDTO> RegisterDepartamento(DepartamentoDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_departamento";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var departamentoCreado = await connection.QueryFirstOrDefaultAsync<DepartamentoDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    idPais = param.IdPais
+                    idPais = param.IdPais,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return departamentoCreado;
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del departamento", server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del pais", server = e });
             }
         }
 
-        public Task<long> UpdateDepartamento(DepartamentoDTO param) 
+        public Task<long> UpdateDepartamento(DepartamentoDTO param)
         {
             throw new NotImplementedException();
         }

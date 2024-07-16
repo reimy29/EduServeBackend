@@ -1,41 +1,33 @@
 ﻿using EduServer_Plataform.Application.Services.Command.TipoAdmision;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Domain.Models;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.tipoadmision
 {
-    public class DeleteTipoAdmisionHandler : IRequestHandler<DeleteTipoAdmision, int>
+    public class DeleteTipoAdmisionHandler : IRequestHandler<DeleteTipoAdmision, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteTipoAdmisionHandler(eduserverContext context)
+        public DeleteTipoAdmisionHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task<int> Handle(DeleteTipoAdmision request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteTipoAdmision request, CancellationToken cancellationToken)
         {
-            var tipoadmision = await _context
-                .TipoAdmision
-                .FindAsync(request.IdTipoAdmision);
+            var tipoadmision = (TipoAdmision)_httpContextAccessor.HttpContext.Items["TipoAdmision"];
 
-            if (tipoadmision == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el tipo de admision seleccionada" });
-            }
-
-            _context.Remove(tipoadmision);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar el dato de tipo admision" });
+            tipoadmision.EliminadoEn = DateTime.Now;
+            tipoadmision.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            tipoadmision.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
 
     }

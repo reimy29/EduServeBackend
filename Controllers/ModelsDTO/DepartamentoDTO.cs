@@ -1,6 +1,8 @@
-﻿namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿using EduServer_Plataform.Domain.Models;
+
+namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class DepartamentoDTO
+    public class DepartamentoDTO : BaseEntity
     {
         public Guid IdDepartamento { get; set; }
         public string Nombre { get; set; }
