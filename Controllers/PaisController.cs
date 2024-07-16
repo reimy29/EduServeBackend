@@ -1,8 +1,11 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Pais;
 using EduServer_Plataform.Application.Services.Queries.Pais;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using Microsoft.AspNetCore.Authorization;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using Microsoft.AspNetCore.Mvc;
+using EduServer_Plataform.Domain.Models;
+using System.Threading;
+using EduServer_Plataform.Application.Services.Queries.Idioma;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -11,49 +14,38 @@ namespace EduServer_Plataform.Controllers
     public class PaisController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreatePais (CreatePais data, CancellationToken token)
+        public async Task<ActionResult<PaisDTO>> CreatePais (CreatePais data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
         
         [HttpPut("{id}")]
-        public async Task<ActionResult<int>> UpdatePais(Guid id, UpdatePais data, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
+        public async Task<ActionResult<PaisDTO>> UpdatePais(Guid id, UpdatePais data, CancellationToken cancellationToken)
         {
-            if (id != data.IdPais)
-            {
-                return BadRequest(); // Manejar errores si el ID en la ruta y el ID en los datos no coinciden
-            }
-
-            return await Mediator.Send(data, token);
+            data.IdPais = id;
+           return await Mediator.Send(data, cancellationToken);
         }
-        /*[HttpPut()]
-        public async Task<ActionResult<int>> UpdatePais (UpdatePais data, CancellationToken token)
-        {
-            return await Mediator.Send(data, token);
-        }*/
+        
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeletePais (Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
+        public async Task<IActionResult> DeletePais (Guid id, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(new DeletePais { IdPais = id }, token);
+            return await Mediator.Send(new DeletePais { IdPais = id }, cancellationToken);
         }
 
         [HttpGet()]
-        public async Task<ActionResult<List<PaisDTO>>> GetAllPais(CancellationToken token)
+        public async Task<ActionResult<IEnumerable<PaisDTO>>> GetAllPais()
         {
-            var paises = await Mediator.Send(new GetAllPais(), token);  // Utiliza la propiedad Mediator
-            return Ok(paises);
+            return await Mediator.Send(new GetAllPais());
         }
 
         // GET("{id}"): getOnePais
         [HttpGet("{id}")]
-        public async Task<ActionResult<PaisDTO>> GetPaisId(Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
+        public async Task<ActionResult<PaisDTO>> GetOnePais(Guid id, CancellationToken cancellationToken)
         {
-            var pais = await Mediator.Send(new GetPaisId { IdPais = id }, token);
-            if (pais == null)
-            {
-                return NotFound();
-            }
-            return Ok(pais);
+            return await Mediator.Send(new GetPaisId { IdPais = id }, cancellationToken);
         }
     }
 }

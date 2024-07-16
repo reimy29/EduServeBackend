@@ -4,16 +4,13 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais
 {
     public interface IPais
     {
-
-        Task<IEnumerable<PaisDTO>> ObtenerAllPais();
+        Task<IEnumerable<PaisDTO>> ObtenerPais();
 
         Task<PaisDTO> ObtenerPaisId(Guid id);
 
-        //Task<List<PaisDTO>> ObtenerAllPais();
+        Task<PaisDTO> RegisterPais(PaisDTO data, CancellationToken cancellationtoken);
 
-        Task<Guid> RegisterPais(PaisDTO data, CancellationToken cancellationtoken);
-
-        Task<int> UpdatePais(PaisDTO param);
+        Task<long> UpdatePais(PaisDTO param);
 
         Task<long> DeletePais(long id);
 

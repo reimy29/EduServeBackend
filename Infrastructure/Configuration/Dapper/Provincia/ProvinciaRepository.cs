@@ -1,6 +1,5 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
-//using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
 using System.Net;
@@ -23,7 +22,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Provincia
 
         public async Task<ProvinciaDTO> ObtenerProvinciaId(Guid id)
         {
-            var storeProcedure = "proc_obtener_provincia";
+            var storeProcedure = "proc_obtener_provinciaId";
             try
             {
                 DynamicParameters parameters = new DynamicParameters();
@@ -68,21 +67,25 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Provincia
             return provinciaList;
         }
 
-        public async Task<Guid> RegisterProvincia(ProvinciaDTO param, CancellationToken cancellationToken)
+        public async Task<ProvinciaDTO> RegisterProvincia(ProvinciaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_provincia";
             try 
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var provinciaCreado = await connection.QueryFirstOrDefaultAsync<ProvinciaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    idDepartamento = param.IdDepartamento
+                    idDepartamento = param.IdDepartamento,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return provinciaCreado;
             }
             catch (Exception e)
             {

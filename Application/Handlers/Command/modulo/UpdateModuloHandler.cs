@@ -5,7 +5,6 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Models;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -54,10 +53,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
             }
 
-
             modulo.Nombre = request.Nombre ?? modulo.Nombre;
             modulo.Sigla = request.Sigla ?? modulo.Sigla;
-            modulo.IdModulo = request.IdModulo ?? modulo.IdIdioma;
+            modulo.IdIdioma = request.IdIdioma ?? modulo.IdIdioma;
             modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
             modulo.ActualizadoEn = DateTime.Now;
             modulo.ActualizadoPor = "hola, yo luis lo actulize";
@@ -86,6 +84,5 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             return await _context.Idioma
                 .AnyAsync(i => i.Sigla == sigla && i.IdIdioma != idIdioma && i.Habilitado == true, cancellationToken);
         }
-
     }
 }

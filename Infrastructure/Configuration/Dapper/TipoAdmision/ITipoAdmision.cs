@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAdmision
 
         Task<TipoAdmisionDTO> ObtenerTipoAdmisionId(Guid id);
 
-        Task<Guid> RegisterTipoAdmision(TipoAdmisionDTO data, CancellationToken cancellationtoken);
+        Task<TipoAdmisionDTO> RegisterTipoAdmision(TipoAdmisionDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateTipoAdmision(TipoAdmisionDTO param);
 

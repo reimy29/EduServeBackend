@@ -2,46 +2,59 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAdmision;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.tipoadmision
 {
-    public class CreateTipoAdmisionHandler : IRequestHandler<CreateTipoAdmision, Guid>
+    public class CreateTipoAdmisionHandler : IRequestHandler<CreateTipoAdmision, TipoAdmisionDTO>
     {
         private readonly ITipoAdmision _tipoadmisionrepository;
+        private readonly eduserverContext _context;
 
-        public CreateTipoAdmisionHandler(ITipoAdmision tipoadmisionrepository)
+        public CreateTipoAdmisionHandler(ITipoAdmision tipoadmisionrepository, eduserverContext context)
         {
             _tipoadmisionrepository = tipoadmisionrepository;
+            _context = context;
         }
 
         public class ValidaTipoAdmision : AbstractValidator<CreateTipoAdmision>
         {
             public ValidaTipoAdmision()
             {
-                RuleFor(x => x.Nombre).NotEmpty();
+                RuleFor(x => x.Nombre)
+                   .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                   .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
             }
         }
-
-        public async Task<Guid> Handle(CreateTipoAdmision request, CancellationToken cancellationToken)
+        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
         {
-            var tipoadmision = new TipoAdmisionDTO
+            return await _context.TipoAdmision
+                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+        }
+
+        public async Task<TipoAdmisionDTO> Handle(CreateTipoAdmision request, CancellationToken cancellationToken)
+        {
+            if (await NombreExiste(request.Nombre, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+            }
+
+            var tipoadmisionData = new TipoAdmisionDTO
             {
                 Nombre = request.Nombre
             };
 
-            var resultado = await _tipoadmisionrepository.RegisterTipoAdmision(tipoadmision, cancellationToken);
+            var nuevoTipoAdmision = await _tipoadmisionrepository.RegisterTipoAdmision(tipoadmisionData, cancellationToken);
 
-            if (resultado != Guid.Empty)
+            if (nuevoTipoAdmision == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del tipo de admision, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del tipo de admision, verifique que los datos enviados sean validos" });
+            return nuevoTipoAdmision;
         }
-
-
-
     }
 }

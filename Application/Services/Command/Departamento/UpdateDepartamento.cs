@@ -1,11 +1,12 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Departamento
 {
-    public class UpdateDepartamento : IRequest<int>
+    public class UpdateDepartamento : IRequest<DepartamentoDTO>
     {
-        public long IdDepartamento { get; set; }
+        public Guid IdDepartamento { get; set; }
         public string? Nombre { get; set;}
-        public string? NombreDepartamento { get; set;}
+        public Guid? IdPais { get; set;}
     }
 }
