@@ -16,14 +16,14 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(parametro);
         }
 
-        [Authorize(Roles = "ADM,SECT,DOC,EST")]
+       // [Authorize(Roles = "ADM,SECT,DOC,EST")]
         [HttpPost("register")]
         public async Task<ActionResult<UsuarioDto>> Registro(Register.Ejecute parametros)
         {
             return await Mediator.Send(parametros);
         }
 
-        [Authorize(Roles = "ADM,SECT,DOC,EST")]
+        //[Authorize(Roles = "ADM,SECT,DOC,EST")]
         [HttpGet("userInfo")]
         public async Task<ActionResult<UsuarioDto>> DevolverUsuario()
         {

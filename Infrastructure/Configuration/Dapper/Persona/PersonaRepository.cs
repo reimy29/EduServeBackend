@@ -2,6 +2,7 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 //using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Models;
 using System.Data;
 using System.Net;
 
@@ -72,7 +73,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             return personaList;
         }
 
-        public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, CancellationToken cancellationToken)
+        public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, PersonaSexo sexoEnum, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_persona";
             try
@@ -87,10 +88,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     fechaNacimiento = param.FechaNacimiento,
                     idDepartamento = param.IdDepartamento,
                     idProvincia = param.IdProvincia,
-                    sexo = param.Sexo,
+                    sexo = (int)sexoEnum,
                     anioAdmision = param.AnioAdmision,
-                    usuarioid = param.Usuarioid,
-                   
+                    usuario = param.Usuarioid,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

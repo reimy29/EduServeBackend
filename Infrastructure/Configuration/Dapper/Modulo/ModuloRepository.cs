@@ -79,8 +79,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo
                 {
                     nombre = param.Nombre,
                     sigla = param.Sigla,
-                    idIdioma = param.IdIdioma,
-                   
+                    idIdioma = param.IdIdioma,                
                     idNivel = param.IdNivel,
                     creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
                     actualizadoPor = (string?)null,

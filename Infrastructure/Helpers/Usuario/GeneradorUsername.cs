@@ -1,0 +1,58 @@
+﻿using EduServer_Plataform.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace EduServer_Plataform.Infrastructure.Helpers.Usuario
+{
+    public class GeneradorUsername
+    {
+        private readonly eduserverContext _context;
+
+        public GeneradorUsername(eduserverContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<string> GenerateUniqueUsernameAsync(string baseName)
+        {
+            string transformedYear = GetAnioTransformado();
+            int nextSequenceValue = await GetNextSequenceValueFromSqlServer();
+            string username = $"{baseName}{transformedYear}{nextSequenceValue}";
+            return username;
+        }
+
+        private async Task<int> GetNextSequenceValueFromSqlServer()
+        {
+            try
+            {
+                using (var connection = _context.Database.GetDbConnection())
+                {
+                    await connection.OpenAsync();
+                    var command = connection.CreateCommand();
+                    command.CommandText = "SELECT NEXT VALUE FOR UserSequenciaUnique;";
+                    var result = await command.ExecuteScalarAsync();
+
+                    if (result != null && int.TryParse(result.ToString(), out int nextValue))
+                    {
+                        return nextValue;
+                    }
+                    else
+                    {
+                        throw new Exception("Error al obtener el siguiente valor de la secuencia.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al obtener el próximo valor de la secuencia desde SQL Server.", ex);
+            }
+        }
+
+        public string GetAnioTransformado()
+        {
+            int anioActual = DateTime.Now.Year;
+            string anioString = anioActual.ToString();
+            string nuevoAnioTransformado = anioString.Substring(0, 1) + anioString.Substring(2);
+            return nuevoAnioTransformado;
+        }
+    }
+}

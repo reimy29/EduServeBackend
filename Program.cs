@@ -44,6 +44,7 @@ using Microsoft.OpenApi.Models;
 using System.Reflection;
 using System.Text;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using EduServer_Plataform.Infrastructure.Helpers.Usuario;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -54,7 +55,11 @@ var resultado = configuration
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json")
     .Build();
-
+/*var resultado = new ConfigurationBuilder()
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddJsonFile("appsettings.json")
+    .Build();
+*/
 //configuracion extra para ejecutar ef core
 string? connection = resultado.GetConnectionString("Default");
 connection += ";trust server certificate=true";
@@ -67,7 +72,6 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(typeof(Program));
 //Inyeccion context
-
 builder.Services
     .AddDbContext<eduserverContext>
     (options => options.UseSqlServer(connection));
@@ -184,12 +188,18 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreatePersona>();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {
-    options.Password.RequireDigit = true;
-    options.Password.RequiredLength = 8;
-    options.Password.RequireNonAlphanumeric = true;
-    options.Password.RequireUppercase = true;
-    options.Password.RequireLowercase = true;
-    options.Password.RequiredUniqueChars = 6;
+    /* options.Password.RequireDigit = true;
+     options.Password.RequiredLength = 8;
+     options.Password.RequireNonAlphanumeric = true;
+     options.Password.RequireUppercase = true;
+     options.Password.RequireLowercase = true;
+     options.Password.RequiredUniqueChars = 6;*/
+    options.Password.RequireDigit = false; // No requiere dígitos
+    options.Password.RequiredLength = 6; // Longitud mínima de 1 carácter
+    options.Password.RequireNonAlphanumeric = false; // No requiere caracteres no alfanuméricos
+    options.Password.RequireUppercase = false; // No requiere mayúsculas
+    options.Password.RequireLowercase = false; // No requiere minúsculas
+    options.Password.RequiredUniqueChars = 1; // No requiere caracteres únicos
 
 
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
@@ -219,6 +229,7 @@ builder.Services.AddScoped<IUserSesion, UsuarioSesion>();
 
 //inyectar token
 builder.Services.AddScoped<IJWTGenerator, JwtGenerator>();
+builder.Services.AddScoped<GeneradorUsername>();
 
 
 /*SWAGGER*/

@@ -13,11 +13,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 namespace EduServer_Plataform.Infrastructure.Persistence
 {
     public partial class eduserverContext : IdentityDbContext<UserValidate>
-    {
-        public eduserverContext()
-        {
-        }
-
+    {    
         public eduserverContext(DbContextOptions<eduserverContext> options)
             : base(options)
         {
