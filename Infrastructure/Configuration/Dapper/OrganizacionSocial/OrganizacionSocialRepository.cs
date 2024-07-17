@@ -66,21 +66,25 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.OrganizacionSo
 
             return organizacionsocialList;
         }
-        public async Task<Guid> RegisterOrganizacionSocial(OrganizacionSocialDTO param, CancellationToken cancellationToken)
+        public async Task<OrganizacionSocialDTO> RegisterOrganizacionSocial(OrganizacionSocialDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_organizacionsocial";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var organizacionsocialCreado = await connection.QueryFirstOrDefaultAsync<OrganizacionSocialDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    descripcion = param.Descripcion
+                    descripcion = param.Descripcion,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return organizacionsocialCreado;
             }
             catch (Exception e)
             {
@@ -92,6 +96,5 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.OrganizacionSo
         {
             throw new NotImplementedException();
         }
-
     }
 }

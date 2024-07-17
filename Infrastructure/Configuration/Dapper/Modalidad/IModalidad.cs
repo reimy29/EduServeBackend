@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modalidad
 
         Task<ModalidadDTO> ObtenerModalidadId(Guid id);
 
-        Task<Guid> RegisterModalidad(ModalidadDTO data, CancellationToken cancellationtoken);
+        Task<ModalidadDTO> RegisterModalidad(ModalidadDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateModalidad(ModalidadDTO param);
 

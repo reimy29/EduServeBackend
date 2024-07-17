@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.OrganizacionSo
 
         Task<OrganizacionSocialDTO> ObtenerOrganizacionSocialId(Guid id);
 
-        Task<Guid> RegisterOrganizacionSocial(OrganizacionSocialDTO data, CancellationToken cancellationtoken);
+        Task<OrganizacionSocialDTO> RegisterOrganizacionSocial(OrganizacionSocialDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateOrganizacionSocial(OrganizacionSocialDTO param);
 

@@ -1,28 +1,29 @@
-﻿using EduServer_Plataform.Application.Services.Queries.Programa;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Queries.Programa;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.programa
 {
     public class GetProgramaIdHandler : IRequestHandler<GetProgramaId, ProgramaDTO>
     {
-        private readonly IPrograma _IPrograma;
+        private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public GetProgramaIdHandler(IPrograma programa)
+        public GetProgramaIdHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
-            _IPrograma = programa;
+            _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
         public async Task<ProgramaDTO> Handle(GetProgramaId request, CancellationToken cancellationToken)
         {
-            var programa = await _IPrograma.ObtenerProgramaId(request.IdPrograma);
-            if (programa == null)
-            {
-                throw new Exception("No se encontro registro del programa");
-            }
-
-            return programa;
+            var programa = (Programa)_httpContextAccessor.HttpContext.Items["Programa"];
+            var programaEncontrado = _mapper.Map<ProgramaDTO>(programa);
+            return programaEncontrado;
         }
-
     }
 }

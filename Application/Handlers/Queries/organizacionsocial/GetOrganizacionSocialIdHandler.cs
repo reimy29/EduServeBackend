@@ -1,27 +1,29 @@
-﻿using EduServer_Plataform.Application.Services.Queries.OrganizacionSocial;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Queries.OrganizacionSocial;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.OrganizacionSocial;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.organizacionsocial
 {
     public class GetOrganizacionSocialIdHandler : IRequestHandler<GetOrganizacionSocialId, OrganizacionSocialDTO>
     {
-        private readonly IOrganizacionSocial _IOrganizacionSocial;
+        private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public GetOrganizacionSocialIdHandler(IOrganizacionSocial organizacionsocial)
+        public GetOrganizacionSocialIdHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
-            _IOrganizacionSocial = organizacionsocial;
+            _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
         public async Task<OrganizacionSocialDTO> Handle(GetOrganizacionSocialId request, CancellationToken cancellationToken)
         {
-            var organizacionsocial = await _IOrganizacionSocial.ObtenerOrganizacionSocialId(request.IdOrganizacionSocial);
-            if (organizacionsocial == null)
-            {
-                throw new Exception("No se encontro el registro del organizacion social ");
-            }
-
-            return organizacionsocial;
+            var organizacionsocial = (OrganizacionSocial)_httpContextAccessor.HttpContext.Items["OrganizacionSocial"];
+            var organizacionsocialEncontrado = _mapper.Map<OrganizacionSocialDTO>(organizacionsocial);
+            return organizacionsocialEncontrado;
         }
     }
 }

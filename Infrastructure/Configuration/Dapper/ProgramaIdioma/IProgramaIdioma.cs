@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaIdioma
 
         Task<ProgramaIdiomaDTO> ObtenerProgramaIdiomaId(Guid id);
 
-        Task<Guid> RegisterProgramaIdioma(ProgramaIdiomaDTO data, CancellationToken cancellationtoken);
+        Task<ProgramaIdiomaDTO> RegisterProgramaIdioma(ProgramaIdiomaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateProgramaIdioma(ProgramaIdiomaDTO param);
 

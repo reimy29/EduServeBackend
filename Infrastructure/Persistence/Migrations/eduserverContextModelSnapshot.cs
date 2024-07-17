@@ -552,6 +552,27 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idModalidad");
 
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(40)

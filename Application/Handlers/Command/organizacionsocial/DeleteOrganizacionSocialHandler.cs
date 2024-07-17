@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.OrganizacionSocial;
-using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Domain.Models;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.organizacionsocial
 {
-    public class DeleteOrganizacionSocialHandler : IRequestHandler<DeleteOrganizacionSocial, int>
+    public class DeleteOrganizacionSocialHandler : IRequestHandler<DeleteOrganizacionSocial, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteOrganizacionSocialHandler(eduserverContext context)
+        public DeleteOrganizacionSocialHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteOrganizacionSocial request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteOrganizacionSocial request, CancellationToken cancellationToken)
         {
-            var organizacionsocial = await _context
-                    .OrganizacionSocial
-                    .FindAsync(request.IdOrganizacionSocial);
+            var organizacionsocial = (OrganizacionSocial)_httpContextAccessor.HttpContext.Items["OrganizacionSocial"];
 
-            if (organizacionsocial == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de la organizacion social seleccionada" });
-            }
-
-            _context.Remove(organizacionsocial);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos de la organizacion social" });
+            organizacionsocial.EliminadoEn = DateTime.Now;
+            organizacionsocial.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            organizacionsocial.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

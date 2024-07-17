@@ -1,37 +1,73 @@
-﻿using EduServer_Plataform.Application.Services.Command.OrganizacionSocial;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.OrganizacionSocial;
+using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using FluentValidation;
 using MediatR;
 using System.Net;
+using EduServer_Plataform.Domain.Models;
 
 namespace EduServer_Plataform.Application.Handlers.Command.organizacionsocial
 {
-    public class UpdateOrganizacionSocialHandler : IRequestHandler<UpdateOrganizacionSocial, int>
+    public class UpdateOrganizacionSocialHandler : IRequestHandler<UpdateOrganizacionSocial, OrganizacionSocialDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdateOrganizacionSocialHandler(eduserverContext context)
+        public UpdateOrganizacionSocialHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(UpdateOrganizacionSocial request, CancellationToken cancellationToken)
+        public class ValidaOrganizacionSocial : AbstractValidator<UpdateOrganizacionSocial>
         {
-            var organizacionsocial = await _context.OrganizacionSocial.FindAsync(request.IdOrganizacionSocial);
-            if (organizacionsocial == null)
+            public ValidaOrganizacionSocial()
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de la organizacion social seleccionada" });
+                RuleFor(x => x.Nombre)
+                   .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                   .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
+
+                RuleFor(x => x.Descripcion)
+                   .NotEmpty().WithMessage("Ingrese la descripcion, no se puede enviar un campo vacío")
+                   .MaximumLength(60).WithMessage("La descripcion no puede exceder los 60 caracteres");
+            }
+        }
+        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
+        {
+            return await _context.OrganizacionSocial
+                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+        }
+        private async Task<bool> DescripcionExiste(string descripcion, CancellationToken cancellationToken)
+        {
+            return await _context.OrganizacionSocial
+                .AnyAsync(i => i.Descripcion == descripcion && i.Habilitado == true, cancellationToken);
+        }
+        public async Task<OrganizacionSocialDTO> Handle(UpdateOrganizacionSocial request, CancellationToken cancellationToken)
+        {
+            var organizacionsocial = (OrganizacionSocial)_httpContextAccessor.HttpContext.Items["OrganizacionSocial"];
+
+            if (await NombreExiste(request.Nombre, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+            }
+
+            if (await DescripcionExiste(request.Descripcion, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La descripcion ya existe" });
             }
 
             organizacionsocial.Nombre = request.Nombre ?? organizacionsocial.Nombre;
             organizacionsocial.Descripcion = request.Descripcion ?? organizacionsocial.Descripcion;
-            
-            var response = await _context.SaveChangesAsync();
+            organizacionsocial.ActualizadoEn = DateTime.Now;
+            organizacionsocial.ActualizadoPor = "hola, yo luis lo actulize";
 
-            if (response > 0)
-            {
-                return response;
-            }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron editar los datos, intente nuevamente" });
+            await _context.SaveChangesAsync(cancellationToken);
+            var organizacionsocialActualizado = _mapper.Map<OrganizacionSocialDTO>(organizacionsocial);
+            return organizacionsocialActualizado;
         }
     }
 }

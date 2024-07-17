@@ -1,4 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.OrganizacionSocial;
+using EduServer_Plataform.Application.Services.Queries.OrganizacionSocial;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,21 +13,37 @@ namespace EduServer_Plataform.Controllers
     public class OrganizacionSocialController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreateOrganizacionSocial(CreateOrganizacionSocial data, CancellationToken token)
+        public async Task<ActionResult<OrganizacionSocialDTO>> CreateOrganizacionSocial(CreateOrganizacionSocial data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdateOrganizacionSocial(UpdateOrganizacionSocial data, CancellationToken token)
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<OrganizacionSocial>))]
+        public async Task<ActionResult<OrganizacionSocialDTO>> UpdateOrganizacionSocial(Guid id, UpdateOrganizacionSocial data, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(data, token);
+            data.IdOrganizacionSocial = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeleteOrganizacionSocial(Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<OrganizacionSocial>))]
+        public async Task<IActionResult> DeleteOrganizacionSocial(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteOrganizacionSocial { IdOrganizacionSocial = id }, token);
+        }
+        [HttpGet()]
+        public async Task<ActionResult<List<OrganizacionSocialDTO>>> GetAllOrganizacionSocial(CancellationToken token)
+        {
+            var organizacionsocials = await Mediator.Send(new GetAllOrganizacionSocial(), token);  // Utiliza la propiedad Mediator
+            return Ok(organizacionsocials);
+        }
+
+        [HttpGet("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<OrganizacionSocial>))]
+        public async Task<ActionResult<OrganizacionSocialDTO>> GetOneDepartamentoId(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetOrganizacionSocialId { IdOrganizacionSocial = id }, cancellationToken);
         }
     }
 }

@@ -1,4 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Programa;
+using EduServer_Plataform.Application.Services.Queries.Programa;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,22 +13,38 @@ namespace EduServer_Plataform.Controllers
     public class ProgramaController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreatePrograma(CreatePrograma data, CancellationToken token)
+        public async Task<ActionResult<ProgramaDTO>> CreatePrograma(CreatePrograma data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdatePrograma(UpdatePrograma data, CancellationToken token)
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Programa>))]
+        public async Task<ActionResult<ProgramaDTO>> UpdatePrograma(Guid id, UpdatePrograma data, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(data, token);
+            data.IdPrograma = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeletePrograma(Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Programa>))]
+        public async Task<IActionResult> DeletePrograma(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeletePrograma { IdPrograma = id }, token);
         }
 
+        [HttpGet()]
+        public async Task<ActionResult<List<ProgramaDTO>>> GetAllPrograma(CancellationToken token)
+        {
+            var programas = await Mediator.Send(new GetAllPrograma(), token);  // Utiliza la propiedad Mediator
+            return Ok(programas);
+        }
+
+        [HttpGet("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Programa>))]
+        public async Task<ActionResult<ProgramaDTO>> GetOneProgramaId(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetProgramaId { IdPrograma = id }, cancellationToken);
+        }
     }
 }
