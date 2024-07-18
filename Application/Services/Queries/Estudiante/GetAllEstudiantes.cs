@@ -3,8 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Queries.Estudiante
 {
-    public class GetEstudianteByName : IRequest<List<EstudianteDTO>>
+    public class GetAllEstudiantes : IRequest<List<EstudiantePersonaUserResponseDTO>>
     {
-        public string? NombreCompleto { get; set; }
     }
 }

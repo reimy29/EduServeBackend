@@ -9,7 +9,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
 
         Task<EstudianteDTO> ObtenerEstudianteId(Guid id);
 
-        Task<Guid> RegisterEstudiante(EstudianteDTO data, CancellationToken cancellationtoken);
+        Task<EstudianteDTO> RegisterEstudiante(EstudianteDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateEstudiante(EstudianteDTO param);
 

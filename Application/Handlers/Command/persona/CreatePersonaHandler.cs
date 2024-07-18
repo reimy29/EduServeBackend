@@ -13,7 +13,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.persona
 {
-    public class CreatePersonaHandler : IRequestHandler<CreatePersona, PersonaUsuarioResponseDTO>
+    public class CreatePersonaHandler : IRequestHandler<CreatePersona, PersonaUserResponseDTO>
     {
 
         private readonly IPersona _personarepository;
@@ -44,7 +44,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
 
 
-        public async Task<PersonaUsuarioResponseDTO> Handle(CreatePersona request, CancellationToken cancellationToken)
+        public async Task<PersonaUserResponseDTO> Handle(CreatePersona request, CancellationToken cancellationToken)
         {
             await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
 
@@ -97,7 +97,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                
                 await transaction.CommitAsync(cancellationToken);
 
-                return new PersonaUsuarioResponseDTO
+                return new PersonaUserResponseDTO
                 {
                     Usuario = usuarioResponse,
                     Persona = personaCreada

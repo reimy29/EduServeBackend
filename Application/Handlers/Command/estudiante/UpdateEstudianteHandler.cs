@@ -1,53 +1,53 @@
-﻿using EduServer_Plataform.Application.Services.Command.Estudiante;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.Estudiante;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 {
-    public class UpdateEstudianteHandler : IRequestHandler<UpdateEstudiante, int>
+    public class UpdateEstudianteHandler : IRequestHandler<UpdateEstudiante, EstudianteDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdateEstudianteHandler(eduserverContext context)
+        public UpdateEstudianteHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public class ValidaEstudiante : AbstractValidator<UpdateEstudiante>
         {
             public ValidaEstudiante()
-            {
-                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
-                RuleFor(x => x.IdPersona).NotEmpty().WithMessage("El campo persona no puede estar vacio");        
+            {                                
                 RuleFor(x => x. IdTipoAdmision).NotEmpty(). WithMessage("El id de tipo de admision no puede estar vacio el campo");
             }
         }
 
-        public async Task<int> Handle(UpdateEstudiante request, CancellationToken cancellationToken)
+        public async Task<EstudianteDTO> Handle(UpdateEstudiante request, CancellationToken cancellationToken)
         {
-
-            var estudiante = await _context.Estudiante.FindAsync(request.IdPersona);
-            if (estudiante == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "El estudiante no existe" });
-            }
-
-
-            estudiante.IdEstudiante = request.IdEstudiante ?? estudiante.IdEstudiante;
-            estudiante.IdOrganizacionSocial = request.IdOrganizacionSocial ??estudiante.IdOrganizacionSocial;
+            
+            var estudiante = (Estudiante)_httpContextAccessor.HttpContext.Items["Estudiante"];
+            estudiante.IdOrganizacionSocial = request.IdOrganizacionSocial ?? estudiante.IdOrganizacionSocial;
             estudiante.IdTipoAdmision = request.IdTipoAdmision ?? estudiante.IdTipoAdmision;
-
-
-            var response = await _context.SaveChangesAsync(cancellationToken);
-
-            if (response > 0)
-            {
-                return response;
-            }
-            throw new HandlerException(HttpStatusCode.FailedDependency, new { message = "No se ha logrado editar los cambios del estudiante" });
+            estudiante.ActualizadoEn = DateTime.Now;
+            estudiante.ActualizadoPor = "hola, yo luis lo actulize";
+            await _context.SaveChangesAsync(cancellationToken);
+            var estudianteActualizado = _mapper.Map<EstudianteDTO>(estudiante);
+            if (estudianteActualizado == null)
+                {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se actualizaron los datos del estudiante, verifique que los datos enviados sean validos" });
+                }
+            return estudianteActualizado;
+           
         }
     }
 }

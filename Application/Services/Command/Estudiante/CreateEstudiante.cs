@@ -1,8 +1,9 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Estudiante
 {
-    public class CreateEstudiante : IRequest<Guid>
+    public class CreateEstudiante : IRequest<EstudianteDTO>
     {
         public Guid IdPersona { get; set; }
         public Guid? IdOrganizacionSocial { get; set; }

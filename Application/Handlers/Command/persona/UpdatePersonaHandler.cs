@@ -1,28 +1,42 @@
-﻿using EduServer_Plataform.Application.Services.Command.Persona;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.Persona;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
+using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.persona
 {
-    public class UpdatePersonaHandler : IRequestHandler<UpdatePersona, int>
+    public class UpdatePersonaHandler : IRequestHandler<UpdatePersona, PersonaDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdatePersonaHandler(eduserverContext context)
+        public UpdatePersonaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
+        }
+        public class ValidaPersona : AbstractValidator<CreatePersona>
+        {
+            public ValidaPersona()
+            {
+                RuleFor(x => x.NombreCompleto).NotEmpty().WithMessage("Ingrese el nombre completo, no se puede enviar un campo vacío");
+                RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso del número telefónico es obligatorio");
+                RuleFor(x => x.Sexo).NotEmpty().WithMessage("Ingrese el dato de género, no se puede enviar un campo vacío");
+                RuleFor(x => x.IdDepartamento).NotEmpty().WithMessage("Ingrese el departamento, no puede estar un campo vacío");
+            }
         }
 
-        public async Task<int> Handle(UpdatePersona request, CancellationToken cancellationToken)
+        public async Task<PersonaDTO> Handle(UpdatePersona request, CancellationToken cancellationToken)
         {
-            var persona = await _context.Persona.FindAsync(request.IdPersona);
-            if (persona == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro la persona seleccionada" });
-            }
+            var persona = (Persona)_httpContextAccessor.HttpContext.Items["Persona"];
 
             persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
             persona.Ci = request.Ci ?? persona.Ci;
@@ -35,24 +49,20 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             persona.Celular = request.Celular ?? persona.Celular;
 
             persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
-            // persona.Sexo = request.Sexo;       
+            persona.ActualizadoEn = DateTime.Now;
+            persona.ActualizadoPor = "hola, yo luis lo actulize";
             if (Enum.TryParse(request.Sexo, out PersonaSexo sexo))
             {
                 persona.Sexo = sexo;
             }
             else
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de Sexo no es válido" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de sexo no es válido" });
             }
-
-
-            var response = await _context.SaveChangesAsync();
-
-            if (response > 0)
-            {
-                return response;
-            }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron editar los datos, intente nuevamente" });
+            await _context.SaveChangesAsync(cancellationToken);
+            var personaActualizado = _mapper.Map<PersonaDTO>(persona);
+            return personaActualizado;
+            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron actualizar los datos, intente nuevamente" });
         }
     }
 }

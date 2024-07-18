@@ -69,24 +69,24 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
             return estudianteList;
         }
 
-        public async Task<Guid> RegisterEstudiante(EstudianteDTO param, CancellationToken cancellationToken)
+        public async Task<EstudianteDTO> RegisterEstudiante(EstudianteDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_estudiante";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var estudianteCreado = await connection.QueryFirstOrDefaultAsync<EstudianteDTO>(new CommandDefinition(storeProcedure, new
                 {
                     idPersona = param.IdPersona,
                     idOrganizacionSocial = param.IdOrganizacionSocial,
-                    idTipoAdmision = param.IdTipoAdmision
-
+                    idTipoAdmision = param.IdTipoAdmision,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
                 },
                  commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
-
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return estudianteCreado;
             }
             catch (Exception e)
             {

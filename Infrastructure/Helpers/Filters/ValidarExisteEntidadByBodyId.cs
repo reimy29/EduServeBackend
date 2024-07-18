@@ -24,6 +24,7 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Filters
             {
                 var requestType = request.GetType();
                 var idProperty = requestType.GetProperty(idPropertyName);
+                Console.WriteLine("id nam:",idProperty.Name, idProperty.PropertyType.Name);
 
                 if (idProperty != null)
                 {

@@ -1,20 +1,25 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Estudiante;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Models;
 using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 {
-    public class DeleteEstudianteHandler : IRequestHandler<DeleteEstudiante, int>
+    public class DeleteEstudianteHandler : IRequestHandler<DeleteEstudiante, IActionResult>
     {
 
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteEstudianteHandler(eduserverContext context)
+        public DeleteEstudianteHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public class ValidaEstudiante : AbstractValidator<DeleteEstudiante>
@@ -26,27 +31,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         }
 
 
-        public async Task<int> Handle(DeleteEstudiante request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteEstudiante request, CancellationToken cancellationToken)
         {
-            var est = await _context
-                    .Estudiante
-                    .FindAsync(request.IdEstudiante);
+            var estudiante = (Estudiante)_httpContextAccessor.HttpContext.Items["Estudiante"];
 
-            if (est == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "El estudiante no existe" });
-            }
-
-            _context.Remove(est);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se ha logrado editar los datos, verifique que sea correcto" });
+            estudiante.EliminadoEn = DateTime.Now;
+            estudiante.EliminadoPor = "yo luis, te elimine"; //despues se cambia por user en sesion
+            estudiante.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);           
+            return new NoContentResult();
         }
     }
 }

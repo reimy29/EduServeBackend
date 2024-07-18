@@ -18,28 +18,28 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(parametro);
         }
 
-        [Authorize(Roles = "ADM")]
+        //[Authorize(Roles = "ADM")]
         [HttpDelete]
         public async Task<ActionResult<Unit>> DeletedRol(EliminarRol.Eliminar parametro)
         {
             return await Mediator.Send(parametro);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        //[Authorize(Roles = "ADM,SECT")]
         [HttpGet("List")]
         public async Task<ActionResult<List<IdentityRole>>> ListRol()
         {
             return await Mediator.Send(new ListadoRol.lista());
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        //[Authorize(Roles = "ADM,SECT")]
         [HttpPost("AddRolUser")]
         public async Task<ActionResult<Unit>> AddRolUser(UsuarioRol.AddROl parametro)
         {
             return await Mediator.Send(parametro);
         }
 
-        [Authorize(Roles = "ADM")]
+        //[Authorize(Roles = "ADM")]
         [HttpPost("DeleteRolUser")]
         public async Task<ActionResult<Unit>> DeleteRolUser(UsuarioRolEliminar.DeleteRolUser parametro)
         {

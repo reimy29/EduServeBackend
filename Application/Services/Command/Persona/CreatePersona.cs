@@ -5,7 +5,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Persona
 {
-    public class CreatePersona : IRequest<PersonaUsuarioResponseDTO>
+    public class CreatePersona : IRequest<PersonaUserResponseDTO>
     {
         public string NombreCompleto { get; set; }
         public string Celular { get; set; }
