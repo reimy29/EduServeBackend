@@ -65,22 +65,26 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Horario
 
             return horarioList;
         }
-        public async Task<Guid> RegisterHorario(HorarioDTO param, CancellationToken cancellationToken)
+        public async Task<HorarioDTO> RegisterHorario(HorarioDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_horario";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var horarioCreado = await connection.QueryFirstOrDefaultAsync<HorarioDTO>(new CommandDefinition(storeProcedure, new
                 {
                     horaInicio = param.HoraInicio,
                     horaFin = param.HoraFin,                 
-                    idDia = param.IdDia
+                    idDia = param.IdDia,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return horarioCreado;
             }
             catch (Exception e)
             {

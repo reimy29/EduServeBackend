@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Modalidad;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.modalidad
 {
-    public class DeleteModalidadHandler : IRequestHandler<DeleteModalidad, int>
+    public class DeleteModalidadHandler : IRequestHandler<DeleteModalidad, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteModalidadHandler(eduserverContext context)
+        public DeleteModalidadHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteModalidad request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteModalidad request, CancellationToken cancellationToken)
         {
-            var modalidad = await _context
-                    .Modalidad
-                    .FindAsync(request.IdModalidad);
+            var modalidad = (Modalidad)_httpContextAccessor.HttpContext.Items["Modalidad"];
 
-            if (modalidad == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de la modalidad seleccionada" });
-            }
-
-            _context.Remove(modalidad);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos de la modalidad" });
+            modalidad.EliminadoEn = DateTime.Now;
+            modalidad.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            modalidad.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
 
     }

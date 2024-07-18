@@ -1,27 +1,29 @@
-﻿using EduServer_Plataform.Application.Services.Queries.ProgramaIdioma;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Queries.ProgramaIdioma;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaIdioma;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.programaidioma
 {
     public class GetProgramaIdiomaIdHandler : IRequestHandler<GetProgramaIdiomaId, ProgramaIdiomaDTO>
     {
-        private readonly IProgramaIdioma _IProgramaIdioma;
+        private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public GetProgramaIdiomaIdHandler(IProgramaIdioma programaidioma)
+        public GetProgramaIdiomaIdHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
-            _IProgramaIdioma = programaidioma;
+            _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
         public async Task<ProgramaIdiomaDTO> Handle(GetProgramaIdiomaId request, CancellationToken cancellationToken)
         {
-            var programaidioma = await _IProgramaIdioma.ObtenerProgramaIdiomaId(request.IdProgramaIdioma);
-            if (programaidioma == null)
-            {
-                throw new Exception("No se encontro registro del programa idioma");
-            }
-
-            return programaidioma;
+            var programaidioma = (ProgramaIdioma)_httpContextAccessor.HttpContext.Items["ProgramaIdioma"];
+            var programaidiomaEncontrado = _mapper.Map<ProgramaIdiomaDTO>(programaidioma);
+            return programaidiomaEncontrado;
         }
     }
 }

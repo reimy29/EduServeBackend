@@ -1,6 +1,8 @@
-﻿namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿using EduServer_Plataform.Domain.Models;
+
+namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class ProgramaIdiomaDTO
+    public class ProgramaIdiomaDTO : BaseEntity
     {
         public Guid IdProgramaIdioma { get; set; }
         public Guid? IdPrograma { get; set; }

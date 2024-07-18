@@ -71,17 +71,21 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa
             return programaList;
         }
 
-        public async Task<Guid> RegisterPrograma(ProgramaDTO param, CancellationToken cancellationToken)
+        public async Task<ProgramaDTO> RegisterPrograma(ProgramaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_programa";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var resultado = await connection.QueryFirstOrDefaultAsync<ProgramaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
                     duracion = param.Duracion,
-                    totalPrecio = param.TotalPrecio
+                    totalPrecio = param.TotalPrecio,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

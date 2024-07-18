@@ -27,7 +27,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Unidad
                 DynamicParameters parameters = new DynamicParameters();
                 parameters.Add("idUnidad", id);
 
-
                 var connection = _factoryConnection.GetConnection();
                 UnidadDTO? unidadId = await connection.QueryFirstAsync<UnidadDTO>(
                     storeProcedure,
@@ -66,24 +65,29 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Unidad
 
             return unidadList;
         }
-        public async Task<Guid> RegisterUnidad(UnidadDTO param, CancellationToken cancellationToken)
+        public async Task<UnidadDTO> RegisterUnidad(UnidadDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_unidad";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var unidadCreado = await connection.QueryFirstOrDefaultAsync<UnidadDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nroUnidad = param.NroUnidad,
                     nombre = param.Nombre,
                     descripcion = param.Descripcion,
                     documento = param.Documento,
-                    idModulo = param.IdModulo
+                    nombreDocumento = param.NombreDocumento,
+                    idModulo = param.IdModulo,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return unidadCreado;
             }
             catch (Exception e)
             {

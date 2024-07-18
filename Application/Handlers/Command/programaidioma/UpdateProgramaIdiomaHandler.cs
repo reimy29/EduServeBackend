@@ -1,37 +1,49 @@
-﻿using EduServer_Plataform.Application.Services.Command.ProgramaIdioma;
-using EduServer_Plataform.Infrastructure.Helpers;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.ProgramaIdioma;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
+using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.programaidioma
 {
-    public class UpdateProgramaIdiomaHandler : IRequestHandler<UpdateProgramaIdioma, int>
+    public class UpdateProgramaIdiomaHandler : IRequestHandler<UpdateProgramaIdioma, ProgramaIdiomaDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdateProgramaIdiomaHandler(eduserverContext context)
+        public UpdateProgramaIdiomaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(UpdateProgramaIdioma request, CancellationToken cancellationToken)
+        public class ValidaProgramaIdioma : AbstractValidator<UpdateProgramaIdioma>
         {
-            var programaidioma = await _context.ProgramaIdioma.FindAsync(request.IdProgramaIdioma);
-            if (programaidioma == null)
+            public ValidaProgramaIdioma()
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del programa idioma seleccionada" });
+                RuleFor(x => x.IdPrograma)
+                     .NotEmpty().WithMessage("Ingrese el programa, no se puede enviar un campo vacío");
+
+                RuleFor(x => x.IdIdioma)
+                    .NotEmpty().WithMessage("Ingrese el idioma, no se puede enviar un campo vacío");
             }
+        }
+        public async Task<ProgramaIdiomaDTO> Handle(UpdateProgramaIdioma request, CancellationToken cancellationToken)
+        {
+            var programaidioma = (ProgramaIdioma)_httpContextAccessor.HttpContext.Items["ProgramaIdioma"];
 
             programaidioma.IdPrograma = request.IdPrograma ?? programaidioma.IdPrograma;
             programaidioma.IdIdioma = request.IdIdioma ?? programaidioma.IdIdioma;
-            
-            var response = await _context.SaveChangesAsync();
+            programaidioma.ActualizadoEn = DateTime.Now;
+            programaidioma.ActualizadoPor = "hola, yo luis lo actulize";
 
-            if (response > 0)
-            {
-                return response;
-            }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron editar los datos, intente nuevamente" });
+            await _context.SaveChangesAsync(cancellationToken);
+            var programaidiomaActualizado = _mapper.Map<ProgramaIdiomaDTO>(programaidioma);
+            return programaidiomaActualizado;
         }
     }
 }

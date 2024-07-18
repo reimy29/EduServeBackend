@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Programa
 
         Task<ProgramaDTO> ObtenerProgramaId(Guid id);
 
-        Task<Guid> RegisterPrograma(ProgramaDTO data, CancellationToken cancellationtoken);
+        Task<ProgramaDTO> RegisterPrograma(ProgramaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdatePrograma(ProgramaDTO param);
 

@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Horario;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.horario
 {
-    public class DeleteHorarioHandler : IRequestHandler<DeleteHorario, int>
+    public class DeleteHorarioHandler : IRequestHandler<DeleteHorario, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteHorarioHandler(eduserverContext context)
+        public DeleteHorarioHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteHorario request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteHorario request, CancellationToken cancellationToken)
         {
-            var horario = await _context
-                    .Horario
-                    .FindAsync(request.IdHorario);
+            var horario = (Horario)_httpContextAccessor.HttpContext.Items["Horario"];
 
-            if (horario == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del horario seleccionado" });
-            }
-
-            _context.Remove(horario);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos del horario" });
+            horario.EliminadoEn = DateTime.Now;
+            horario.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            horario.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

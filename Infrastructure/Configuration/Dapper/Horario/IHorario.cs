@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Horario
 
         Task<HorarioDTO> ObtenerHorarioId(Guid id);
 
-        Task<Guid> RegisterHorario(HorarioDTO data, CancellationToken cancellationtoken);
+        Task<HorarioDTO> RegisterHorario(HorarioDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateHorario(HorarioDTO param);
 

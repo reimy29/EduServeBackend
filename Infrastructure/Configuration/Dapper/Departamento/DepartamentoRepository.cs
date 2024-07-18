@@ -90,7 +90,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Departamento
             }
             catch (Exception e)
             {
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del pais", server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos del departamento", server = e });
             }
         }
 

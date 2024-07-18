@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.EleccionIdioma;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.eleccionidioma
 {
-    public class DeleteEleccionIdiomaHandler : IRequestHandler<DeleteEleccionIdioma, int>
+    public class DeleteEleccionIdiomaHandler : IRequestHandler<DeleteEleccionIdioma, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteEleccionIdiomaHandler(eduserverContext context)
+        public DeleteEleccionIdiomaHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteEleccionIdioma request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteEleccionIdioma request, CancellationToken cancellationToken)
         {
-            var eleccionidioma = await _context
-                    .EleccionIdioma
-                    .FindAsync(request.IdEleccionIdioma);
+            var eleccionidioma = (EleccionIdioma)_httpContextAccessor.HttpContext.Items["EleccionIdioma"];
 
-            if (eleccionidioma == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de la eleccion idioma seleccionada" });
-            }
-
-            _context.Remove(eleccionidioma);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos de la eleccion idioma" });
+            eleccionidioma.EliminadoEn = DateTime.Now;
+            eleccionidioma.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            eleccionidioma.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
 
     }

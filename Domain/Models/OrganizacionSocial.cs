@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class OrganizacionSocial:BaseEntity
+    public partial class OrganizacionSocial : BaseEntity
     {
         public Guid IdOrganizacionSocial { get; set; }
         public string Nombre { get; set; }

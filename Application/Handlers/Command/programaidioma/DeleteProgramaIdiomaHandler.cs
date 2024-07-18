@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.ProgramaIdioma;
-using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Domain.Models;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.programaidioma
 {
-    public class DeleteProgramaIdiomaHandler : IRequestHandler<DeleteProgramaIdioma, int>
+    public class DeleteProgramaIdiomaHandler : IRequestHandler<DeleteProgramaIdioma, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteProgramaIdiomaHandler(eduserverContext context)
+        public DeleteProgramaIdiomaHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteProgramaIdioma request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteProgramaIdioma request, CancellationToken cancellationToken)
         {
-            var programaidioma = await _context
-                    .ProgramaIdioma
-                    .FindAsync(request.IdProgramaIdioma);
+            var programaidioma = (ProgramaIdioma)_httpContextAccessor.HttpContext.Items["ProgramaIdioma"];
 
-            if (programaidioma == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del programa idioma seleccionada" });
-            }
-
-            _context.Remove(programaidioma);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos del programa idioma" });
+            programaidioma.EliminadoEn = DateTime.Now;
+            programaidioma.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            programaidioma.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

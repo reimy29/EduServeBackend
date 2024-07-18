@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Unidad;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.unidad
 {
-    public class DeleteUnidadHandler : IRequestHandler<DeleteUnidad, int>
+    public class DeleteUnidadHandler : IRequestHandler<DeleteUnidad, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteUnidadHandler(eduserverContext context)
+        public DeleteUnidadHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteUnidad request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteUnidad request, CancellationToken cancellationToken)
         {
-            var unidad = await _context
-                    .Unidad
-                    .FindAsync(request.IdUnidad);
+            var unidad = (Unidad)_httpContextAccessor.HttpContext.Items["Unidad"];
 
-            if (unidad == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de la unidad seleccionada" });
-            }
-
-            _context.Remove(unidad);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos de la unidad" });
+            unidad.EliminadoEn = DateTime.Now;
+            unidad.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            unidad.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

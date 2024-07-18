@@ -68,22 +68,26 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.EleccionIdioma
 
             return eleccionidiomaList;
         }
-        public async Task<Guid> RegisterEleccionIdioma(EleccionIdiomaDTO param, CancellationToken cancellationToken)
+        public async Task<EleccionIdiomaDTO> RegisterEleccionIdioma(EleccionIdiomaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_eleccionidioma";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var eleccionidiomaCreado = await connection.QueryFirstOrDefaultAsync<EleccionIdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     idInscripcion = param.IdInscripcion,
                     idIdioma = param.IdIdioma,
-                    idModulo = param.IdModulo
+                    idModulo = param.IdModulo,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return eleccionidiomaCreado;
             }
             catch (Exception e)
             {

@@ -15,6 +15,7 @@ using EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Dia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Horario;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.HorarioGrupo;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Modalidad;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Turno;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaIdioma;
@@ -98,6 +99,7 @@ builder.Services.AddScoped<IProvincia, ProvinciaRepository>();
 builder.Services.AddScoped<ITipoAdmision, TipoAdmisionRepository>();
 builder.Services.AddScoped<IGrupo, GrupoRepository>();
 builder.Services.AddScoped<IHorario, HorarioRepository>();
+builder.Services.AddScoped<IHorarioGrupo, HorarioGrupoRepository>();
 builder.Services.AddScoped<IDia, DiaRepository>();
 builder.Services.AddScoped<IModalidad, ModalidadRepository>();
 builder.Services.AddScoped<ITurno, TurnoRepository>();
@@ -194,12 +196,12 @@ builder.Services.Configure<IdentityOptions>(options =>
      options.Password.RequireUppercase = true;
      options.Password.RequireLowercase = true;
      options.Password.RequiredUniqueChars = 6;*/
-    options.Password.RequireDigit = false; // No requiere dígitos
-    options.Password.RequiredLength = 6; // Longitud mínima de 1 carácter
-    options.Password.RequireNonAlphanumeric = false; // No requiere caracteres no alfanuméricos
-    options.Password.RequireUppercase = false; // No requiere mayúsculas
-    options.Password.RequireLowercase = false; // No requiere minúsculas
-    options.Password.RequiredUniqueChars = 1; // No requiere caracteres únicos
+    options.Password.RequireDigit = false; // No requiere dï¿½gitos
+    options.Password.RequiredLength = 6; // Longitud mï¿½nima de 1 carï¿½cter
+    options.Password.RequireNonAlphanumeric = false; // No requiere caracteres no alfanumï¿½ricos
+    options.Password.RequireUppercase = false; // No requiere mayï¿½sculas
+    options.Password.RequireLowercase = false; // No requiere minï¿½sculas
+    options.Password.RequiredUniqueChars = 1; // No requiere caracteres ï¿½nicos
 
 
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);

@@ -66,20 +66,24 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Dia
 
             return diaList;
         }
-        public async Task<Guid> RegisterDia(DiaDTO param, CancellationToken cancellationToken)
+        public async Task<DiaDTO> RegisterDia(DiaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_dia";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var diaCreado = await connection.QueryFirstOrDefaultAsync<DiaDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombre = param.Nombre
+                    nombre = param.Nombre,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return diaCreado;
             }
             catch (Exception e)
             {

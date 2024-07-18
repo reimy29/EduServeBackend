@@ -66,20 +66,24 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modalidad
 
             return modalidadList;
         }
-        public async Task<Guid> RegisterModalidad(ModalidadDTO param, CancellationToken cancellationToken)
+        public async Task<ModalidadDTO> RegisterModalidad(ModalidadDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_modalidad";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var modalidadCreado = await connection.QueryFirstOrDefaultAsync<ModalidadDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombre = param.Nombre
+                    nombre = param.Nombre,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return modalidadCreado;
             }
             catch (Exception e)
             {

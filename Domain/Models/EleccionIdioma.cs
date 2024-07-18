@@ -2,7 +2,7 @@ using EduServer_Plataform.Models;
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class EleccionIdioma: BaseEntity
+    public partial class EleccionIdioma : BaseEntity
     {
         public Guid IdEleccionIdioma { get; set; }
         public Guid IdIdioma { get; set; }

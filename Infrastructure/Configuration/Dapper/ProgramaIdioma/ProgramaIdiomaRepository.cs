@@ -66,21 +66,25 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.ProgramaIdioma
 
             return programaidiomaList;
         }
-        public async Task<Guid> RegisterProgramaIdioma(ProgramaIdiomaDTO param, CancellationToken cancellationToken)
+        public async Task<ProgramaIdiomaDTO> RegisterProgramaIdioma(ProgramaIdiomaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_programaidioma";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var programaidiomaCreado = await connection.QueryFirstOrDefaultAsync<ProgramaIdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     idPrograma = param.IdPrograma,
-                    idIdioma = param.IdIdioma
+                    idIdioma = param.IdIdioma,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
+                    eliminadoPor = (string?)null,
+                    eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return programaidiomaCreado;
             }
             catch (Exception e)
             {

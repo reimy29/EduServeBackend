@@ -1,6 +1,6 @@
 namespace EduServer_Plataform.Domain.Models
 {
-    public class Horario: BaseEntity
+    public partial class Horario : BaseEntity
     {
         public Guid IdHorario { get; set; }
         public TimeSpan HoraInicio { get; set; }
