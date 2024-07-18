@@ -1,6 +1,8 @@
-﻿namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿using EduServer_Plataform.Domain.Models;
+
+namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class HorarioGrupoDTO
+    public class HorarioGrupoDTO : BaseEntity
     {
         public Guid IdHorarioGrupo { get; set; }
         public int? NroAula { get; set; }

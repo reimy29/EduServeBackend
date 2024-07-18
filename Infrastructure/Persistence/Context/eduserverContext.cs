@@ -44,7 +44,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<Modalidad> Modalidad { get; set; }
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; }
         public virtual DbSet<OrganizacionSocial> OrganizacionSocial { get; set; }
-
+        
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             var timeOnlyConverter = new TimeOnlyConverter(); // Instancia del conversor
@@ -445,9 +445,13 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasColumnName("descripcion");
 
                 entity.Property(e => e.Documento)
-                    .HasMaxLength(200)
+                    .HasColumnName("documento")
+                    .HasColumnType("varbinary(max)");
+
+                entity.Property(e => e.NombreDocumento)
+                    .HasMaxLength(100)
                     .IsRequired(false)
-                    .HasColumnName("documento");
+                    .HasColumnName("nombredocumento");
 
                 entity.Property(e => e.IdModulo)
                    .IsRequired()

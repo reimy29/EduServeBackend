@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.EleccionIdioma
 
         Task<EleccionIdiomaDTO> ObtenerEleccionIdiomaId(Guid id);
 
-        Task<Guid> RegisterEleccionIdioma(EleccionIdiomaDTO data, CancellationToken cancellationtoken);
+        Task<EleccionIdiomaDTO> RegisterEleccionIdioma(EleccionIdiomaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateEleccionIdioma(EleccionIdiomaDTO param);
 

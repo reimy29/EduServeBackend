@@ -1,14 +1,13 @@
-using EduServer_Plataform.Models;
-
 namespace EduServer_Plataform.Domain.Models
 {
-    public class Unidad: BaseEntity
+    public partial class Unidad : BaseEntity
     {
         public Guid IdUnidad { get; set; }
         public int NroUnidad { get; set; }
         public string? Nombre { get; set; }
         public string? Descripcion { get; set; }
-        public string? Documento { get; set; }
+        public byte[]? Documento { get; set; }
+        public string? NombreDocumento { get; set; }
         public Guid IdModulo { get; set; }
         public virtual Modulo IdModuloNavigation { get; set; }
     }

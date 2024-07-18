@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Unidad
 
         Task<UnidadDTO> ObtenerUnidadId(Guid id);
 
-        Task<Guid> RegisterUnidad(UnidadDTO data, CancellationToken cancellationtoken);
+        Task<UnidadDTO> RegisterUnidad(UnidadDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateUnidad(UnidadDTO param);
 

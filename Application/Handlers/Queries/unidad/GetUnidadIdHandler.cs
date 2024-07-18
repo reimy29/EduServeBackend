@@ -1,27 +1,29 @@
-﻿using EduServer_Plataform.Application.Services.Queries.Unidad;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Queries.Unidad;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Unidad;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.unidad
 {
     public class GetUnidadIdHandler : IRequestHandler<GetUnidadId, UnidadDTO>
     {
-        private readonly IUnidad _IUnidad;
+        private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public GetUnidadIdHandler(IUnidad unidad)
+        public GetUnidadIdHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
-            _IUnidad = unidad;
+            _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
         public async Task<UnidadDTO> Handle(GetUnidadId request, CancellationToken cancellationToken)
         {
-            var unidad = await _IUnidad.ObtenerUnidadId(request.IdUnidad);
-            if (unidad == null)
-            {
-                throw new Exception("No se encontro registro de la unidad");
-            }
-
-            return unidad;
+            var unidad = (Unidad)_httpContextAccessor.HttpContext.Items["Unidad"];
+            var unidadEncontrado = _mapper.Map<UnidadDTO>(unidad);
+            return unidadEncontrado;
         }
     }
 }

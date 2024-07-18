@@ -42,6 +42,9 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Horario, HorarioDTO>();
             CreateMap<HorarioDTO, Horario>();
 
+            CreateMap<HorarioGrupo, HorarioGrupoDTO>();
+            CreateMap<HorarioGrupoDTO, HorarioGrupo>();
+
             CreateMap<Idioma, IdiomaDTO>();
             CreateMap<IdiomaDTO, Idioma>();
 
