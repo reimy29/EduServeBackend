@@ -18,14 +18,14 @@ namespace EduServer_Plataform.Controllers
     public class EstudianteController : CustomControllerBase
     {
 
-       // [Authorize(Roles = "ADM,SECT")]
+       [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> Paginacion(PaginacionEstudiante data)
         {
             return await Mediator.Send(data);
         }
 
-        //[Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM,SECT")]
         [HttpPost]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<OrganizacionSocial>))]

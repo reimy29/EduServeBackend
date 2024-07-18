@@ -45,6 +45,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
+            if (await NombreExiste(request.Nombre, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+            }
 
             dia.Nombre = request.Nombre ?? dia.Nombre;
             dia.ActualizadoEn = DateTime.Now;

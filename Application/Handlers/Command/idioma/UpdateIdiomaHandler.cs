@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using AutoMapper;
 using EduServer_Plataform.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 
 
 namespace EduServer_Plataform.Application.Handlers.Command.idioma
@@ -18,12 +19,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-
-        public UpdateIdiomaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        private readonly IUserSesion _userSesion;
+        public UpdateIdiomaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
 
         public class ValidaIdioma : AbstractValidator<UpdateIdioma>
@@ -43,7 +45,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
         public async Task<IdiomaDTO> Handle(UpdateIdioma request, CancellationToken cancellationToken)
         {
             var idioma = (Idioma)_httpContextAccessor.HttpContext.Items["Idioma"];
-
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
             if (await NombreExiste(request.Nombre, request.IdIdioma, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
@@ -58,7 +60,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
             idioma.Nombre = request.Nombre ?? idioma.Nombre;
             idioma.Sigla = request.Sigla ?? idioma.Sigla;
             idioma.ActualizadoEn = DateTime.Now;
-            idioma.ActualizadoPor = "hola, yo luis lo actulize";
+            idioma.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var idiomaActualizado = _mapper.Map<IdiomaDTO>(idioma);

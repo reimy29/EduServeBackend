@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Usuario
                 var connection = transaction.GetDbTransaction().Connection;
                 var command = connection.CreateCommand();
                 command.Transaction = transaction.GetDbTransaction();
-                command.CommandText = "SELECT NEXT VALUE FOR UserSequenciaUnique;";
+                command.CommandText = "SELECT NEXT VALUE FOR UserSecuenciaUnique;";
                 var result = await command.ExecuteScalarAsync();
 
                 if (result != null && int.TryParse(result.ToString(), out int nextValue))

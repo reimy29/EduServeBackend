@@ -7,6 +7,7 @@ using System.Net;
 using Microsoft.EntityFrameworkCore;
 using EduServer_Plataform.Models;
 using AutoMapper;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 
 namespace EduServer_Plataform.Application.Handlers.Command.idioma
 {
@@ -14,18 +15,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
     {
         private readonly eduserverContext _context;
         private readonly IHttpContextAccessor _httpContextAccessor;
-
-        public DeleteIdiomaHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
+        private readonly IUserSesion _userSesion;
+        public DeleteIdiomaHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;          
             _httpContextAccessor = httpContextAccessor;
-        }
+            _userSesion = userSesion;
+    }
         public async Task<IActionResult> Handle(DeleteIdioma request, CancellationToken cancellationToken)
         {
             var idioma = (Idioma)_httpContextAccessor.HttpContext.Items["Idioma"];
-
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
             idioma.EliminadoEn = DateTime.Now;
-            idioma.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            idioma.EliminadoPor = userNameSesion;
             idioma.Habilitado = false;
             await _context.SaveChangesAsync(cancellationToken);
             return new NoContentResult();

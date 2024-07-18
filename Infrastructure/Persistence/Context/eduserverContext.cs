@@ -952,8 +952,8 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .HasForeignKey(d => d.IdProvincia)
                         .HasConstraintName("FK_persona_provincia");
                 });;
-
-                OnModelCreatingPartial(modelBuilder);
+            modelBuilder.HasSequence<int>("UserSecuenciaUnique").StartsAt(50);
+            OnModelCreatingPartial(modelBuilder);
             }
 
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);

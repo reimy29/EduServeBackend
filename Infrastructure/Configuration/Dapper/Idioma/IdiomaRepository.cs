@@ -2,6 +2,7 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -10,10 +11,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
     public class IdiomaRepository : IIdioma
     {
         private readonly IFactoryConnection _factoryConnection;
-
-        public IdiomaRepository(IFactoryConnection factoryConnection)
+        private readonly IUserSesion _userSesion;
+        public IdiomaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteIdioma(long id)
@@ -71,6 +73,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
         public async Task<IdiomaDTO> RegisterIdioma(IdiomaDTO param, CancellationToken cancellationToken)
         {          
             var storeProcedure = "proc_reg_idioma";
+            //de aqui saco al usuario en sesion;
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
             try
             {
                 var connection = _factoryConnection.GetConnection();
@@ -78,9 +82,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
                 {
                     nombre = param.Nombre,
                     sigla = param.Sigla,
-                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = (string?)null,
-                    eliminadoPor = (string?)null,
+                    creadoPor = userNameSesion , 
+                    actualizadoPor = userNameSesion,
+                    eliminadoPor = (string?)null,//estas dos lineas para abajo seran quitadas despues
                     eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

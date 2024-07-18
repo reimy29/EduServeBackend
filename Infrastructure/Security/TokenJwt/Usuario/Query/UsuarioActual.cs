@@ -49,8 +49,7 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                 {
                     return new UsuarioDto
                     {
-                        Username = usuario.UserName,
-                        IdEstudiante = codEst.IdEstudiante,
+                        Username = usuario.UserName,                    
                         NombreCompleto = username.NombreCompleto,
                         Token = _jwtGenerador.Creartoken(usuario, listaRoles.ToList())
                     };
