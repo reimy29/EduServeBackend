@@ -1,8 +1,6 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
-//using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
-using EduServer_Plataform.Models;
 using System.Data;
 using System.Net;
 
@@ -73,11 +71,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             return personaList;
         }
 
-        public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, PersonaSexo sexoEnum, CancellationToken cancellationToken)
+        public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_persona";
             try
-            {
+            {              
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<PersonaDTO>(new CommandDefinition(storeProcedure, new
                 {
@@ -88,7 +86,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     fechaNacimiento = param.FechaNacimiento,
                     idDepartamento = param.IdDepartamento,
                     idProvincia = param.IdProvincia,
-                    sexo = (int)sexoEnum,
+                    sexo = param.Sexo,
                     anioAdmision = param.AnioAdmision,
                     usuario = param.Usuarioid,
                     creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
@@ -96,14 +94,40 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
 
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-
-                _factoryConnection.CloseConnection();
+                _factoryConnection.CloseConnection();               
                 return resultado;
             }
             catch (Exception e)
             {
                 throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona", server = e });
             }
+            /*var storeProcedure = "proc_reg_persona";
+            try
+            {
+                var connection = transaction.Connection; // Use the connection from the transaction
+                var resultado = await connection.QueryFirstOrDefaultAsync<PersonaDTO>(new CommandDefinition(storeProcedure, new
+                {
+                    nombreCompleto = param.NombreCompleto,
+                    celular = param.Celular,
+                    correo = param.Correo,
+                    ci = param.Ci,
+                    fechaNacimiento = param.FechaNacimiento,
+                    idDepartamento = param.IdDepartamento,
+                    idProvincia = param.IdProvincia,
+                    sexo = param.Sexo,
+                    anioAdmision = param.AnioAdmision,
+                    usuario = param.Usuarioid,
+                    creadoPor = (string?)null, // aquí será reemplazado el valor por el usuario en sesión
+                    actualizadoPor = (string?)null,
+
+                }, transaction: transaction, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+
+                return resultado;
+            }
+            catch (Exception e)
+            {
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona", server = e });
+            }*/
         }
 
         public Task<long> UpdatePersona(PersonaDTO param)

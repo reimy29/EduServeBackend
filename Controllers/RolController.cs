@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EduServer_Plataform.Controllers
 {
-    [Route("[controller]")]
+    [Route("rol")]
     [ApiController]
     public class RolController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM")]
+        //[Authorize(Roles = "ADM")]
         [HttpPost]
         public async Task<ActionResult<Unit>> RegisterRol(NuevoRol.Crear parametro)
         {

@@ -1,5 +1,6 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Models;
+using System.Data;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
 {
@@ -9,7 +10,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
 
         Task<PersonaDTO> ObtenerPersonaId(Guid id);
 
-        Task<PersonaDTO> RegisterPersona(PersonaDTO data, PersonaSexo sexoEnum, CancellationToken cancellationtoken);
+        Task<PersonaDTO> RegisterPersona(PersonaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdatePersona(PersonaDTO param);
 

@@ -1,10 +1,11 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Models;
 using MediatR;
 //using System.ComponentModel.DataAnnotations;
 
 namespace EduServer_Plataform.Application.Services.Command.Persona
 {
-    public class CreatePersona : IRequest<PersonaDTO>
+    public class CreatePersona : IRequest<PersonaUsuarioResponseDTO>
     {
         public string NombreCompleto { get; set; }
         public string Celular { get; set; }
@@ -15,6 +16,6 @@ namespace EduServer_Plataform.Application.Services.Command.Persona
         public Guid? IdProvincia { get; set; }
         public string Sexo { get; set; }
         public DateTime? AnioAdmision { get; set; }
-        public string Usuarioid { get; set; }
+        //public string Usuarioid { get; set; }
     }
 }

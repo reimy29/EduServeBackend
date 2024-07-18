@@ -879,8 +879,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .IsUnique()
                         .HasFilter("([usuarioid] IS NOT NULL)");
 
-                    entity.HasIndex(e => e.Ci, "UQ_persona")
-                        .IsUnique();
+                    //entity.HasIndex(e => e.Ci, "UQ_persona");                      
+                    entity.Property(e => e.Ci)
+                        .IsRequired(false)
+                        .HasMaxLength(40)
+                        .HasColumnName("ci");
 
                     entity.Property(e => e.Correo)
                         .IsRequired(false)
@@ -926,7 +929,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .HasMaxLength(10)
                         .IsUnicode(false)
                         .HasColumnName("sexo")                     
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConversion(
+                        v => v.ToString(),
+                        v => (PersonaSexo)Enum.Parse(typeof(PersonaSexo), v)); ;
+
+                    
 
                     entity.Property(e => e.Usuarioid).HasColumnName("usuarioid");
 

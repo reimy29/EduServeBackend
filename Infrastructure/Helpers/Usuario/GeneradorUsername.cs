@@ -1,5 +1,7 @@
 ﻿using EduServer_Plataform.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using System.Data;
 
 namespace EduServer_Plataform.Infrastructure.Helpers.Usuario
 {
@@ -12,38 +14,36 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Usuario
             _context = context;
         }
 
-        public async Task<string> GenerateUniqueUsernameAsync(string baseName)
+        public async Task<string> GenerateUniqueUsernameAsync(string baseName, IDbContextTransaction transaction)
         {
             string transformedYear = GetAnioTransformado();
-            int nextSequenceValue = await GetNextSequenceValueFromSqlServer();
+            int nextSequenceValue = await GetNextSequenceValueFromSqlServer(transaction);
             string username = $"{baseName}{transformedYear}{nextSequenceValue}";
             return username;
         }
 
-        private async Task<int> GetNextSequenceValueFromSqlServer()
+        private async Task<int> GetNextSequenceValueFromSqlServer(IDbContextTransaction transaction)
         {
             try
             {
-                using (var connection = _context.Database.GetDbConnection())
-                {
-                    await connection.OpenAsync();
-                    var command = connection.CreateCommand();
-                    command.CommandText = "SELECT NEXT VALUE FOR UserSequenciaUnique;";
-                    var result = await command.ExecuteScalarAsync();
+                var connection = transaction.GetDbTransaction().Connection;
+                var command = connection.CreateCommand();
+                command.Transaction = transaction.GetDbTransaction();
+                command.CommandText = "SELECT NEXT VALUE FOR UserSequenciaUnique;";
+                var result = await command.ExecuteScalarAsync();
 
-                    if (result != null && int.TryParse(result.ToString(), out int nextValue))
-                    {
-                        return nextValue;
-                    }
-                    else
-                    {
-                        throw new Exception("Error al obtener el siguiente valor de la secuencia.");
-                    }
+                if (result != null && int.TryParse(result.ToString(), out int nextValue))
+                {
+                    return nextValue;
+                }
+                else
+                {
+                    throw new Exception("Error al obtener el siguiente valor de la secuencia.");
                 }
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al obtener el próximo valor de la secuencia desde SQL Server.", ex);
+                throw new Exception("Error al obtener el próximo valor de la secuencia desde db.", ex);
             }
         }
 

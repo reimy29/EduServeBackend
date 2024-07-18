@@ -1,9 +1,8 @@
 ﻿using EduServer_Plataform.Domain.Models;
-using EduServer_Plataform.Models;
 
 namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class ModuloDTO:BaseEntity
+    public class ModuloDTO : BaseEntity
     {
         public Guid IdModulo { get; set; }
         public string Nombre { get; set; }

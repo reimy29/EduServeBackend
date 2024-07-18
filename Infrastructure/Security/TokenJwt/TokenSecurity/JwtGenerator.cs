@@ -33,7 +33,7 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.TokenSecurity
             var jwtDescription = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(claims),
-                Expires = DateTime.Now.AddMinutes(30),
+                Expires = DateTime.Now.AddHours(8),
                 NotBefore = DateTime.Now,
                 SigningCredentials = credential
             };

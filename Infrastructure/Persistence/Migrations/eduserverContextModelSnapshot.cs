@@ -1354,7 +1354,9 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnName("celular");
 
                     b.Property<string>("Ci")
-                        .HasColumnType("nvarchar(450)");
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
+                        .HasColumnName("ci");
 
                     b.Property<string>("Correo")
                         .HasMaxLength(100)
@@ -1397,10 +1399,11 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("varchar(100)")
                         .HasColumnName("nombreCompleto");
 
-                    b.Property<int>("Sexo")
+                    b.Property<string>("Sexo")
+                        .IsRequired()
                         .HasMaxLength(10)
                         .IsUnicode(false)
-                        .HasColumnType("int")
+                        .HasColumnType("varchar(10)")
                         .HasColumnName("sexo");
 
                     b.Property<string>("Usuarioid")
@@ -1418,10 +1421,6 @@ namespace EduServer_Plataform.Migrations
                     b.HasIndex(new[] { "Usuarioid" }, "IX_persona_usuarioid")
                         .IsUnique()
                         .HasFilter("([usuarioid] IS NOT NULL)");
-
-                    b.HasIndex(new[] { "Ci" }, "UQ_persona")
-                        .IsUnique()
-                        .HasFilter("[Ci] IS NOT NULL");
 
                     b.ToTable("persona", (string)null);
                 });
