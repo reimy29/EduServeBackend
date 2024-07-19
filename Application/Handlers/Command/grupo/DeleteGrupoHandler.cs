@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Grupo;
-using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Domain.Models;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.grupo
 {
-    public class DeleteGrupoHandler : IRequestHandler<DeleteGrupo, int>
+    public class DeleteGrupoHandler : IRequestHandler<DeleteGrupo, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteGrupoHandler(eduserverContext context)
+        public DeleteGrupoHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteGrupo request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteGrupo request, CancellationToken cancellationToken)
         {
-            var grupo = await _context
-                    .Grupo
-                    .FindAsync(request.IdGrupo);
+            var grupo = (Grupo)_httpContextAccessor.HttpContext.Items["Grupo"];
 
-            if (grupo == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del grupo seleccionada" });
-            }
-
-            _context.Remove(grupo);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos del grupo" });
+            grupo.EliminadoEn = DateTime.Now;
+            grupo.EliminadoPor = "yo luis, te elimine"; //despues se cambia por user en sesion
+            grupo.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

@@ -8,7 +8,7 @@ using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.grupo
 {
-    public class CreateGrupoHandler : IRequestHandler<CreateGrupo, Guid>
+    public class CreateGrupoHandler : IRequestHandler<CreateGrupo, GrupoDTO>
     {
         private readonly IGrupo _gruporepository;
 
@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                 RuleFor(x => x.IdModalidad).NotEmpty().WithMessage("Ingrese la modalidad, no se puede enviar un campo vacio");
             }
         }
-        public async Task<Guid> Handle(CreateGrupo request, CancellationToken cancellationToken)
+        public async Task<GrupoDTO> Handle(CreateGrupo request, CancellationToken cancellationToken)
         {
 
             var grupo = new GrupoDTO
@@ -40,18 +40,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                 ContrasenaZoom = request.ContrasenaZoom,
                 NombreAuxiliar = request.NombreAuxiliar,
                 CelularAuxiliar = request.CelularAuxiliar,
+                IdTurno = request.IdTurno,
                 IdModulo = request.IdModulo,
                 IdDocente = request.IdDocente,
                 IdModalidad = request.IdModalidad
             };
 
-            var resultado = await _gruporepository.RegisterGrupo(grupo, cancellationToken);
+            var nuevoGrupo = await _gruporepository.RegisterGrupo(grupo, cancellationToken);
 
-            if (resultado != Guid.Empty)
+            if (nuevoGrupo == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del los grupos, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de los grupos, verifique que los datos enviados sean validos" });
+            return nuevoGrupo;
         }
     }
 }

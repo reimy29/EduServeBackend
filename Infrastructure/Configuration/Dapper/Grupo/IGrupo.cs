@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo
 
         Task<GrupoDTO> ObtenerGrupoId(Guid id);
 
-        Task<Guid> RegisterGrupo(GrupoDTO data, CancellationToken cancellationtoken);
+        Task<GrupoDTO> RegisterGrupo(GrupoDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateGrupo(GrupoDTO param);
 

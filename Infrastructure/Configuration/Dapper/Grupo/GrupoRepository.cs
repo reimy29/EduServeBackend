@@ -69,13 +69,13 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo
             return grupoList;
         }
 
-        public async Task<Guid> RegisterGrupo(GrupoDTO param, CancellationToken cancellationToken)
+        public async Task<GrupoDTO> RegisterGrupo(GrupoDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_grupo";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var grupoCreado = await connection.QueryFirstOrDefaultAsync<GrupoDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
                     cupos = param.Cupos,
@@ -83,14 +83,17 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo
                     contrasenaZoom = param.ContrasenaZoom,
                     nombreAuxiliar = param.NombreAuxiliar,
                     celularAuxiliar = param.CelularAuxiliar,
+                    idTurno = param.IdTurno,
                     idModulo = param.IdModulo,
                     idDocente = param.IdDocente,
-                    idModalidad = param.IdModalidad
+                    idModalidad = param.IdModalidad,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return grupoCreado;
             }
             catch (Exception e)
             {
