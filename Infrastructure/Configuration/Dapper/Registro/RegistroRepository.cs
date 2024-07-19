@@ -66,20 +66,22 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 
             return registroList;
         }
-        public async Task<Guid> RegisterRegistro(RegistroDTO param, CancellationToken cancellationToken)
+        public async Task<RegistroDTO> RegisterRegistro(RegistroDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_registro";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var resultado = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(new CommandDefinition(storeProcedure, new
                 {
                     fechaRegistro = param.FechaRegistro,
                     estado = param.Estado,
                     notaFinal = param.NotaFinal,
                     totalPrecio = param.TotalPrecio,
                     idGrupo = param.IdGrupo,
-                    idEstudiante = param.IdEstudiante
+                    idEstudiante = param.IdEstudiante,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

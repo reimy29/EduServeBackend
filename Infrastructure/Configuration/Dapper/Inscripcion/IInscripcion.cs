@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
 
         Task<InscripcionDTO> ObtenerInscripcionId(Guid id);
 
-        Task<Guid> RegisterInscripcion(InscripcionDTO data, CancellationToken cancellationtoken);
+        Task<InscripcionDTO> RegisterInscripcion(InscripcionDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateInscripcion(InscripcionDTO param);
 

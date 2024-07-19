@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class Inscripcion : BaseEntity
+    public partial class Inscripcion : BaseEntity
     {  
         public Guid IdInscripcion { get; set; }
         public string? Descripcion { get; set; }

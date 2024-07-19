@@ -1,4 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Inscripcion;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +14,10 @@ namespace EduServer_Plataform.Controllers
     public class InscripcionController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreateInscripcion(CreateInscripcion data, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Programa>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Estudiante>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<CursoExtra>))]
+        public async Task<ActionResult<InscripcionDTO>> CreateInscripcion(CreateInscripcion data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }

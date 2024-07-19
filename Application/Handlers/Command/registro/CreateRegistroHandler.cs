@@ -2,19 +2,22 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.registro
 {
-    public class CreateRegistroHandler : IRequestHandler<CreateRegistro, Guid>
+    public class CreateRegistroHandler : IRequestHandler<CreateRegistro, RegistroDTO>
     {
         private readonly IRegistro _registrorepository;
+        private readonly eduserverContext _context;
 
-        public CreateRegistroHandler(IRegistro registrorepository)
+        public CreateRegistroHandler(IRegistro registrorepository, eduserverContext context)
         {
             _registrorepository = registrorepository;
+            _context = context;
         }
         public class ValidaRegistro : AbstractValidator<CreateRegistro>
         {
@@ -29,10 +32,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("Ingrese el estudiante, no se puede enviar un campo vacio");
             }
         }
-        public async Task<Guid> Handle(CreateRegistro request, CancellationToken cancellationToken)
+        public async Task<RegistroDTO> Handle(CreateRegistro request, CancellationToken cancellationToken)
         {
 
-            var registro = new RegistroDTO
+            var registroData = new RegistroDTO
             {
                 FechaRegistro = request.FechaRegistro,
                 Estado = request.Estado,
@@ -43,13 +46,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
 
             };
 
-            var resultado = await _registrorepository.RegisterRegistro(registro, cancellationToken);
+            var nuevoRegistro = await _registrorepository.RegisterRegistro(registroData, cancellationToken);
 
-            if (resultado != Guid.Empty)
+            if (nuevoRegistro == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del registro, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de los registros, verifique que los datos enviados sean validos" });
+            return nuevoRegistro;
         }
     }
 }
