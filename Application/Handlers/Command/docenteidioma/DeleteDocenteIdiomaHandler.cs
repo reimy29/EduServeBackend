@@ -1,40 +1,31 @@
 ﻿using EduServer_Plataform.Application.Services.Command.DocenteIdioma;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.docenteidioma
 {
-    public class DeleteDocenteIdiomaHandler : IRequestHandler<DeleteDocenteIdioma, int>
+    public class DeleteDocenteIdiomaHandler : IRequestHandler<DeleteDocenteIdioma, IActionResult>
     {
         private readonly eduserverContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public DeleteDocenteIdiomaHandler(eduserverContext context)
+        public DeleteDocenteIdiomaHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(DeleteDocenteIdioma request, CancellationToken cancellationToken)
+        public async Task<IActionResult> Handle(DeleteDocenteIdioma request, CancellationToken cancellationToken)
         {
-            var docenteidioma = await _context
-                    .DocenteIdioma
-                    .FindAsync(request.IdDocenteIdioma);
+            var docenteidioma = (DocenteIdioma)_httpContextAccessor.HttpContext.Items["DocenteIdioma"];
 
-            if (docenteidioma == null)
-            {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos de docente idioma seleccionada" });
-            }
-
-            _context.Remove(docenteidioma);
-
-            var resultado = await _context.SaveChangesAsync();
-
-            if (resultado > 0)
-            {
-                return resultado;
-            }
-
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro eliminar los datos de docente idioma" });
+            docenteidioma.EliminadoEn = DateTime.Now;
+            docenteidioma.EliminadoPor = "yo luis, te elimine"; //despues se cambio por user en sesion
+            docenteidioma.Habilitado = false;
+            await _context.SaveChangesAsync(cancellationToken);
+            return new NoContentResult();
         }
     }
 }

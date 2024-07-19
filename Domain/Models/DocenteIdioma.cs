@@ -1,13 +1,8 @@
-﻿using EduServer_Plataform.Domain.Models;
-using EduServer_Plataform.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using EduServer_Plataform.Models;
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class DocenteIdioma : BaseEntity
+    public partial class DocenteIdioma : BaseEntity
     {
         public Guid IdDocenteIdioma { get; set; }
         public Guid IdDocente { get; set; }

@@ -66,21 +66,21 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
 
             return docenteidiomaList;
         }
-        public async Task<Guid> RegisterDocenteIdioma(DocenteIdiomaDTO param, CancellationToken cancellationToken)
+        public async Task<DocenteIdiomaDTO> RegisterDocenteIdioma(DocenteIdiomaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_docenteidioma";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var docenteidiomaCreado = await connection.QueryFirstOrDefaultAsync<DocenteIdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    IdDocente = param.IdDocente,
+                    idDocente = param.IdDocente,
                     idIdioma = param.IdIdioma
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return docenteidiomaCreado;
             }
             catch (Exception e)
             {

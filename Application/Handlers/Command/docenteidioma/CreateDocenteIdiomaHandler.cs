@@ -2,19 +2,22 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.docenteidioma
 {
-    public class CreateDocenteIdiomaHandler : IRequestHandler<CreateDocenteIdioma, Guid>
+    public class CreateDocenteIdiomaHandler : IRequestHandler<CreateDocenteIdioma, DocenteIdiomaDTO>
     {
         private readonly IDocenteIdioma _docenteidiomarepository;
+        private readonly eduserverContext _context;
 
-        public CreateDocenteIdiomaHandler(IDocenteIdioma docenteidiomarepository)
+        public CreateDocenteIdiomaHandler(IDocenteIdioma docenteidiomarepository, eduserverContext context)
         {
             _docenteidiomarepository = docenteidiomarepository;
+            _context = context;
         }
         public class ValidaDocenteIdioma : AbstractValidator<CreateDocenteIdioma>
         {
@@ -24,22 +27,21 @@ namespace EduServer_Plataform.Application.Handlers.Command.docenteidioma
                 RuleFor(x => x.IdIdioma).NotEmpty().WithMessage("Ingrese el idioma, no se puede enviar un campo vacio");
             }
         }
-        public async Task<Guid> Handle(CreateDocenteIdioma request, CancellationToken cancellationToken)
+        public async Task<DocenteIdiomaDTO> Handle(CreateDocenteIdioma request, CancellationToken cancellationToken)
         {
-
-            var docenteidioma = new DocenteIdiomaDTO
+            var docenteidiomaData = new DocenteIdiomaDTO
             {
                 IdDocente = request.IdDocente,
                 IdIdioma = request.IdIdioma
             };
 
-            var resultado = await _docenteidiomarepository.RegisterDocenteIdioma(docenteidioma, cancellationToken);
+            var nuevoDocenteIdioma = await _docenteidiomarepository.RegisterDocenteIdioma(docenteidiomaData, cancellationToken);
 
-            if (resultado != Guid.Empty)
+            if (nuevoDocenteIdioma == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del docente idioma, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de docente idioma, verifique que los datos enviados sean validos" });
+            return nuevoDocenteIdioma;
         }
     }
 }

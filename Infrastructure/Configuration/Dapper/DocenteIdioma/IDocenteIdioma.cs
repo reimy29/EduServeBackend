@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
 
         Task<DocenteIdiomaDTO> ObtenerDocenteIdiomaId(Guid id);
 
-        Task<Guid> RegisterDocenteIdioma(DocenteIdiomaDTO data, CancellationToken cancellationtoken);
+        Task<DocenteIdiomaDTO> RegisterDocenteIdioma(DocenteIdiomaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateDocenteIdioma(DocenteIdiomaDTO param);
 
