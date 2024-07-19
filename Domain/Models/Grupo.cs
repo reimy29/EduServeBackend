@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class Grupo:BaseEntity
+    public partial class Grupo : BaseEntity
     {
         public Guid IdGrupo { get; set; }
         public string Nombre { get; set; }
