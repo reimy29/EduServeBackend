@@ -2,7 +2,7 @@
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
 using MediatR;
 
-namespace EduServer_Plataform.Application.Handlers.Queries.Docente
+namespace EduServer_Plataform.Application.Handlers.Queries.docente
 {
     public class PaginationDocenteHandler : IRequestHandler<PaginationDocente, PaginacionModel>
     {

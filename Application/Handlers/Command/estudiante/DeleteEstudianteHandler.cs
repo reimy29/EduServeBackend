@@ -26,7 +26,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             public ValidaEstudiante()
             {
-                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
+                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("El campo IdEstudiante no puede estar vacio");
             }
         }
 

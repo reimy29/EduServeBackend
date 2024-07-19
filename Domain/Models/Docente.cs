@@ -2,7 +2,7 @@
 
 namespace EduServer_Plataform.Models
 {
-    public partial class Docente:BaseEntity
+    public partial class Docente : BaseEntity
     {
         public Guid IdDocente { get; set; }
         public Guid IdPersona { get; set; }

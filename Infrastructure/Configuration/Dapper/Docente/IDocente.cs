@@ -7,7 +7,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
         Task<IEnumerable<DocenteDTO>> ObtenerDocente();
         Task<DocenteDTO> ObtenerDocenteId(Guid id);
         //Task<Guid> RegisterDocente(DocenteDTO data, CancellationToken cancellationToken);
-        Task<int> RegisterDocente(DocenteDTO param);
+        Task<DocenteDTO> RegisterDocente(DocenteDTO param, CancellationToken cancellationToken);
         Task<long> UpdateDocente(DocenteDTO param);
         Task<long> DeleteDocente(long id);
     }

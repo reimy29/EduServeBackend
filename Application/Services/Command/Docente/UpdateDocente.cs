@@ -1,11 +1,11 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Docente
 {
-    public class UpdateDocente : IRequest<int>
+    public class UpdateDocente : IRequest<DocenteDTO>
     {
-        public string IdDocente { get; set; }
-        public Guid IdPersona { get; set; }
+        public Guid? IdDocente { get; set; }
         public string? Cv { get; set; }
     }
 }

@@ -3,7 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Queries.Docente
 {
-    public class GetDocenteId : IRequest<DocenteDTO>
+    public class GetDocenteId : IRequest<DocentePersonaUserResponseDTO>
     {
         public Guid IdDocente { get; set; }
     }

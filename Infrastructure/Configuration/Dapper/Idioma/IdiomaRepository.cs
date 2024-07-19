@@ -30,7 +30,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
                 DynamicParameters parameters = new DynamicParameters();
                 parameters.Add("idIdioma", id);
 
-
                 var connection = _factoryConnection.GetConnection();
                 IdiomaDTO? idiomaId = await connection.QueryFirstAsync<IdiomaDTO>(
                     storeProcedure,

@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -9,10 +10,11 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
     public class DocenteRepository : IDocente
     {
         private readonly IFactoryConnection _factoryConnection;
-
-        public DocenteRepository(IFactoryConnection factoryConnection)
+        private readonly IUserSesion _userSesion;
+        public DocenteRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteDocente(long id) 
@@ -68,23 +70,24 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente
             return docenteList;
 
         }
-        public async Task<int> RegisterDocente(DocenteDTO param)
+        public async Task<DocenteDTO> RegisterDocente(DocenteDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_crear_docente";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.ExecuteAsync(storeProcedure, new
+                var docenteCreado = await connection.QueryFirstOrDefaultAsync<DocenteDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    IdDocente = param.IdDocente,
-                    cv = param.Cv
+                    idPersona = param.IdPersona,
+                    cv = param.Cv,
+                    creadoPor = userNameSesion,
+                    actualizadoPor = userNameSesion,
 
                 },
-                commandType: CommandType.StoredProcedure);
-
-
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return docenteCreado;
             }
             catch (Exception e)
             {

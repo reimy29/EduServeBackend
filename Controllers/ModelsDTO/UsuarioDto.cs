@@ -8,6 +8,6 @@
         public string Token { get; set; }
         public string? NombreCompleto { get; set; }       
         public Boolean? Response { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateTime? EndDate { get; set; }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Docente;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Docente;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
@@ -10,56 +11,40 @@ using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace EduServer_Plataform.Application.Handlers.Command.Docente
+namespace EduServer_Plataform.Application.Handlers.Command.docente
 {
-    public class CreateDocenteHandler : IRequestHandler<CreateDocente, int>
+    public class CreateDocenteHandler : IRequestHandler<CreateDocente, DocenteDTO>
     {
         private readonly IDocente _docenterepository;
-        private readonly eduserverContext _context;
-
-        public CreateDocenteHandler(IDocente docenterepository, eduserverContext context)
+     
+        public CreateDocenteHandler(IDocente docenterepository)
         {
-            _docenterepository = docenterepository;
-            _context = context;
+            _docenterepository = docenterepository;          
         }
 
         public class ValidaDocente : AbstractValidator<CreateDocente>
         {
             public ValidaDocente()
             {
-                RuleFor(x => x.IdPersona).Cascade(CascadeMode.Stop).NotEmpty().WithMessage("El campo es obligatorio")
-                    .Must(ValidarGuid)
-                    .WithMessage("El identificador no es válido");
-            }
-
-            private bool ValidarGuid(Guid IdPersona)
-            {
-                return IdPersona != Guid.Empty && Guid.TryParse(IdPersona.ToString(), out _);
-            }
+                RuleFor(x => x.IdPersona).Cascade(CascadeMode.Stop).NotEmpty().WithMessage("El campo es obligatorio").WithMessage("El identificador no es válido");
+            }         
         }
 
-        public async Task<int> Handle(CreateDocente request, CancellationToken cancellationToken)
+        public async Task<DocenteDTO> Handle(CreateDocente request, CancellationToken cancellationToken)
         {
-            var persona = await _context.Persona.FindAsync(request.IdPersona);
-            if (persona == null)
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Persona no encontrada" });
-            }
-
-            var docenteDto = new DocenteDTO
+            var docente = new DocenteDTO
             {
                 IdPersona = request.IdPersona,
-                Cv = request.Cv
+                Cv = request.Cv,
             };
-
-            var resultado = await _docenterepository.RegisterDocente(docenteDto);
-
-            if (resultado > 0)
+            var nuevoDocente = await _docenterepository.RegisterDocente(docente, cancellationToken);
+            if (nuevoDocente == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del docente, verifique que los datos enviados sean validos" });
             }
+            return nuevoDocente;
 
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Error, no se ha logrado crear el registro, intente nuevamente" });
+           
         }
     }
 }

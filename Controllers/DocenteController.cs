@@ -1,6 +1,12 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Docente;
+using EduServer_Plataform.Application.Services.Command.Estudiante;
 using EduServer_Plataform.Application.Services.Queries.Docente;
+using EduServer_Plataform.Application.Services.Queries.Estudiante;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,47 +16,46 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class DocenteController : CustomControllerBase
     {
-        /*[Authorize(Roles = "ADM,SECT,DOC")]
-        [HttpGet("{name}")]
-        public async Task<ActionResult<List<object>>> GetDocenteName(string name)
-        {
-            return await Mediator.Send(new GetDocentebyName { nombreCompleto = name });
-        }*/
-
-        [Authorize(Roles = "ADM,SECT")]
-        [HttpPost()]
-        public async Task<ActionResult<int>> CreateDocente(CreateDocente data)
-        {
-            return await Mediator.Send(data);
-        }
-
         [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data)
-        {   
+        {
             return await Mediator.Send(data);
         }
-
         [Authorize(Roles = "ADM,SECT")]
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdateDocente(UpdateDocente data)
+        [HttpPost()]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
+        public async Task<ActionResult<DocenteDTO>> CreateDocente(CreateDocente data)
         {
             return await Mediator.Send(data);
         }
 
-       /* [Authorize(Roles = "ADM,SECT")]
+        [HttpGet()]
+        public async Task<ActionResult<IEnumerable<DocentePersonaUserResponseDTO>>> GetAllDocente()
+        {
+            return await Mediator.Send(new GetAllDocentes());
+        }
+
+        [HttpGet("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]
+        public async Task<ActionResult<DocentePersonaUserResponseDTO>> GetOneDocente(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetDocenteId { IdDocente = id }, cancellationToken);
+        }
+
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]       
+        public async Task<ActionResult<DocenteDTO>> UpdateDocente(Guid id, UpdateDocente data, CancellationToken cancellationToken)
+        {
+            data.IdDocente = id;
+            return await Mediator.Send(data, cancellationToken);
+        }
+
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeleteDocente(string idDocente)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]
+        public async Task<IActionResult> DeleteDocente(Guid id, CancellationToken token)
         {
-            return await Mediator.Send(new DeleteDocente { IdDocente = idDocente });
-        }*/
-
-        [Authorize(Roles = "ADM,SECT")]
-        [HttpDelete("{cod}")]
-        public async Task<ActionResult<int>> DeleteDocente(Guid id)
-        {
-            return await Mediator.Send(new DeleteDocente { IdDocente = id });
+            return await Mediator.Send(new DeleteDocente { IdDocente = id }, token);
         }
-
     }
 }
