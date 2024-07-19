@@ -1,22 +1,23 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Inscripcion;
-using EduServer_Plataform.Application.Services.Command.Persona;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
 {
-    public class CreateInscripcionHandler : IRequestHandler<CreateInscripcion, Guid>
+    public class CreateInscripcionHandler : IRequestHandler<CreateInscripcion, InscripcionDTO>
     {
         private readonly IInscripcion _inscripcionrepository;
+        private readonly eduserverContext _context;
 
-        public CreateInscripcionHandler(IInscripcion inscripcionrepository)
+        public CreateInscripcionHandler(IInscripcion inscripcionrepository, eduserverContext context)
         {
             _inscripcionrepository = inscripcionrepository;
+            _context = context;
         }
         public class ValidaInscripcion : AbstractValidator<CreateInscripcion>
         {
@@ -27,10 +28,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
             }
         }
 
-        public async Task<Guid> Handle(CreateInscripcion request, CancellationToken cancellationToken)
+        public async Task<InscripcionDTO> Handle(CreateInscripcion request, CancellationToken cancellationToken)
         {
 
-            var inscripcion = new InscripcionDTO
+            var inscripcionData = new InscripcionDTO
             {
       
                /* MetodoPago = request.MetodoPago,*/
@@ -40,13 +41,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
                 IdCursoExtra = request.IdCursoExtra
             };
 
-            var resultado = await _inscripcionrepository.RegisterInscripcion(inscripcion, cancellationToken);
+            var nuevoInscripcion = await _inscripcionrepository.RegisterInscripcion(inscripcionData, cancellationToken);
 
-            if (resultado != Guid.Empty)
+            if (nuevoInscripcion == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del la inscripcion, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de la inscripcion, verifique que los datos enviados sean validos" });
+            return nuevoInscripcion;
         }
 
     }

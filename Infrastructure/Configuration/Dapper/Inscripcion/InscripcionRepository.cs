@@ -68,18 +68,20 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
 
             return inscripcionList;
         }
-        public async Task<Guid> RegisterInscripcion(InscripcionDTO param, CancellationToken cancellationToken)
+        public async Task<InscripcionDTO> RegisterInscripcion(InscripcionDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_inscripcion";
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var resultado = await connection.QueryFirstOrDefaultAsync<InscripcionDTO>(new CommandDefinition(storeProcedure, new
                 {                                  
                     descripcion = param.Descripcion,
                     idPrograma = param.IdPrograma,
-                    IdEstudiante = param.IdEstudiante,
-                    idCursoExtra = param.IdCursoExtra
+                    idEstudiante = param.IdEstudiante,
+                    idCursoExtra = param.IdCursoExtra,
+                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = (string?)null,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

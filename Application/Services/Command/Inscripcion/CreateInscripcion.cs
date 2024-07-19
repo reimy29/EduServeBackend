@@ -1,8 +1,9 @@
-﻿using MediatR;
+﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Inscripcion
 {
-    public class CreateInscripcion : IRequest<Guid>
+    public class CreateInscripcion : IRequest<InscripcionDTO>
     {
         public string? Descripcion { get; set; }
         public Guid? IdPrograma { get; set; }

@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 
         Task<RegistroDTO> ObtenerRegistroId(Guid id);
 
-        Task<Guid> RegisterRegistro(RegistroDTO data, CancellationToken cancellationtoken);
+        Task<RegistroDTO> RegisterRegistro(RegistroDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateRegistro(RegistroDTO param);
 

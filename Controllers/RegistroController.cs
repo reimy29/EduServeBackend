@@ -1,4 +1,8 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Registro;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +13,9 @@ namespace EduServer_Plataform.Controllers
     public class RegistroController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreateRegistro(CreateRegistro data, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Grupo>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Estudiante>))]
+        public async Task<ActionResult<RegistroDTO>> CreateRegistro(CreateRegistro data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }

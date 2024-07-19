@@ -1,6 +1,8 @@
-﻿namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿using EduServer_Plataform.Domain.Models;
+
+namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class RegistroDTO
+    public class RegistroDTO : BaseEntity
     {
         public Guid IdRegistro { get; set; }
         public DateTime FechaRegistro { get; set; }
