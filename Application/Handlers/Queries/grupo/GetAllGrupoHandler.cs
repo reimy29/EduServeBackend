@@ -51,7 +51,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                         IdDocente = docenteDto.IdDocente,
                         IdPersona = personaDocenteDto.IdPersona,
                         Cv = docenteDto.Cv,
-                        Persona = personaDocenteDto // Asignar la información de la persona al docente
+                        //Persona = personaDocenteDto // Asignar la información de la persona al docente
                     },
                     Modulo = _mapper.Map<ModuloDTO>(grupo.IdModuloNavigation),
                     Modalidad = _mapper.Map<ModalidadDTO>(grupo.IdModalidadNavigation),

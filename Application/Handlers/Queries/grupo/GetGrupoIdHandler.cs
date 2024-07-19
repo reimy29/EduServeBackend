@@ -9,10 +9,10 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
     {
         private readonly IGrupo _IGrupo;
 
-        public GetGrupoIdHandler(IGrupo grupo)
+       /* public GetGrupoIdHandler(IGrupo grupo)
         {
             _IGrupo = grupo;
-        }
+        }*/
         public async Task<GrupoDTO> Handle(GetGrupoId request, CancellationToken cancellationToken)
         {
             var grupo = await _IGrupo.ObtenerGrupoId(request.IdGrupo);
