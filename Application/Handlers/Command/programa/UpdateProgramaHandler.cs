@@ -40,39 +40,21 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
                    .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
             }
         }
-        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
+        private async Task<bool> NombreExiste(string nombre, Guid? idPrograma, CancellationToken cancellationToken)
         {
             return await _context.Programa
-                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+                .AnyAsync(i => i.Nombre == nombre && i.IdPrograma != idPrograma && i.Habilitado == true, cancellationToken);
         }
-        private async Task<bool> DuracionExiste(string duracion, CancellationToken cancellationToken)
-        {
-            return await _context.Programa
-                .AnyAsync(i => i.Duracion == duracion && i.Habilitado == true, cancellationToken);
-        }
-        private async Task<bool> TotalPrecioExiste(string totalprecio, CancellationToken cancellationToken)
-        {
-            return await _context.Programa
-                .AnyAsync(i => i.TotalPrecio == totalprecio && i.Habilitado == true, cancellationToken);
-        }
+
+
         public async Task<ProgramaDTO> Handle(UpdatePrograma request, CancellationToken cancellationToken)
         {
             var programa = (Programa)_httpContextAccessor.HttpContext.Items["Programa"];
 
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre, programa.IdPrograma, cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
-            }
-
-            if (await DuracionExiste(request.Duracion, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La descripcion ya existe" });
-            }
-
-            if (await TotalPrecioExiste(request.TotalPrecio, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El total de precio ya existe" });
-            }
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de programa ya existe" });
+            }         
 
             programa.Nombre = request.Nombre ?? programa.Nombre;
             programa.Duracion = request.Duracion ?? programa.Duracion;

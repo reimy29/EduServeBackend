@@ -74,13 +74,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    fechaRegistro = param.FechaRegistro,
-                    estado = param.Estado,
+                    fechaRegistro = param.FechaRegistro,                   
                     notaFinal = param.NotaFinal,
                     totalPrecio = param.TotalPrecio,
                     idGrupo = param.IdGrupo,
                     idEstudiante = param.IdEstudiante,
-                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    creadoPor = (string?)null,
                     actualizadoPor = (string?)null,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

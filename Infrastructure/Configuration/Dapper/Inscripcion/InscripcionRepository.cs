@@ -80,7 +80,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
                     idPrograma = param.IdPrograma,
                     idEstudiante = param.IdEstudiante,
                     idCursoExtra = param.IdCursoExtra,
-                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
+                    creadoPor = (string?)null, 
                     actualizadoPor = (string?)null,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
