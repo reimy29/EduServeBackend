@@ -1,26 +1,43 @@
-﻿using EduServer_Plataform.Application.Services.Command.Grupo;
+﻿using AutoMapper;
+using EduServer_Plataform.Application.Services.Command.Grupo;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.grupo
 {
-    public class UpdateGrupoHandler : IRequestHandler<UpdateGrupo, int>
+    public class UpdateGrupoHandler : IRequestHandler<UpdateGrupo, GrupoDTO>
     {
         private readonly eduserverContext _context;
+        private readonly IMapper _mapper;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UpdateGrupoHandler(eduserverContext context)
+        public UpdateGrupoHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _mapper = mapper;
+            _httpContextAccessor = httpContextAccessor;
         }
-        public async Task<int> Handle(UpdateGrupo request, CancellationToken cancellationToken)
+        public class ValidaGrupo : AbstractValidator<UpdateGrupo>
         {
-            var grupo = await _context.Grupo.FindAsync(request.IdGrupo);
-            if (grupo == null)
+            public ValidaGrupo()
             {
-                throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro los datos del grupo seleccionada" });
+                //RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el nombre del grupo, no se puede envia un campo vacio");
+                //RuleFor(x => x.Cupos).NotEmpty().WithMessage("Ingrese los cupos, no se puede enviar un campo vacio");
+                //RuleFor(x => x.CuentaZoom).NotEmpty().WithMessage("Ingrese una cuenta de zoom, no se puede enviar un campo vacio");
+                //RuleFor(x => x.ContrasenaZoom).NotEmpty().WithMessage("Ingrese la contraseña, no se puede enviar un campo vacio");
+                RuleFor(x => x.IdModulo).NotEmpty().WithMessage("Ingrese el modulo, no se puede enviar un campo vacio");
+                RuleFor(x => x.IdDocente).NotEmpty().WithMessage("Ingrese el docente, no se puede enviar un campo vacio");
+                RuleFor(x => x.IdModalidad).NotEmpty().WithMessage("Ingrese la modalidad, no se puede enviar un campo vacio");
             }
+        }
+        public async Task<GrupoDTO> Handle(UpdateGrupo request, CancellationToken cancellationToken)
+        {
+            var grupo = (Grupo)_httpContextAccessor.HttpContext.Items["Grupo"];
 
             grupo.Nombre = request.Nombre ?? grupo.Nombre;
             grupo.Cupos = request.Cupos ?? grupo.Cupos;
@@ -28,18 +45,21 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             grupo.ContrasenaZoom = request.ContrasenaZoom ?? grupo.ContrasenaZoom;
             grupo.NombreAuxiliar = request.NombreAuxiliar ?? grupo.NombreAuxiliar;
             grupo.CelularAuxiliar = request.CelularAuxiliar ?? grupo.CelularAuxiliar;
-            grupo.IdModulo = request.IdModulo ?? grupo.IdModulo;
+            grupo.IdTurno = request.IdTurno ?? grupo.IdTurno;
             grupo.IdDocente = request.IdDocente ?? grupo.IdDocente;
+            grupo.IdModulo = request.IdModulo ?? grupo.IdModulo;
             grupo.IdModalidad = request.IdModalidad ?? grupo.IdModalidad;
+            grupo.ActualizadoEn = DateTime.Now;
+            grupo.ActualizadoPor = "hola, yo luis lo actulize";
 
-            var response = await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync(cancellationToken);
 
-            if (response > 0)
+            var grupoActualizado = _mapper.Map<GrupoDTO>(grupo);
+            if (grupoActualizado == null)
             {
-                return response;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se actualizaron los datos del grupo, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se lograron editar los datos, intente nuevamente" });
+            return grupoActualizado;
         }
-
     }
 }
