@@ -42,34 +42,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             return await _context.Programa
                 .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
         }
-        private async Task<bool> DuracionExiste(string duracion, CancellationToken cancellationToken)
-        {
-            return await _context.Programa
-                .AnyAsync(i => i.Duracion == duracion && i.Habilitado == true, cancellationToken);
-        }
-        private async Task<bool> TotalPrecioExiste(string totalprecio, CancellationToken cancellationToken)
-        {
-            return await _context.Programa
-                .AnyAsync(i => i.TotalPrecio == totalprecio && i.Habilitado == true, cancellationToken);
-        }
-
+       
         public async Task<ProgramaDTO> Handle(CreatePrograma request, CancellationToken cancellationToken)
         {
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de programa ya existe" });
             }
-
-            if (await DuracionExiste(request.Duracion, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La descripcion ya existe" });
-            }
-
-            if (await TotalPrecioExiste(request.TotalPrecio, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El total de precio ya existe" });
-            }
-
+        
             var programaData = new ProgramaDTO
             {
                 Nombre = request.Nombre,

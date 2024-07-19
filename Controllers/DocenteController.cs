@@ -16,13 +16,13 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class DocenteController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM,SECT")]
+       // [Authorize(Roles = "ADM,SECT")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> PaginationDocente(PaginationDocente data)
         {
             return await Mediator.Send(data);
         }
-        [Authorize(Roles = "ADM,SECT")]
+       // [Authorize(Roles = "ADM,SECT")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
         public async Task<ActionResult<DocenteDTO>> CreateDocente(CreateDocente data)
