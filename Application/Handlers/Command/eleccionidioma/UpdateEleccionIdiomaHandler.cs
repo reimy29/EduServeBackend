@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Command.EleccionIdioma;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using System.Net;
@@ -14,12 +15,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.eleccionidioma
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateEleccionIdiomaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateEleccionIdiomaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaEleccionIdioma : AbstractValidator<UpdateEleccionIdioma>
         {
@@ -33,12 +36,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.eleccionidioma
         public async Task<EleccionIdiomaDTO> Handle(UpdateEleccionIdioma request, CancellationToken cancellationToken)
         {
             var eleccionidioma = (EleccionIdioma)_httpContextAccessor.HttpContext.Items["EleccionIdioma"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             eleccionidioma.IdInscripcion = request.IdInscripcion ?? eleccionidioma.IdInscripcion;
             eleccionidioma.IdIdioma = request.IdIdioma ?? eleccionidioma.IdIdioma;
             eleccionidioma.IdModulo = request.IdModulo ?? eleccionidioma.IdModulo;
             eleccionidioma.ActualizadoEn = DateTime.Now;
-            eleccionidioma.ActualizadoPor = "hola, yo luis lo actulize";
+            eleccionidioma.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var eleccionidiomaActualizado = _mapper.Map<EleccionIdiomaDTO>(eleccionidioma);

@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Command.Unidad;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.unidad
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateUnidadHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateUnidadHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaUnidad : AbstractValidator<UpdateUnidad>
         {
@@ -56,6 +59,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.unidad
         public async Task<UnidadDTO> Handle(UpdateUnidad request, CancellationToken cancellationToken)
         {
             var unidad = (Unidad)_httpContextAccessor.HttpContext.Items["Unidad"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NroUnidadExiste(request.NroUnidad, cancellationToken))
             {
@@ -79,7 +83,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.unidad
             unidad.NombreDocumento = request.NombreDocumento ?? unidad.NombreDocumento;
             unidad.IdModulo = request.IdModulo ?? unidad.IdModulo;
             unidad.ActualizadoEn = DateTime.Now;
-            unidad.ActualizadoPor = "hola, yo luis lo actulize";
+            unidad.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var unidadActualizado = _mapper.Map<UnidadDTO>(unidad);

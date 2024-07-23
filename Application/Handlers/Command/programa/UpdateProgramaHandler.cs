@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Command.Programa;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateProgramaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateProgramaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaPrograma : AbstractValidator<UpdatePrograma>
         {
@@ -50,6 +53,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
         public async Task<ProgramaDTO> Handle(UpdatePrograma request, CancellationToken cancellationToken)
         {
             var programa = (Programa)_httpContextAccessor.HttpContext.Items["Programa"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, programa.IdPrograma, cancellationToken))
             {
@@ -60,7 +64,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
             programa.Duracion = request.Duracion ?? programa.Duracion;
             programa.TotalPrecio = request.TotalPrecio ?? programa.TotalPrecio;
             programa.ActualizadoEn = DateTime.Now;
-            programa.ActualizadoPor = "hola, yo luis lo actulize";
+            programa.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var programaActualizado = _mapper.Map<ProgramaDTO>(programa);

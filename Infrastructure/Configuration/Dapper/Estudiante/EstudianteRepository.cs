@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
 using System.Net;
@@ -9,10 +10,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
     public class EstudianteRepository : IEstudiante
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public EstudianteRepository(IFactoryConnection factoryConnection)
+        public EstudianteRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteEstudiante(long id)
@@ -72,6 +75,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
         public async Task<EstudianteDTO> RegisterEstudiante(EstudianteDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_estudiante";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
@@ -80,8 +85,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
                     idPersona = param.IdPersona,
                     idOrganizacionSocial = param.IdOrganizacionSocial,
                     idTipoAdmision = param.IdTipoAdmision,
-                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = (string?)null,
+                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = userNameSesion,
                 },
                  commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

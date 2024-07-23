@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -9,10 +10,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
     public class PersonaRepository : IPersona
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public PersonaRepository(IFactoryConnection factoryConnection)
+        public PersonaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
 
@@ -74,6 +77,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
         public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_persona";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {              
                 var connection = _factoryConnection.GetConnection();
@@ -89,8 +94,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     sexo = param.Sexo,
                     anioAdmision = param.AnioAdmision,
                     usuario = param.Usuarioid,
-                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = (string?)null,
+                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = userNameSesion,
 
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

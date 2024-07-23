@@ -4,6 +4,7 @@ using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.horariogrupo
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateHorarioGrupoHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateHorarioGrupoHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaHorarioGrupo : AbstractValidator<UpdateHorarioGrupo>
         {
@@ -47,6 +50,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.horariogrupo
         {
 
             var horarioGrupo = (HorarioGrupo)_httpContextAccessor.HttpContext.Items["HorarioGrupo"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NroAulaExiste(request.NroAula, cancellationToken))
             {
@@ -57,7 +61,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.horariogrupo
             horarioGrupo.IdHorario = request.IdHorario ?? horarioGrupo.IdHorario;
             horarioGrupo.IdGrupo = request.IdGrupo ?? horarioGrupo.IdGrupo;
             horarioGrupo.ActualizadoEn = DateTime.Now;
-            horarioGrupo.ActualizadoPor = "hola, yo luis lo actulize";
+            horarioGrupo.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var horariogrupoActualizado = _mapper.Map<HorarioGrupoDTO>(horarioGrupo);

@@ -12,6 +12,10 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public string? NombreAuxiliar { get; set; }
         public string? CelularAuxiliar { get; set; }
         public Guid IdTurno { get; set; }
+        public TurnoDTO? Turno { get; set; }
+        public DocenteDTO? Docente { get; set; }
+        public ModuloDTO? Modulo { get; set; }  
+        public ModalidadDTO? Modalidad { get; set; }
         public Guid IdDocente { get; set; }
         public Guid IdModulo { get; set; }
         public Guid IdModalidad { get; set; }

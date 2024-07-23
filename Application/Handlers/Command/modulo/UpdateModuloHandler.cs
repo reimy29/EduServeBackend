@@ -6,6 +6,7 @@ using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
@@ -17,12 +18,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateModuloHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateModuloHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
 
         public class ValidaModulo : AbstractValidator<UpdateIdioma>
@@ -42,6 +45,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
         public async Task<ModuloDTO> Handle(UpdateModulo request, CancellationToken cancellationToken)
         {
             var modulo = (Modulo)_httpContextAccessor.HttpContext.Items["Modulo"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, request.IdModulo, cancellationToken))
             {
@@ -58,7 +62,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             modulo.IdIdioma = request.IdIdioma ?? modulo.IdIdioma;
             modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
             modulo.ActualizadoEn = DateTime.Now;
-            modulo.ActualizadoPor = "hola, yo luis lo actulize";
+            modulo.ActualizadoPor = userNameSesion;
             if (Enum.TryParse(request.Estado, out   ModuloEstado estado))
             {
                 modulo.Estado = estado;

@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Application.Services.Queries.Grupo;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using Microsoft.EntityFrameworkCore;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.grupo
 {
@@ -11,20 +13,67 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
     {
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
+        private readonly UserManager<UserValidate> _userManager;
 
-        public GetAllGrupoHandler(eduserverContext context, IMapper mapper)
+        public GetAllGrupoHandler(eduserverContext context, IMapper mapper, UserManager<UserValidate> userManager)
         {
             _context = context;
             _mapper = mapper;
+            _userManager = userManager;
         }
 
         public async Task<List<GrupoDTO>> Handle(GetAllGrupo request, CancellationToken cancellationToken)
         {
-            var getgrupos = await _context.Grupo
-                                .Where(i => i.Habilitado == true)
-                                .ToListAsync(cancellationToken);
-            var grupos = _mapper.Map<List<GrupoDTO>>(getgrupos);
-            return grupos;
+            var grupos = await _context.Grupo
+                .Include(g => g.IdDocenteNavigation)
+                    .ThenInclude(d => d.IdPersonaNavigation)
+                .Include(g => g.IdModuloNavigation)
+                .Include(g => g.IdModalidadNavigation)
+                .Include(g => g.IdTurnoNavigation)  // Agregado para incluir Turno
+                .ToListAsync(cancellationToken);
+
+            var listaGrupos = new List<GrupoDTO>();
+
+            foreach (var grupo in grupos)
+            {
+                var docente = grupo.IdDocenteNavigation;
+                var persona = docente?.IdPersonaNavigation;
+
+                var grupoDTO = _mapper.Map<GrupoDTO>(grupo);
+
+                if (persona != null)
+                {
+                    var docenteDTO = new DocenteDTO
+                    {
+                        IdDocente = docente.IdDocente,
+                        IdPersona = persona.IdPersona,
+                        Cv = docente.Cv,
+                        NombreCompleto = persona.NombreCompleto,
+                        Usuarioid = persona.Usuarioid
+                    };
+
+                    grupoDTO.Docente = docenteDTO;
+                }
+
+                if (grupo.IdModuloNavigation != null)
+                {
+                    grupoDTO.Modulo = _mapper.Map<ModuloDTO>(grupo.IdModuloNavigation);
+                }
+
+                if (grupo.IdModalidadNavigation != null)
+                {
+                    grupoDTO.Modalidad = _mapper.Map<ModalidadDTO>(grupo.IdModalidadNavigation);
+                }
+
+                if (grupo.IdTurnoNavigation != null)
+                {
+                    grupoDTO.Turno = _mapper.Map<TurnoDTO>(grupo.IdTurnoNavigation);
+                }
+
+                listaGrupos.Add(grupoDTO);
+            }
+
+            return listaGrupos;
         }
     }
 }

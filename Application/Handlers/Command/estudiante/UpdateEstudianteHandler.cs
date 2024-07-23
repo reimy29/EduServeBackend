@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Application.Services.Command.Estudiante;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
@@ -16,12 +16,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateEstudianteHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateEstudianteHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
 
         public class ValidaEstudiante : AbstractValidator<UpdateEstudiante>
@@ -36,10 +38,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         {
             
             var estudiante = (Estudiante)_httpContextAccessor.HttpContext.Items["Estudiante"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             estudiante.IdOrganizacionSocial = request.IdOrganizacionSocial ?? estudiante.IdOrganizacionSocial;
             estudiante.IdTipoAdmision = request.IdTipoAdmision ?? estudiante.IdTipoAdmision;
             estudiante.ActualizadoEn = DateTime.Now;
-            estudiante.ActualizadoPor = "hola, yo luis lo actulize";
+            estudiante.ActualizadoPor = userNameSesion;
             await _context.SaveChangesAsync(cancellationToken);
             var estudianteActualizado = _mapper.Map<EstudianteDTO>(estudiante);
             if (estudianteActualizado == null)

@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Command.TipoAdmision;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoadmision
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateTipoAdmisionHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
+        public UpdateTipoAdmisionHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion) 
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaTipoAdmision : AbstractValidator<UpdateTipoAdmision>
         {
@@ -40,6 +43,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoadmision
         public async Task<TipoAdmisionDTO> Handle(UpdateTipoAdmision request, CancellationToken cancellationToken)
         {
             var tipoadmision = (TipoAdmision)_httpContextAccessor.HttpContext.Items["TipoAdmision"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
 
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
@@ -48,7 +53,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoadmision
 
             tipoadmision.Nombre = request.Nombre ?? tipoadmision.Nombre;
             tipoadmision.ActualizadoEn = DateTime.Now;
-            tipoadmision.ActualizadoPor = "hola, yo luis lo actulize";
+            tipoadmision.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var tipoadmisionActualizado = _mapper.Map<TipoAdmisionDTO>(tipoadmision);

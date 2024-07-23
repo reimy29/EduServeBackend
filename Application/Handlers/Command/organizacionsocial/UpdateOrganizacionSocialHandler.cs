@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Command.OrganizacionSocial;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.organizacionsocial
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateOrganizacionSocialHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateOrganizacionSocialHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaOrganizacionSocial : AbstractValidator<UpdateOrganizacionSocial>
         {
@@ -49,6 +52,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.organizacionsocial
         public async Task<OrganizacionSocialDTO> Handle(UpdateOrganizacionSocial request, CancellationToken cancellationToken)
         {
             var organizacionsocial = (OrganizacionSocial)_httpContextAccessor.HttpContext.Items["OrganizacionSocial"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
@@ -63,7 +67,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.organizacionsocial
             organizacionsocial.Nombre = request.Nombre ?? organizacionsocial.Nombre;
             organizacionsocial.Descripcion = request.Descripcion ?? organizacionsocial.Descripcion;
             organizacionsocial.ActualizadoEn = DateTime.Now;
-            organizacionsocial.ActualizadoPor = "hola, yo luis lo actulize";
+            organizacionsocial.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var organizacionsocialActualizado = _mapper.Map<OrganizacionSocialDTO>(organizacionsocial);

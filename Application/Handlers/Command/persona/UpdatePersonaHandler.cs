@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Application.Services.Command.Persona;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
@@ -16,12 +16,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdatePersonaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdatePersonaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaPersona : AbstractValidator<CreatePersona>
         {
@@ -37,6 +39,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         public async Task<PersonaDTO> Handle(UpdatePersona request, CancellationToken cancellationToken)
         {
             var persona = (Persona)_httpContextAccessor.HttpContext.Items["Persona"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
             persona.Ci = request.Ci ?? persona.Ci;
@@ -50,7 +53,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
             persona.AnioAdmision = request.AnioAdmision ?? persona.AnioAdmision;
             persona.ActualizadoEn = DateTime.Now;
-            persona.ActualizadoPor = "hola, yo luis lo actulize";
+            persona.ActualizadoPor = userNameSesion;
             if (Enum.TryParse(request.Sexo, out PersonaSexo sexo))
             {
                 persona.Sexo = sexo;

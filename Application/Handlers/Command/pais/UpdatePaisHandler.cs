@@ -9,6 +9,7 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 using System.Net;
 using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 
 namespace EduServer_Plataform.Application.Handlers.Command.pais
 {
@@ -17,12 +18,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdatePaisHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
+        public UpdatePaisHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion) 
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
 
         public class ValidaPais : AbstractValidator<UpdatePais>
@@ -44,6 +47,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
         public async Task<PaisDTO> Handle(UpdatePais request, CancellationToken cancellationToken)
         {
             var pais = (Pais)_httpContextAccessor.HttpContext.Items["Pais"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, request.IdPais, cancellationToken))
             {
@@ -52,7 +56,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
 
             pais.Nombre = request.Nombre ?? pais.Nombre;
             pais.ActualizadoEn = DateTime.Now;
-            pais.ActualizadoPor = "hola, yo luis lo actulize";
+            pais.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var paisActualizado = _mapper.Map<PaisDTO>(pais);

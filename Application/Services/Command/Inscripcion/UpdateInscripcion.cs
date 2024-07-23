@@ -3,7 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Inscripcion
 {
-    public class UpdateInscripcion : IRequest<int>
+    public class UpdateInscripcion : IRequest<InscripcionDTO>
     { 
         public Guid IdInscripcion { get; set; } 
         public string? Descripcion { get; set; }

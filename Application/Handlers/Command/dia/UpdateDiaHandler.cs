@@ -8,6 +8,7 @@ using FluentValidation;
 using MediatR;
 using System.Net;
 using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 
 namespace EduServer_Plataform.Application.Handlers.Command.dia
 {
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateDiaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateDiaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaDia : AbstractValidator<UpdateDia>
         {
@@ -40,6 +43,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
         public async Task<DiaDTO> Handle(UpdateDia request, CancellationToken cancellationToken)
         {
             var dia = (Dia)_httpContextAccessor.HttpContext.Items["Dia"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
@@ -52,7 +56,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
 
             dia.Nombre = request.Nombre ?? dia.Nombre;
             dia.ActualizadoEn = DateTime.Now;
-            dia.ActualizadoPor = "hola, yo luis lo actulize";
+            dia.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var diaActualizado = _mapper.Map<DiaDTO>(dia);

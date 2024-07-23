@@ -2,6 +2,7 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 //using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -10,10 +11,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.HorarioGrupo
     public class HorarioGrupoRepository : IHorarioGrupo
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public HorarioGrupoRepository(IFactoryConnection factoryConnection)
+        public HorarioGrupoRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteHorarioGrupo(long id)
@@ -69,6 +72,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.HorarioGrupo
         public async Task<HorarioGrupoDTO> RegisterHorarioGrupo(HorarioGrupoDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_horariogrupo";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
@@ -77,9 +82,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.HorarioGrupo
                     nroAula = param.NroAula,
                     idHorario = param.IdHorario,
                     idGrupo = param.IdGrupo,
-                    creadoPor = (string?)null, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = (string?)null,
-                    eliminadoPor = (string?)null,
+                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = userNameSesion,
+                    eliminadoPor = userNameSesion,
                     eliminadoEn = (DateTime?)null
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

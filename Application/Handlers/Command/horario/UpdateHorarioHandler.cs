@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
 using System.Net;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 
 namespace EduServer_Plataform.Application.Handlers.Command.horario
 {
@@ -15,12 +16,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateHorarioHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateHorarioHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaHorario : AbstractValidator<UpdateHorario>
         {
@@ -45,6 +48,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
         public async Task<HorarioDTO> Handle(UpdateHorario request, CancellationToken cancellationToken)
         {
             var horario = (Horario)_httpContextAccessor.HttpContext.Items["Horario"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             /*if (await HoraInicioExiste(request.HoraInicio, cancellationToken))
             {
@@ -60,7 +64,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
             horario.HoraFin = request.HoraFin ?? horario.HoraFin;
             horario.IdDia = request.IdDia ?? horario.IdDia;
             horario.ActualizadoEn = DateTime.Now;
-            horario.ActualizadoPor = "hola, yo luis lo actulize";
+            horario.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var horarioActualizado = _mapper.Map<HorarioDTO>(horario);

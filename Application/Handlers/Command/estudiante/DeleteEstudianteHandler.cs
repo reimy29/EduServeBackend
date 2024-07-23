@@ -1,6 +1,5 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Estudiante;
-using EduServer_Plataform.Domain.Models;
-using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
 using FluentValidation;
@@ -15,11 +14,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 
         private readonly eduserverContext _context;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public DeleteEstudianteHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
+        public DeleteEstudianteHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
 
         public class ValidaEstudiante : AbstractValidator<DeleteEstudiante>
@@ -34,9 +35,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
         public async Task<IActionResult> Handle(DeleteEstudiante request, CancellationToken cancellationToken)
         {
             var estudiante = (Estudiante)_httpContextAccessor.HttpContext.Items["Estudiante"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             estudiante.EliminadoEn = DateTime.Now;
-            estudiante.EliminadoPor = "yo luis, te elimine"; //despues se cambia por user en sesion
+            estudiante.EliminadoPor = userNameSesion; //despues se cambia por user en sesion
             estudiante.Habilitado = false;
             await _context.SaveChangesAsync(cancellationToken);           
             return new NoContentResult();

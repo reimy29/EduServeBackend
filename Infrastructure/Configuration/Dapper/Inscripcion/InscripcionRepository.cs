@@ -2,6 +2,7 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 //using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -10,10 +11,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
     public class InscripcionRepository : IInscripcion
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public InscripcionRepository(IFactoryConnection factoryConnection)
+        public InscripcionRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
 
@@ -71,6 +74,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
         public async Task<InscripcionDTO> RegisterInscripcion(InscripcionDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_inscripcion";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
@@ -80,8 +85,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Inscripcion
                     idPrograma = param.IdPrograma,
                     idEstudiante = param.IdEstudiante,
                     idCursoExtra = param.IdCursoExtra,
-                    creadoPor = (string?)null, 
-                    actualizadoPor = (string?)null,
+                    creadoPor = userNameSesion, 
+                    actualizadoPor = userNameSesion,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

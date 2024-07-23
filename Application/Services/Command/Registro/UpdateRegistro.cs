@@ -3,7 +3,7 @@ using MediatR;
 
 namespace EduServer_Plataform.Application.Services.Command.Registro
 {
-    public class UpdateRegistro : IRequest<int>
+    public class UpdateRegistro : IRequest<RegistroDTO>
     {
         public Guid IdRegistro { get; set; }
         public DateTime? FechaRegistro { get; set; }

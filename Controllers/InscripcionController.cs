@@ -22,14 +22,16 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdateInscripcion(UpdateInscripcion data, CancellationToken token)
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Inscripcion>))]
+        public async Task<ActionResult<InscripcionDTO>> UpdateInscripcion(Guid id, UpdateInscripcion data, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(data, token);
+            data.IdInscripcion = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeleteInscripcion(Guid id, CancellationToken token)
+        public async Task<IActionResult> DeleteInscripcion(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteInscripcion { IdInscripcion = id }, token);
         }

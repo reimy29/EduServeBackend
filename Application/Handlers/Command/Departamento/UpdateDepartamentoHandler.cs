@@ -4,6 +4,7 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using System.Net;
@@ -15,12 +16,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateDepartamentoHandler (eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateDepartamentoHandler (eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaDepartamento : AbstractValidator<UpdateDepartamento>
         {
@@ -41,6 +44,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
         {
             
             var departamento = (EduServer_Plataform.Domain.Models.Departamento)_httpContextAccessor.HttpContext.Items["Departamento"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
@@ -50,7 +54,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
             departamento.Nombre = request.Nombre ?? departamento.Nombre;
             departamento.IdPais = request.IdPais ?? departamento.IdPais;
             departamento.ActualizadoEn = DateTime.Now;
-            departamento.ActualizadoPor = "hola, yo luis lo actulize";
+            departamento.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var departamentoActualizado = _mapper.Map<DepartamentoDTO>(departamento);

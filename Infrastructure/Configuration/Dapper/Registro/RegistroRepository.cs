@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -9,10 +10,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
     public class RegistroRepository : IRegistro
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public RegistroRepository(IFactoryConnection factoryConnection)
+        public RegistroRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteRegistro(long id)
@@ -69,6 +72,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
         public async Task<RegistroDTO> RegisterRegistro(RegistroDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_registro";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
@@ -79,8 +84,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                     totalPrecio = param.TotalPrecio,
                     idGrupo = param.IdGrupo,
                     idEstudiante = param.IdEstudiante,
-                    creadoPor = (string?)null,
-                    actualizadoPor = (string?)null,
+                    creadoPor = userNameSesion,
+                    actualizadoPor = userNameSesion,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

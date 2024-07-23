@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Command.Provincia;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -16,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateProvinciaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateProvinciaHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaProvincia : AbstractValidator<UpdateProvincia>
         {
@@ -41,6 +44,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
         public async Task<ProvinciaDTO> Handle(UpdateProvincia request, CancellationToken cancellationToken)
         {
             var provincia = (Provincia)_httpContextAccessor.HttpContext.Items["Provincia"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
@@ -50,7 +54,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
             provincia.Nombre = request.Nombre ?? provincia.Nombre;
             provincia.IdDepartamento = request.IdDepartamento ?? provincia.IdDepartamento;
             provincia.ActualizadoEn = DateTime.Now;
-            provincia.ActualizadoPor = "hola, yo luis lo actulize";
+            provincia.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var provinciaActualizado = _mapper.Map<ProvinciaDTO>(provincia);

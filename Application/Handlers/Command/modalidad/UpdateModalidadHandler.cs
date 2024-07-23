@@ -8,6 +8,7 @@ using FluentValidation;
 using MediatR;
 using System.Net;
 using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 
 namespace EduServer_Plataform.Application.Handlers.Command.modalidad
 {
@@ -16,12 +17,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.modalidad
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
-
-        public UpdateModalidadHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        private readonly IUserSesion _userSesion;
+        public UpdateModalidadHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public class ValidaModalidad : AbstractValidator<UpdateModalidad>
         {
@@ -40,6 +42,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modalidad
         public async Task<ModalidadDTO> Handle(UpdateModalidad request, CancellationToken cancellationToken)
         {
             var modalidad = (Modalidad)_httpContextAccessor.HttpContext.Items["Modalidad"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
@@ -48,7 +51,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modalidad
 
             modalidad.Nombre = request.Nombre ?? modalidad.Nombre;
             modalidad.ActualizadoEn = DateTime.Now;
-            modalidad.ActualizadoPor = "hola, yo luis lo actulize";
+            modalidad.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
             var modalidadActualizado = _mapper.Map<ModalidadDTO>(modalidad);

@@ -5,6 +5,7 @@ using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -20,14 +21,17 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdateRegistro(UpdateRegistro data, CancellationToken token)
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
+        public async Task<ActionResult<RegistroDTO>> UpdateRegistro(Guid id, UpdateRegistro data, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(data, token);
+            data.IdRegistro = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeleteRegistro(Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
+        public async Task<IActionResult> DeleteRegistro(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteRegistro { IdRegistro = id }, token);
         }

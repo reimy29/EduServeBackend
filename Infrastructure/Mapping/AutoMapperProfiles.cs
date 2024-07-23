@@ -36,6 +36,9 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Grupo, GrupoDTO>();
             CreateMap<GrupoDTO, Grupo>();
 
+            CreateMap<Grupo, GrupoDTO>();
+            CreateMap<Docente, DocenteDTO>();
+
             CreateMap<Idioma, IdiomaDTO>();
             CreateMap<IdiomaDTO, Idioma>();
 

@@ -1,16 +1,15 @@
 ﻿using AutoMapper;
-using EduServer_Plataform.Application.Services.Command.Idioma;
 using EduServer_Plataform.Application.Services.Command.Nivel;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
-using EduServer_Plataform.Models;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using System.Net;
 using Microsoft.EntityFrameworkCore;
 using EduServer_Plataform.Domain.Models;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel;
+
 namespace EduServer_Plataform.Application.Handlers.Command.nivel
 {
     public class UpdateNivelHandler : IRequestHandler<UpdateNivel, NivelDTO>
@@ -18,12 +17,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.nivel
         private readonly eduserverContext _context;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IUserSesion _userSesion;
 
-        public UpdateNivelHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public UpdateNivelHandler(eduserverContext context, IMapper mapper, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
 
         public class ValidaNivel : AbstractValidator<UpdateNivel>
@@ -39,6 +40,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.nivel
         public async Task<NivelDTO> Handle(UpdateNivel request, CancellationToken cancellationToken)
         {
             var nivel = (Nivel)_httpContextAccessor.HttpContext.Items["Nivel"];
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             if (await NombreExiste(request.Nombre, request.IdNivel, cancellationToken))
             {
@@ -47,11 +49,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.nivel
 
             nivel.Nombre = request.Nombre ?? nivel.Nombre;
             nivel.ActualizadoEn = DateTime.Now;
-            nivel.ActualizadoPor = "hola, yo luis te actulize";
+            nivel.ActualizadoPor = userNameSesion;
 
             await _context.SaveChangesAsync(cancellationToken);
-            var idiomaActualizado = _mapper.Map<NivelDTO>(nivel);
-            return idiomaActualizado;
+            var nivelActualizado = _mapper.Map<NivelDTO>(nivel);
+            return nivelActualizado;
         }
 
         private async Task<bool> NombreExiste(string nombre, Guid? IdNivel, CancellationToken cancellationToken)
