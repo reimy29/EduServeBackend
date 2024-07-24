@@ -48,5 +48,11 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetDepartamentoId { IdDepartamento = id }, cancellationToken);
         }
 
+        [HttpGet("idpais/{idPais}")]
+        //[ServiceFilter(typeof(ValidarExisteEntidadById<Departamento>))]
+        public async Task<ActionResult<List<DepartamentoDTO>>> GetAllDepartamentoIdPais(Guid idpais, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllDepartamentoIdPais { IdPais = idpais }, cancellationToken);
+        }
     }
 }
