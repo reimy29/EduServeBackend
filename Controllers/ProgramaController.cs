@@ -46,5 +46,12 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetProgramaId { IdPrograma = id }, cancellationToken);
         }
+
+        [HttpGet("ididioma/{idIdioma}")]
+        //[ServiceFilter(typeof(ValidarExisteEntidadById<Programa>))]
+        public async Task<ActionResult<List<ProgramaDTO>>> GetAllProgramasByIdiomaId(Guid idIdioma, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllProgramasByIdiomaId { IdIdioma = idIdioma }, cancellationToken);
+        }
     }
 }

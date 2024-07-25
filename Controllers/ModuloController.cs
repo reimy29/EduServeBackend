@@ -50,5 +50,13 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteModulo { IdModulo = id }, token);
         }
+
+        [HttpGet("idnivel/{idNivel}/ididioma/{idIdioma}")]
+        //[ServiceFilter(typeof(ValidarExisteEntidadById<Nivel>))]
+        //[ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
+        public async Task<ActionResult<List<ModuloDTO>>> GetAllModulosByNivelAndIdioma(Guid idNivel, Guid idIdioma, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllModulosByNivelAndIdioma { IdNivel = idNivel, IdIdioma = idIdioma }, cancellationToken);
+        }
     }
 }

@@ -872,7 +872,9 @@ namespace EduServer_Plataform.Migrations
 
                     b.HasIndex("IdIdioma");
 
-                    b.HasIndex("IdPrograma");
+                    b.HasIndex("IdPrograma", "IdIdioma")
+                        .IsUnique()
+                        .HasDatabaseName("IX_ProgramaIdioma_IdPrograma_IdIdioma");
 
                     b.ToTable("programaidioma", (string)null);
                 });

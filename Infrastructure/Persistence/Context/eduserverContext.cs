@@ -695,6 +695,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey(pi => pi.IdIdioma)
                     .OnDelete(DeleteBehavior.Restrict)
                     .HasConstraintName("FK_programaidioma_idioma");
+
+                // Índice único en IdPrograma y IdIdioma
+                entity.HasIndex(pi => new { pi.IdPrograma, pi.IdIdioma })
+                    .IsUnique()
+                    .HasDatabaseName("IX_ProgramaIdioma_IdPrograma_IdIdioma");
             });
 
             modelBuilder.Entity<Grupo>(entity =>
