@@ -28,7 +28,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             _context = context;
             _userManager = userManager;
             _jwtGenerator = jwtGenerator;
-            _generatorUsername = generatorUsername;
+            _generatorUsername = generatorUsername;        
         }
 
         public class ValidaPersona : AbstractValidator<CreatePersona>
@@ -41,8 +41,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 RuleFor(x => x.IdDepartamento).NotEmpty().WithMessage("Ingrese el departamento, no puede estar un campo vacío");
             }
         }
-
-
 
         public async Task<PersonaUserResponseDTO> Handle(CreatePersona request, CancellationToken cancellationToken)
         {
