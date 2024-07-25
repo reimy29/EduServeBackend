@@ -75,7 +75,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
                 var docenteidiomaCreado = await connection.QueryFirstOrDefaultAsync<DocenteIdiomaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     idDocente = param.IdDocente,
-                    idIdioma = param.IdIdioma
+                    idIdioma = param.IdIdioma,
+                    creadoPor = "", //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = "",
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
