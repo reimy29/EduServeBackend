@@ -3,8 +3,10 @@ using EduServer_Plataform.Application.Services.Queries.Grupo;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -13,18 +15,29 @@ namespace EduServer_Plataform.Controllers
     public class GrupoController : CustomControllerBase
     {
         [HttpPost()]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Turno>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Docente>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Modulo>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Modalidad>))]
         public async Task<ActionResult<GrupoDTO>> CreateGrupo(CreateGrupo data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<GrupoDTO>> UpdateGrupo(UpdateGrupo data, CancellationToken token)
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Grupo>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Turno>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Docente>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Modulo>))]
+        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Modalidad>))]
+        public async Task<ActionResult<GrupoDTO>> UpdateGrupo(Guid id, UpdateGrupo data, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(data, token);
+            data.IdGrupo = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Grupo>))]
         public async Task<IActionResult> DeleteGrupo(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteGrupo { IdGrupo = id }, token);

@@ -21,7 +21,9 @@ namespace EduServer_Plataform.Application.Handlers.Queries.programa
         public async Task<List<ProgramaDTO>> Handle(GetAllProgramasByIdiomaId request, CancellationToken cancellationToken)
         {
             var programas = await _context.ProgramaIdioma
-                .Where(pi => pi.IdIdioma == request.IdIdioma)
+                .Where(pi => pi.IdIdioma == request.IdIdioma
+                             && pi.Habilitado == true // Filtra por ProgramaIdioma habilitado
+                             && pi.IdProgramaNavigation.Habilitado == true) // Filtra por Programa habilitado
                 .Include(pi => pi.IdProgramaNavigation) // Include the Programa navigation property
                 .Select(pi => pi.IdProgramaNavigation)
                 .ToListAsync(cancellationToken);

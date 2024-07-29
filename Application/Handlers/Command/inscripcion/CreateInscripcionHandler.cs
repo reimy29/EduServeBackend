@@ -24,7 +24,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
             public ValidaInscripcion()
             {
                 
-                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("Ingrese la persona no puede estar un campo vacio");
+                RuleFor(x => x.IdEstudiante).NotEmpty().WithMessage("Ingrese el estudiante no puede estar un campo vacio");
             }
         }
 

@@ -1,9 +1,6 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Docente;
-using EduServer_Plataform.Application.Services.Command.Estudiante;
 using EduServer_Plataform.Application.Services.Queries.Docente;
-using EduServer_Plataform.Application.Services.Queries.Estudiante;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
@@ -56,6 +53,15 @@ namespace EduServer_Plataform.Controllers
         public async Task<IActionResult> DeleteDocente(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteDocente { IdDocente = id }, token);
+        }
+
+        [HttpGet("GetDocentesByIdioma/{idIdioma}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]
+        public async Task<ActionResult<List<DocenteDTO>>> GetDocentesByIdioma(Guid idIdioma, CancellationToken token)
+        {
+            var request = new GetAllDocentesByIdiomaId { IdIdioma = idIdioma };
+            var result = await Mediator.Send(request, token);
+            return Ok(result);
         }
     }
 }
