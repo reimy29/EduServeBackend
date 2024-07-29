@@ -1,4 +1,5 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Registro;
+using EduServer_Plataform.Application.Services.Queries.Registro;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
@@ -34,6 +35,19 @@ namespace EduServer_Plataform.Controllers
         public async Task<IActionResult> DeleteRegistro(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteRegistro { IdRegistro = id }, token);
+        }
+
+        [HttpGet()]
+        public async Task<ActionResult<IEnumerable<RegistroDTO>>> GetAllRegistro()
+        {
+            return await Mediator.Send(new GetAllRegistros());
+        }
+
+        [HttpGet("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
+        public async Task<ActionResult<RegistroDTO>> GetOneRegistro(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetRegistroId { IdRegistro = id }, cancellationToken);
         }
     }
 }

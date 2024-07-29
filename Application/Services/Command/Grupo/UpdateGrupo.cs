@@ -5,6 +5,7 @@ namespace EduServer_Plataform.Application.Services.Command.Grupo
 {
     public class UpdateGrupo : IRequest<GrupoDTO>
     {
+        public Guid IdGrupo { get; set; }
         public string Nombre { get; set; }
         public int? Cupos { get; set; }
         public string? CuentaZoom { get; set; }
