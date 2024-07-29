@@ -42,8 +42,10 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Idioma, IdiomaDTO>();
             CreateMap<IdiomaDTO, Idioma>();
 
-            CreateMap<Horario, HorarioDTO>();
-            CreateMap<HorarioDTO, Horario>();
+            /*  CreateMap<Horario, HorarioDTO>();
+              CreateMap<HorarioDTO, Horario>();*/
+            CreateMap<Horario, HorarioDTO>()
+             .ForMember(dest => dest.Dia, opt => opt.MapFrom(src => src.IdDiaNavigation));
 
             CreateMap<HorarioGrupo, HorarioGrupoDTO>();
             CreateMap<HorarioGrupoDTO, HorarioGrupo>();
@@ -93,7 +95,7 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<UnidadDTO, Unidad>();
 
             CreateMap<OrganizacionSocial, OrganizacionSocialDTO>();
-            CreateMap<OrganizacionSocialDTO, OrganizacionSocial>();
+            CreateMap<OrganizacionSocialDTO, OrganizacionSocial>();      
         }
     }
 }

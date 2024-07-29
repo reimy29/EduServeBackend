@@ -28,18 +28,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.docente
 
         public class ValidaDocente : AbstractValidator<UpdateDocente>
         {
-            public ValidaDocente()
+           /* public ValidaDocente()
             {              
                 RuleFor(x => x.Cv).NotEmpty().WithMessage("El campo curriculum no puede estar vacio");
-                RuleFor(x => x.IdDocente).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
+               // RuleFor(x => x.IdDocente).NotEmpty().WithMessage("El campo codigo no puede estar vacio");
 
-            }
+            }*/
         }
 
         public async Task<DocenteDTO> Handle(UpdateDocente request, CancellationToken cancellationToken)
         {
             var docente = (Docente)_httpContextAccessor.HttpContext.Items["Docente"];
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+            docente.Cv = request.Cv ?? docente.Cv;
             docente.ActualizadoEn = DateTime.Now;
             docente.ActualizadoPor = userNameSesion;
             await _context.SaveChangesAsync(cancellationToken);

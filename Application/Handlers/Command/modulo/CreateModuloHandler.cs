@@ -42,12 +42,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
         }
         public async Task<ModuloDTO> Handle(CreateModulo request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre, request.IdIdioma,  cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
 
-            if (await SiglaExiste(request.Sigla, cancellationToken))
+            if (await SiglaExiste(request.Sigla, request.IdIdioma, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
             }  
@@ -69,15 +69,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             return nuevoModulo;
         }
 
-        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
+        private async Task<bool> NombreExiste(string nombre, Guid? idIdioma, CancellationToken cancellationToken)
         {
             return await _context.Modulo
-                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
+                .AnyAsync(i => i.Nombre == nombre && i.IdIdioma == idIdioma && i.Habilitado == true, cancellationToken);
         }
-        private async Task<bool> SiglaExiste(string sigla, CancellationToken cancellationToken)
+        private async Task<bool> SiglaExiste(string sigla, Guid? idIdioma, CancellationToken cancellationToken)
         {
             return await _context.Modulo
-                .AnyAsync(i => i.Sigla == sigla && i.Habilitado == true, cancellationToken);
+                .AnyAsync(i => i.Sigla == sigla && i.IdIdioma == idIdioma && i.Habilitado == true, cancellationToken);
         }      
     }
 }

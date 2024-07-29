@@ -20,10 +20,12 @@ namespace EduServer_Plataform.Application.Handlers.Queries.horario
 
         public async Task<List<HorarioDTO>> Handle(GetAllHorario request, CancellationToken cancellationToken)
         {
-            var gethorarios = await _context.Horario
+            var getHorarios = await _context.Horario
                                 .Where(i => i.Habilitado == true)
+                                .Include(h => h.IdDiaNavigation) // Include the Dia entity
                                 .ToListAsync(cancellationToken);
-            var horarios = _mapper.Map<List<HorarioDTO>>(gethorarios);
+
+            var horarios = _mapper.Map<List<HorarioDTO>>(getHorarios);
             return horarios;
         }
     }

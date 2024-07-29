@@ -25,14 +25,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             _httpContextAccessor = httpContextAccessor;
             _userSesion = userSesion;
         }
-        public class ValidaPersona : AbstractValidator<CreatePersona>
+        public class ValidaPersona : AbstractValidator<UpdatePersona>
         {
             public ValidaPersona()
             {
-                RuleFor(x => x.NombreCompleto).NotEmpty().WithMessage("Ingrese el nombre completo, no se puede enviar un campo vacío");
-                RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso del número telefónico es obligatorio");
-                RuleFor(x => x.Sexo).NotEmpty().WithMessage("Ingrese el dato de género, no se puede enviar un campo vacío");
-                RuleFor(x => x.IdDepartamento).NotEmpty().WithMessage("Ingrese el departamento, no puede estar un campo vacío");
+                RuleFor(x => x.NombreCompleto).MaximumLength(100).WithMessage("El nombre no puede exceder los 100 caracteres");                                      
             }
         }
 

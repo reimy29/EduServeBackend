@@ -6,7 +6,7 @@ namespace EduServer_Plataform.Application.Services.Command.Modulo
     public class UpdateModulo : IRequest<ModuloDTO>
     {
         public Guid? IdModulo { get; set; }
-        public string Sigla { get; set; }   
+        public string? Sigla { get; set; }   
         public string? Nombre { get; set; }
         public string? Estado { get; set; }
         public Guid? IdIdioma { get; set; }

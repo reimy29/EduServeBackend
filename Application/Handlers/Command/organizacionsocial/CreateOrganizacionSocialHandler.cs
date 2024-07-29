@@ -38,23 +38,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.organizacionsocial
             return await _context.OrganizacionSocial
                 .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
         }
-        private async Task<bool> DescripcionExiste(string descripcion, CancellationToken cancellationToken)
-        {
-            return await _context.OrganizacionSocial
-                .AnyAsync(i => i.Descripcion == descripcion && i.Habilitado == true, cancellationToken);
-        }
         public async Task<OrganizacionSocialDTO> Handle(CreateOrganizacionSocial request, CancellationToken cancellationToken)
         {
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
-
-            if (await DescripcionExiste(request.Descripcion, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La descripcion ya existe" });
-            }
-
+           
             var organizacionsocialData = new OrganizacionSocialDTO
             {
                 Nombre = request.Nombre,
