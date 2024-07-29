@@ -55,7 +55,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new DeleteDocente { IdDocente = id }, token);
         }
 
-        [HttpGet("GetDocentesByIdioma/{idIdioma}")]
+        [HttpGet("ididioma/{idIdioma}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]
         public async Task<ActionResult<List<DocenteDTO>>> GetDocentesByIdioma(Guid idIdioma, CancellationToken token)
         {
