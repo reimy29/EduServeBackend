@@ -6,6 +6,7 @@ using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Mvc;
+using MediatR;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -13,6 +14,13 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class ModuloController : CustomControllerBase
     {
+        private readonly IMediator _mediator;
+
+        public ModuloController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Idioma>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Nivel>))]
@@ -57,6 +65,12 @@ namespace EduServer_Plataform.Controllers
         public async Task<ActionResult<List<ModuloDTO>>> GetAllModulosByNivelAndIdioma(Guid idNivel, Guid idIdioma, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllModulosByNivelAndIdioma { IdNivel = idNivel, IdIdioma = idIdioma }, cancellationToken);
+        }
+
+        [HttpGet("ididioma/{idIdioma}")]
+        public async Task<ActionResult<List<ModuloDTO>>> GetModulosByIdiomaId(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllModulosByIdiomaId { IdIdioma = id }, cancellationToken);
         }
     }
 }

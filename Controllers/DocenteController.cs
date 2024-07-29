@@ -6,6 +6,7 @@ using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -55,13 +56,11 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new DeleteDocente { IdDocente = id }, token);
         }
 
-        [HttpGet("GetDocentesByIdioma/{idIdioma}")]
+        [HttpGet("ididioma/{idIdioma}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]
-        public async Task<ActionResult<List<DocenteDTO>>> GetDocentesByIdioma(Guid idIdioma, CancellationToken token)
+        public async Task<ActionResult<List<DocenteDTO>>> GetDocentesByIdioma(Guid id, CancellationToken cancellationToken)
         {
-            var request = new GetAllDocentesByIdiomaId { IdIdioma = idIdioma };
-            var result = await Mediator.Send(request, token);
-            return Ok(result);
+            return await Mediator.Send(new GetAllDocentesByIdiomaId { IdIdioma = id }, cancellationToken);
         }
     }
 }
