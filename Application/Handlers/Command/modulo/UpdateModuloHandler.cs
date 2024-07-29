@@ -28,16 +28,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             _userSesion = userSesion;
         }
 
-        public class ValidaModulo : AbstractValidator<UpdateIdioma>
+        public class ValidaModulo : AbstractValidator<UpdateModulo>
         {
             public ValidaModulo()
             {
-                RuleFor(x => x.Nombre)
-                    .NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío")
+                RuleFor(x => x.Nombre)               
                     .MaximumLength(60).WithMessage("El nombre no puede exceder los 60 caracteres");
 
                 RuleFor(x => x.Sigla)
-                    .NotEmpty().WithMessage("Ingrese la sigla, no se puede enviar un campo vacío")
                     .MaximumLength(15).WithMessage("La sigla no puede exceder los 15 caracteres");
             }
         }
@@ -69,7 +67,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             }
             else
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor de Modulo no es válido" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El valor estado de Modulo no es válido" });
             }
 
             await _context.SaveChangesAsync(cancellationToken);
