@@ -8,6 +8,5 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public Guid IdPersona { get; set; }
         public string? Cv { get; set; }
         public string NombreCompleto { get; set; } 
-        public string Usuarioid { get; set; }
     }
 }

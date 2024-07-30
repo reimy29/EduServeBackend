@@ -20,6 +20,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
 
         public async Task<List<ModuloDTO>> Handle(GetAllModulosByIdiomaId request, CancellationToken cancellationToken)
         {
+            Console.WriteLine("idioma: ", request.IdIdioma);
             var modulos = await _context.Modulo
                 .Where(m => m.IdIdioma == request.IdIdioma && m.Habilitado == true) // Filtra por Idioma y módulos habilitados
                 .ToListAsync(cancellationToken);

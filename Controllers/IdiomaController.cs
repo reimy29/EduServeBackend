@@ -22,12 +22,14 @@ namespace EduServer_Plataform.Controllers
         {         
             return await Mediator.Send(data, token);
         }
+
         [Authorize(Roles = "ADM,SECT")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<IdiomaDTO>>> GetAllIdioma()
         {       
             return await Mediator.Send(new GetAllIdiomas());
         }
+
         [Authorize(Roles = "ADM,SECT")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
@@ -35,6 +37,7 @@ namespace EduServer_Plataform.Controllers
         {          
             return await Mediator.Send(new GetIdiomaId { IdIdioma = id }, cancellationToken);
         }
+
         [Authorize(Roles = "ADM,SECT")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
@@ -43,6 +46,7 @@ namespace EduServer_Plataform.Controllers
             data.IdIdioma = id;
             return await Mediator.Send(data, cancellationToken);
         }
+
         [Authorize(Roles = "ADM,SECT")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
@@ -50,6 +54,14 @@ namespace EduServer_Plataform.Controllers
         {   
             //devuelve noContent con codigo 204
             return await Mediator.Send(new DeleteIdioma { IdIdioma = id }, cancellationToken);
+        }
+
+        [Authorize(Roles = "ADM,SECT")]
+        [HttpGet("idnivel/{idNivel}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
+        public async Task<ActionResult<IEnumerable<IdiomaDTO>>> GetAllIdiomasByIdnivel(Guid idNivel, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllIdiomasByIdNivel { IdNivel = idNivel }, cancellationToken);
         }
     }
 }

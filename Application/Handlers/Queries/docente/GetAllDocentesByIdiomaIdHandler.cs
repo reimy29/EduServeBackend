@@ -22,13 +22,20 @@ namespace EduServer_Plataform.Application.Handlers.Queries.docente
         {
             var docentes = await _context.DocenteIdioma
                 .Where(di => di.IdIdioma == request.IdIdioma
-                             && di.Habilitado == true // Filtra por DocenteIdioma habilitado
-                             && di.IdDocenteNavigation.Habilitado == true) // Filtra por Docente habilitado
-                .Include(di => di.IdDocenteNavigation) // Incluye la propiedad de navegación Docente
-                .Select(di => di.IdDocenteNavigation)
+                             && di.Habilitado
+                             && di.IdDocenteNavigation.Habilitado)
+                .Include(di => di.IdDocenteNavigation)
+                .ThenInclude(d => d.IdPersonaNavigation)
+                .Select(di => new DocenteDTO
+                {
+                    IdDocente = di.IdDocenteNavigation.IdDocente,
+                    IdPersona = di.IdDocenteNavigation.IdPersona,
+                    Cv = di.IdDocenteNavigation.Cv,
+                    NombreCompleto = di.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
+                })
                 .ToListAsync(cancellationToken);
 
-            return _mapper.Map<List<DocenteDTO>>(docentes);
+            return docentes;
         }
     }
 }
