@@ -3,12 +3,10 @@ using EduServer_Plataform.Application.Services.Queries.Idioma;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading;
-using System.Collections.Generic;
-using Microsoft.AspNet.Identity;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
-using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Models;
+using System.Threading;
+
 namespace EduServer_Plataform.Controllers
 {
     [Route("idioma")]
@@ -62,6 +60,18 @@ namespace EduServer_Plataform.Controllers
         public async Task<ActionResult<IEnumerable<IdiomaDTO>>> GetAllIdiomasByIdnivel(Guid idNivel, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllIdiomasByIdNivel { IdNivel = idNivel }, cancellationToken);
+        }
+
+        [HttpGet("idiomas/{idDocente}")]
+        public async Task<ActionResult<List<IdiomaDTO>>> GetIdiomasByDocente(Guid idDocente, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllIdiomasByDocenteId { IdDocente = idDocente }, cancellationToken);
+        }
+
+        [HttpGet("estudiantes/{idEstudiante}")]
+        public async Task<ActionResult<List<IdiomaDTO>>> GetIdiomasByEstudiante(Guid idEstudiante, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllIdiomasByEstudianteId { IdEstudiante = idEstudiante }, cancellationToken);
         }
     }
 }
