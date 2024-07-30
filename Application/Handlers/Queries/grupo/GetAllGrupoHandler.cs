@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                     .ThenInclude(d => d.IdPersonaNavigation)
                 .Include(g => g.IdModuloNavigation)
                 .Include(g => g.IdModalidadNavigation)
-                .Include(g => g.IdTurnoNavigation)  // Agregado para incluir Turno
+                .Include(g => g.IdTurnoNavigation) 
                 .ToListAsync(cancellationToken);
 
             var listaGrupos = new List<GrupoDTO>();
@@ -49,7 +49,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                         IdPersona = persona.IdPersona,
                         Cv = docente.Cv,
                         NombreCompleto = persona.NombreCompleto,
-                        Usuarioid = persona.Usuarioid
                     };
 
                     grupoDTO.Docente = docenteDTO;

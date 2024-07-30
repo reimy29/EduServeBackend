@@ -58,9 +58,9 @@ namespace EduServer_Plataform.Controllers
 
         [HttpGet("ididioma/{idIdioma}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Docente>))]
-        public async Task<ActionResult<List<DocenteDTO>>> GetDocentesByIdioma(Guid id, CancellationToken cancellationToken)
+        public async Task<ActionResult<List<DocenteDTO>>> GetDocentesByIdioma(Guid idIdioma, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(new GetAllDocentesByIdiomaId { IdIdioma = id }, cancellationToken);
+            return await Mediator.Send(new GetAllDocentesByIdiomaId { IdIdioma = idIdioma }, cancellationToken);
         }
     }
 }
