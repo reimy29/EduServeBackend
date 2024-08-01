@@ -24,13 +24,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.horariogrupo
         public class ValidaHorarioGrupo : AbstractValidator<CreateHorarioGrupo>
         {
             public ValidaHorarioGrupo()
-            {
-                RuleFor(x => x.NroAula)
-                   .NotEmpty().WithMessage("Ingrese el numero de aula, no se puede enviar un campo vacío");
-                   
-
+            {          
                 RuleFor(x => x.IdHorario)
-                    .NotEmpty().WithMessage("Ingrese el horario, no se puede enviar un campo vacío");
+                    .NotEmpty().WithMessage("Ingrese el Horario, no se puede enviar un campo vacío");
 
                 RuleFor(x => x.IdGrupo)
                     .NotEmpty().WithMessage("Ingrese el grupo, no se puede enviar un campo vacío");
@@ -43,10 +39,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.horariogrupo
         }
         public async Task<HorarioGrupoDTO> Handle(CreateHorarioGrupo request, CancellationToken cancellationToken)
         {
-            if (await NroAulaExiste(request.NroAula, cancellationToken))
+            /*if (await NroAulaExiste(request.NroAula, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El numero de aula ya existe" });
-            }
+            }*/
 
             var horariogrupoData = new HorarioGrupoDTO
             {
