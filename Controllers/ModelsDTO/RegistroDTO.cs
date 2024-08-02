@@ -11,5 +11,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public float? TotalPrecio { get; set; }
         public Guid IdGrupo { get; set; }
         public Guid IdEstudiante { get; set; }
+        public GrupoDTO Grupo { get; set; }
+        public EstudianteDTO Estudiante { get; set; }
     }
 }

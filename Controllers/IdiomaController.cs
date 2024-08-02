@@ -62,13 +62,13 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetAllIdiomasByIdNivel { IdNivel = idNivel }, cancellationToken);
         }
 
-        [HttpGet("idiomas/{idDocente}")]
+        [HttpGet("iddocente/{idDocente}")]
         public async Task<ActionResult<List<IdiomaDTO>>> GetIdiomasByDocente(Guid idDocente, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllIdiomasByDocenteId { IdDocente = idDocente }, cancellationToken);
         }
 
-        [HttpGet("estudiantes/{idEstudiante}")]
+        [HttpGet("idestudiante/{idEstudiante}")]
         public async Task<ActionResult<List<IdiomaDTO>>> GetIdiomasByEstudiante(Guid idEstudiante, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllIdiomasByEstudianteId { IdEstudiante = idEstudiante }, cancellationToken);

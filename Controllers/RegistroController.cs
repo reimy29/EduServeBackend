@@ -83,5 +83,11 @@ namespace EduServer_Plataform.Controllers
 
             return Ok(registros);
         }
+
+        [HttpGet("iddocente/{idDocente}")]
+        public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByDocente(Guid idDocente, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllRegistrosByDocente { IdDocente = idDocente }, cancellationToken);
+        }
     }
 }
