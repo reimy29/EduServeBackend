@@ -32,6 +32,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                 .Include(g => g.IdTurnoNavigation)
                 .Include(g => g.HorarioGrupo)
                     .ThenInclude(hg => hg.IdHorarioNavigation)
+                        .ThenInclude(h => h.IdDiaNavigation)
                 .ToListAsync(cancellationToken);
 
             var listaGrupos = new List<GrupoDTO>();
@@ -80,6 +81,12 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                         if (horarioGrupo.IdHorarioNavigation != null)
                         {
                             var horarioDTO = _mapper.Map<HorarioDTO>(horarioGrupo.IdHorarioNavigation);
+
+                            if (horarioGrupo.IdHorarioNavigation.IdDiaNavigation != null)
+                            {
+                                horarioDTO.Dia = _mapper.Map<DiaDTO>(horarioGrupo.IdHorarioNavigation.IdDiaNavigation);
+                            }
+
                             grupoDTO.Horarios.Add(horarioDTO);
                         }
                     }
@@ -87,7 +94,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
 
                 listaGrupos.Add(grupoDTO);
             }
-
             return listaGrupos;
         }
     }
