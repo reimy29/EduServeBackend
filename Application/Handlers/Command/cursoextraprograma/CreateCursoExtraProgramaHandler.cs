@@ -2,19 +2,22 @@
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.CursoExtraPrograma;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.cursoextraprograma
 {
-    public class CreateCursoExtraProgramaHandler : IRequestHandler<CreateCursoExtraPrograma, Guid>
+    public class CreateCursoExtraProgramaHandler : IRequestHandler<CreateCursoExtraPrograma, CursoExtraProgramaDTO>
     {
         private readonly ICursoExtraPrograma _cursoextraprogramarepository;
+        private readonly eduserverContext _context;
 
-        public CreateCursoExtraProgramaHandler(ICursoExtraPrograma cursoextraprogramarepository)
+        public CreateCursoExtraProgramaHandler(ICursoExtraPrograma cursoextraprogramarepository, eduserverContext context)
         {
             _cursoextraprogramarepository = cursoextraprogramarepository;
+            _context = context;
         }
         public class ValidaCursoExtraPrograma : AbstractValidator<CreateCursoExtraPrograma>
         {
@@ -24,22 +27,22 @@ namespace EduServer_Plataform.Application.Handlers.Command.cursoextraprograma
                 RuleFor(x => x.IdPrograma).NotEmpty().WithMessage("Ingrese el programa, no se puede enviar un campo vacio");
             }
         }
-        public async Task<Guid> Handle(CreateCursoExtraPrograma request, CancellationToken cancellationToken)
+        public async Task<CursoExtraProgramaDTO> Handle(CreateCursoExtraPrograma request, CancellationToken cancellationToken)
         {
 
-            var cursoextraprograma = new CursoExtraProgramaDTO
+            var cursoextraprogramaData = new CursoExtraProgramaDTO
             {
                 IdCursoExtra = request.IdCursoExtra,
                 IdPrograma = request.IdPrograma
             };
 
-            var resultado = await _cursoextraprogramarepository.RegisterCursoExtraPrograma(cursoextraprograma, cancellationToken);
+            var nuevoCursoExtraPrograma = await _cursoextraprogramarepository.RegisterCursoExtraPrograma(cursoextraprogramaData, cancellationToken);
 
-            if (resultado != Guid.Empty)
+            if (nuevoCursoExtraPrograma == null)
             {
-                return resultado;
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de los curso extras programas, verifique que los datos enviados sean validos" });
             }
-            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de los curso extras programas, verifique que los datos enviados sean validos" });
+            return nuevoCursoExtraPrograma;
         }
     }
 }

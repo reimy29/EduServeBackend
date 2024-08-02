@@ -1,4 +1,7 @@
 ﻿using EduServer_Plataform.Application.Services.Command.CursoExtra;
+using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,19 +14,22 @@ namespace EduServer_Plataform.Controllers
     public class CursoExtraController : CustomControllerBase
     {
         [HttpPost()]
-        public async Task<ActionResult<Guid>> CreateCursoExtra(CreateCursoExtra data, CancellationToken token)
+        public async Task<ActionResult<CursoExtraDTO>> CreateCursoExtra(CreateCursoExtra data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
 
-        [HttpPut()]
-        public async Task<ActionResult<int>> UpdateCursoExtra(UpdateCursoExtra data, CancellationToken token)
+        [HttpPut("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<CursoExtra>))]
+        public async Task<ActionResult<CursoExtraDTO>> UpdateCursoExtra(Guid id, UpdateCursoExtra data, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(data, token);
+            data.IdCursoExtra = id;
+            return await Mediator.Send(data, cancellationToken);
         }
 
         [HttpDelete("{id}")]
-        public async Task<ActionResult<int>> DeleteCursoExtra(Guid id, CancellationToken token)
+        [ServiceFilter(typeof(ValidarExisteEntidadById<CursoExtra>))]
+        public async Task<IActionResult> DeleteCursoExtra(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteCursoExtra { IdCursoExtra = id }, token);
         }

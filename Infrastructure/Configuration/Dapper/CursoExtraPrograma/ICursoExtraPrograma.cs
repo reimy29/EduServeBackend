@@ -8,7 +8,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.CursoExtraProg
 
         Task<CursoExtraProgramaDTO> ObtenerCursoExtraProgramaId(Guid id);
 
-        Task<Guid> RegisterCursoExtraPrograma(CursoExtraProgramaDTO data, CancellationToken cancellationtoken);
+        Task<CursoExtraProgramaDTO> RegisterCursoExtraPrograma(CursoExtraProgramaDTO data, CancellationToken cancellationtoken);
 
         Task<long> UpdateCursoExtraPrograma(CursoExtraProgramaDTO param);
 

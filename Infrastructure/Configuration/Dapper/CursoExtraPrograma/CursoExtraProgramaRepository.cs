@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -9,10 +10,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.CursoExtraProg
     public class CursoExtraProgramaRepository : ICursoExtraPrograma
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public CursoExtraProgramaRepository(IFactoryConnection factoryConnection)
+        public CursoExtraProgramaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteCursoExtraPrograma(long id)
@@ -66,21 +69,25 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.CursoExtraProg
 
             return cursoextraprogramaList;
         }
-        public async Task<Guid> RegisterCursoExtraPrograma(CursoExtraProgramaDTO param, CancellationToken cancellationToken)
+        public async Task<CursoExtraProgramaDTO> RegisterCursoExtraPrograma(CursoExtraProgramaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_cursoextraprograma";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<Guid>(new CommandDefinition(storeProcedure, new
+                var cursoextraprogramaCreado = await connection.QueryFirstOrDefaultAsync<CursoExtraProgramaDTO>(new CommandDefinition(storeProcedure, new
                 {
                     idCursoExtra = param.IdCursoExtra,
-                    idPrograma = param.IdPrograma
+                    idPrograma = param.IdPrograma,
+                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
+                    actualizadoPor = userNameSesion,
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
                 _factoryConnection.CloseConnection();
-                return resultado;
+                return cursoextraprogramaCreado;
             }
             catch (Exception e)
             {

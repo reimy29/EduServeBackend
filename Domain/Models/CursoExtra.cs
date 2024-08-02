@@ -1,6 +1,6 @@
 namespace EduServer_Plataform.Domain.Models
 {
-    public class CursoExtra: BaseEntity
+    public partial class CursoExtra : BaseEntity
     {
         public Guid IdCursoExtra { get; set; }
         public string Nombre { get; set; }
