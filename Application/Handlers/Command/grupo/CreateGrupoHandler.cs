@@ -35,13 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
         {
             return await _context.Grupo
                 .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
-        }
-
-        private async Task<bool> CuposExiste(int cupos, CancellationToken cancellationToken)
-        {
-            return await _context.Grupo
-                .AnyAsync(i => i.Cupos == cupos && i.Habilitado == true, cancellationToken);
-        }
+        }      
         private async Task<bool> CuentaZoomExiste(string cuentazoom, CancellationToken cancellationToken)
         {
             return await _context.Grupo
@@ -58,14 +52,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             if (await NombreExiste(request.Nombre, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
-            }
+            }         
 
-            if (await CuposExiste(request.Cupos, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El cupo ya existe" });
-            }
-
-            if (await CuentaZoomExiste(request.CuentaZoom, cancellationToken))
+         /*   if (await CuentaZoomExiste(request.CuentaZoom, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La cuenta de zoom ya existe" });
             }
@@ -73,7 +62,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             if (await ContrasenaZoomExiste(request.ContrasenaZoom, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La contraseña de zoom ya existe" });
-            }
+            }*/
 
             var grupo = new GrupoDTO
             {
