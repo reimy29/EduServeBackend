@@ -14,9 +14,7 @@ namespace EduServer_Plataform.Controllers
     public class InscripcionController : CustomControllerBase
     {
         [HttpPost()]
-        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Programa>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Estudiante>))]
-        [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<CursoExtra>))]
         public async Task<ActionResult<InscripcionDTO>> CreateInscripcion(CreateInscripcion data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
