@@ -23,7 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.eleccionidioma
         {
             public ValidaEleccionIdioma()
             {
-                RuleFor(x => x.IdInscripcion).NotEmpty().WithMessage("Ingrese el nombre del estudiante no se puede envia un campo vacio");
+                RuleFor(x => x.IdInscripcion).NotEmpty().WithMessage("Ingrese el IdInscripcion no se puede enviar un campo vacio");
                 RuleFor(x => x.IdIdioma).NotEmpty().WithMessage("Ingrese el idioma no se puede enviar un campo vacio");
                 RuleFor(x => x.IdModulo).NotEmpty().WithMessage("Ingrese el modulo no se puede enviar un campo vacio");
             }
