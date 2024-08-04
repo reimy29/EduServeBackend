@@ -1374,7 +1374,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("AnioAdmision")
-                        .IsRequired()
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 

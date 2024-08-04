@@ -17,13 +17,10 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             _factoryConnection = factoryConnection;
             _userSesion = userSesion;
         }
-
-
         public Task<long> DeletePersona(long id)
         {
             throw new NotImplementedException();
         }
-
         public async Task<PersonaDTO> ObtenerPersonaId(Guid id)
         {
             var storeProcedure = "proc_obtener_personaId";
@@ -49,7 +46,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             }
 
         }
-
         public async Task<IEnumerable<PersonaDTO>> ObtenerPersonas()
         {
             IEnumerable<PersonaDTO>? personaList = null;
@@ -73,7 +69,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
 
             return personaList;
         }
-
         public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_persona";
@@ -126,7 +121,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                     actualizadoPor = (string?)null,
 
                 }, transaction: transaction, commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
-
                 return resultado;
             }
             catch (Exception e)
