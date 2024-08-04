@@ -14,6 +14,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class DocenteIdiomaController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Docente>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Idioma>))]
@@ -21,7 +22,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<DocenteIdioma>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Docente>))]
@@ -31,7 +32,7 @@ namespace EduServer_Plataform.Controllers
             data.IdDocenteIdioma = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<DocenteIdioma>))]
         public async Task<IActionResult> DeleteDocenteIdioma(Guid id, CancellationToken token)

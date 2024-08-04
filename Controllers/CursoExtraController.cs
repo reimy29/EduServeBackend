@@ -13,12 +13,13 @@ namespace EduServer_Plataform.Controllers
 
     public class CursoExtraController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<CursoExtraDTO>> CreateCursoExtra(CreateCursoExtra data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<CursoExtra>))]
         public async Task<ActionResult<CursoExtraDTO>> UpdateCursoExtra(Guid id, UpdateCursoExtra data, CancellationToken cancellationToken)
@@ -26,7 +27,7 @@ namespace EduServer_Plataform.Controllers
             data.IdCursoExtra = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<CursoExtra>))]
         public async Task<IActionResult> DeleteCursoExtra(Guid id, CancellationToken token)

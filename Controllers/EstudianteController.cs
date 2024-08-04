@@ -18,14 +18,14 @@ namespace EduServer_Plataform.Controllers
     public class EstudianteController : CustomControllerBase
     {
 
-       [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost("pagination")]
         public async Task<ActionResult<PaginacionModel>> Paginacion(PaginacionEstudiante data)
         {
             return await Mediator.Send(data);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<OrganizacionSocial>))]
@@ -34,20 +34,20 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<EstudiantePersonaUserResponseDTO>>> GetAllEstudiante()
         {
             return await Mediator.Send(new GetAllEstudiantes());
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Estudiante>))]
         public async Task<ActionResult<EstudiantePersonaUserResponseDTO>> GetOneEstudiante(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetEstudianteId { IdEstudiante = id }, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Estudiante>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<OrganizacionSocial>))]
@@ -57,7 +57,7 @@ namespace EduServer_Plataform.Controllers
             data.IdEstudiante = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Estudiante>))]
         public async Task<IActionResult> DeleteEstudiante(Guid id, CancellationToken token)

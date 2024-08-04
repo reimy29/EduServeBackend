@@ -12,6 +12,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class CursoExtraProgramaController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<CursoExtra>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Programa>))]
@@ -19,7 +20,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<CursoExtraPrograma>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<CursoExtra>))]
@@ -29,7 +30,7 @@ namespace EduServer_Plataform.Controllers
             data.IdCursoExtraPrograma = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<CursoExtraPrograma>))]
         public async Task<IActionResult> DeleteCursoExtraPrograma(Guid id, CancellationToken token)

@@ -14,26 +14,26 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
         public class NivelController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<NivelDTO>> CreateNivel(CreateNivel data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<NivelDTO>>> GetAllNivel()
         {
             return await Mediator.Send(new GetAllNiveles());
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Nivel>))]
         public async Task<ActionResult<NivelDTO>> GetOneTurno(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetNivelId { IdNivel = id }, cancellationToken);
         }
-
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Nivel>))]
         public async Task<ActionResult<NivelDTO>> UpdateNivel(Guid id, UpdateNivel data, CancellationToken cancellationToken)
@@ -41,9 +41,7 @@ namespace EduServer_Plataform.Controllers
             data.IdNivel = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
-        
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Nivel>))]
         public async Task<IActionResult> DeleteNivel(Guid id, CancellationToken token)

@@ -12,13 +12,14 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class HorarioController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Dia>))]
         public async Task<ActionResult<HorarioDTO>> CreateHorario(CreateHorario data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Horario>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Dia>))]
@@ -27,21 +28,21 @@ namespace EduServer_Plataform.Controllers
             data.IdHorario = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Horario>))]
         public async Task<IActionResult> DeleteHorario(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteHorario { IdHorario = id }, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<List<HorarioDTO>>> GetAllHorario(CancellationToken token)
         {
             var horarios = await Mediator.Send(new GetAllHorario(), token);  // Utiliza la propiedad Mediator
             return Ok(horarios);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Horario>))]
         public async Task<ActionResult<HorarioDTO>> GetOneHorarioId(Guid id, CancellationToken cancellationToken)

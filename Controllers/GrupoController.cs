@@ -14,6 +14,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class GrupoController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Turno>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Docente>))]
@@ -23,7 +24,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Grupo>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Turno>))]
@@ -35,14 +36,14 @@ namespace EduServer_Plataform.Controllers
             data.IdGrupo = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Grupo>))]
         public async Task<IActionResult> DeleteGrupo(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteGrupo { IdGrupo = id }, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<List<GrupoDTO>>> GetAllGrupo(CancellationToken token)
         {
@@ -58,7 +59,7 @@ namespace EduServer_Plataform.Controllers
             // Devuelve una respuesta HTTP 200 OK con la lista de grupos
             return Ok(grupos);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Grupo>))]
         public async Task<ActionResult<GrupoDTO>> GetOneGrupoId(Guid id, CancellationToken cancellationToken)

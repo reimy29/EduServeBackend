@@ -14,12 +14,14 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class DepartamentoController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Pais>))]
         public async Task<ActionResult<DepartamentoDTO>> CreateDepartamento (CreateDepartamento data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Departamento>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Pais>))]
@@ -28,26 +30,28 @@ namespace EduServer_Plataform.Controllers
             data.IdDepartamento = id;
             return await Mediator.Send(data, cancellationToken);
         }
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Departamento>))]
         public async Task<IActionResult> DeleteDepartamento (Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteDepartamento { IdDepartamento = id }, token);
         }
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<List<DepartamentoDTO>>> GetAllDepartamento(CancellationToken token)
         {
             var departamentos = await Mediator.Send(new GetAllDepartamento(), token);  // Utiliza la propiedad Mediator
             return Ok(departamentos);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Departamento>))]
         public async Task<ActionResult<DepartamentoDTO>> GetOneDepartamentoId(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetDepartamentoId { IdDepartamento = id }, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("idpais/{idPais}")]
         //[ServiceFilter(typeof(ValidarExisteEntidadById<Departamento>))]
         public async Task<ActionResult<List<DepartamentoDTO>>> GetAllDepartamentoIdPais(Guid idpais, CancellationToken cancellationToken)
