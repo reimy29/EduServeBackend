@@ -1,6 +1,4 @@
-﻿using EduServer_Plataform.Application.Handlers.Queries.modulo;
-using EduServer_Plataform.Application.Services.Command.Persona;
-using EduServer_Plataform.Application.Services.Queries.Modulo;
+﻿using EduServer_Plataform.Application.Services.Command.Persona;
 using EduServer_Plataform.Application.Services.Queries.Persona;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
@@ -15,7 +13,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class PersonaController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Provincia>))]
@@ -23,22 +21,20 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<PersonaDTO>>> GetAllPersona()
         {
             return await Mediator.Send(new GetAllPersona());
         }
-
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Persona>))]
         public async Task<ActionResult<PersonaDTO>> GetOnePersona(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetPersonaId { IdPersona = id }, cancellationToken);
         }
-
-        //[Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Persona>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
@@ -48,9 +44,7 @@ namespace EduServer_Plataform.Controllers
             data.IdPersona = id;
             return await Mediator.Send(data, token);
         }
-
-
-       // [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Persona>))]
         public async Task<IActionResult> DeletePersona(Guid id, CancellationToken token)

@@ -13,13 +13,14 @@ namespace EduServer_Plataform.Controllers
 
     public class InscripcionController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Estudiante>))]
         public async Task<ActionResult<InscripcionDTO>> CreateInscripcion(CreateInscripcion data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Inscripcion>))]
         public async Task<ActionResult<InscripcionDTO>> UpdateInscripcion(Guid id, UpdateInscripcion data, CancellationToken cancellationToken)
@@ -27,7 +28,7 @@ namespace EduServer_Plataform.Controllers
             data.IdInscripcion = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteInscripcion(Guid id, CancellationToken token)
         {

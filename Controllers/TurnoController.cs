@@ -15,26 +15,26 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class TurnoController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<TurnoDTO>> CreateTurno(CreateTurno data, CancellationToken token)
         {
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<TurnoDTO>>> GetAllTurno()
         {
             return await Mediator.Send(new GetAllTurnos());
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Turno>))]
         public async Task<ActionResult<TurnoDTO>> GetOneTurno(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetTurnoId { IdTurno = id }, cancellationToken);
         }
-
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Turno>))]
         public async Task<ActionResult<TurnoDTO>> UpdateTurno(Guid id, UpdateTurno data, CancellationToken cancellationToken)
@@ -42,7 +42,7 @@ namespace EduServer_Plataform.Controllers
             data.IdTurno = id;
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Turno>))]
         public async Task<IActionResult> DeleteTurno(Guid id, CancellationToken token)

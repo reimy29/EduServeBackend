@@ -3,6 +3,7 @@ using EduServer_Plataform.Application.Services.Queries.Unidad;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,6 +13,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class UnidadController : CustomControllerBase
     {
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Modulo>))]
         public async Task<ActionResult<UnidadDTO>> CreateUnidad([FromForm] CreateUnidad data, [FromForm] IFormFile? file, CancellationToken token)
@@ -28,7 +30,7 @@ namespace EduServer_Plataform.Controllers
 
             return await Mediator.Send(data, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Unidad>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Modulo>))]
@@ -47,28 +49,28 @@ namespace EduServer_Plataform.Controllers
 
             return await Mediator.Send(data, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Unidad>))]
         public async Task<IActionResult> DeleteUnidad(Guid id, CancellationToken token)
         {
             return await Mediator.Send(new DeleteUnidad { IdUnidad = id }, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<List<UnidadDTO>>> GetAllUnidad(CancellationToken token)
         {
             var unidades = await Mediator.Send(new GetAllUnidad(), token);
             return Ok(unidades);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Unidad>))]
         public async Task<ActionResult<UnidadDTO>> GetOneUnidadId(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetUnidadId { IdUnidad = id }, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         // Método para descargar archivos
         [HttpGet("download/{id}")]
         public async Task<IActionResult> DownloadFile(Guid id, CancellationToken token)

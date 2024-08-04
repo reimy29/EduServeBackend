@@ -14,21 +14,21 @@ namespace EduServer_Plataform.Controllers
 
     public class IdiomaController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<IdiomaDTO>> CreateIdioma(CreateIdioma data, CancellationToken token)
         {         
             return await Mediator.Send(data, token);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<IdiomaDTO>>> GetAllIdioma()
         {       
             return await Mediator.Send(new GetAllIdiomas());
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
         public async Task<ActionResult<IdiomaDTO>> GetOneIdioma(Guid id, CancellationToken cancellationToken)
@@ -36,7 +36,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetIdiomaId { IdIdioma = id }, cancellationToken);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
         public async Task<ActionResult<IdiomaDTO>> UpdateIdioma(Guid id, UpdateIdioma data, CancellationToken cancellationToken)
@@ -45,7 +45,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data, cancellationToken);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
         public async Task<IActionResult> DeleteIdioma(Guid id, CancellationToken cancellationToken)
@@ -54,20 +54,20 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new DeleteIdioma { IdIdioma = id }, cancellationToken);
         }
 
-        [Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("idnivel/{idNivel}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
         public async Task<ActionResult<IEnumerable<IdiomaDTO>>> GetAllIdiomasByIdnivel(Guid idNivel, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllIdiomasByIdNivel { IdNivel = idNivel }, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("iddocente/{idDocente}")]
         public async Task<ActionResult<List<IdiomaDTO>>> GetIdiomasByDocente(Guid idDocente, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllIdiomasByDocenteId { IdDocente = idDocente }, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("idestudiante/{idEstudiante}")]
         public async Task<ActionResult<List<IdiomaDTO>>> GetIdiomasByEstudiante(Guid idEstudiante, CancellationToken cancellationToken)
         {

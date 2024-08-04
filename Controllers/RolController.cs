@@ -11,35 +11,35 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class RolController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM")]
+        [Authorize(Roles = "SADM")]
         [HttpPost]
         public async Task<ActionResult<Unit>> RegisterRol(NuevoRol.Crear parametro)
         {
             return await Mediator.Send(parametro);
         }
 
-        //[Authorize(Roles = "ADM")]
+        [Authorize(Roles = "SADM")]
         [HttpDelete]
         public async Task<ActionResult<Unit>> DeletedRol(EliminarRol.Eliminar parametro)
         {
             return await Mediator.Send(parametro);
         }
 
-        //[Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM,SADM")]
         [HttpGet("List")]
         public async Task<ActionResult<List<IdentityRole>>> ListRol()
         {
             return await Mediator.Send(new ListadoRol.lista());
         }
 
-        //[Authorize(Roles = "ADM,SECT")]
+        [Authorize(Roles = "ADM,SADM")]
         [HttpPost("AddRolUser")]
         public async Task<ActionResult<Unit>> AddRolUser(UsuarioRol.AddROl parametro)
         {
             return await Mediator.Send(parametro);
         }
 
-        //[Authorize(Roles = "ADM")]
+        [Authorize(Roles = "SADM")]
         [HttpPost("DeleteRolUser")]
         public async Task<ActionResult<Unit>> DeleteRolUser(UsuarioRolEliminar.DeleteRolUser parametro)
         {
@@ -47,7 +47,7 @@ namespace EduServer_Plataform.Controllers
         }
 
 
-        [Authorize(Roles = "ADM")]
+        [Authorize(Roles = "SADM")]
         [HttpGet("ListRolUser/{username}")]
         public async Task<ActionResult<List<string>>> ListUserRol(string username)
         {
