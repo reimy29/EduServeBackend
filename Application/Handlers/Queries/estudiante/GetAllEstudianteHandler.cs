@@ -32,6 +32,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                .Include(e => e.IdTipoAdmisionNavigation)
                .Include(e => e.IdOrganizacionSocialNavigation)
                .Where(e => e.Habilitado == true)
+               .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                .ToListAsync(cancellationToken);
 
             var listaEstudiantes = new List<EstudiantePersonaUserResponseDTO>();
