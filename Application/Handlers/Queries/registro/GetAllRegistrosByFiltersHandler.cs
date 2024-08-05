@@ -4,6 +4,7 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
+using EduServer_Plataform.Domain.Models;
 
 namespace EduServer_Plataform.Application.Handlers.Queries.registro
 {
@@ -34,7 +35,9 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                              && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
-                             && r.IdEstudianteNavigation.Habilitado == true)
+                             && r.IdEstudianteNavigation.Habilitado == true
+                             && r.Estado == RegistroEstado.Progreso) // Filtrar por estado en progreso
+                .OrderByDescending(r => r.FechaRegistro) // Ordenar por FechaRegistro descendente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<RegistroDTO>>(registros);
