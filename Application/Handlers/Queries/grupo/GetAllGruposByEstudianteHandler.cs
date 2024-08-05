@@ -22,13 +22,11 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
         {
             var grupos = await _context.Inscripcion
                 .Where(i => i.IdEstudiante == request.IdEstudiante)
-                .SelectMany(i => i.EleccionIdioma)
-                .Where(ei => ei.IdIdioma == request.IdIdioma)
-                .Include(ei => ei.IdModuloNavigation)
-                    .ThenInclude(m => m.Grupo)
-                .SelectMany(ei => ei.IdModuloNavigation.Grupo)
-                .Distinct()
-                .OrderByDescending(e => e.CreadoEn) // Orden descendente
+                .SelectMany(i => i.EleccionIdioma) // Obtener elecciones de idioma
+                .Where(ei => ei.IdIdioma == request.IdIdioma) // Filtrar por ID de idioma
+                .SelectMany(ei => ei.IdModuloNavigation.Grupo) // Obtener grupos asociados al módulo
+                .Distinct() // Eliminar duplicados
+                .OrderByDescending(g => g.CreadoEn) // Ordenar por fecha de creación descendente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<GrupoDTO>>(grupos);
