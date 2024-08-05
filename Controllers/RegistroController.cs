@@ -58,13 +58,18 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetRegistroId { IdRegistro = id }, cancellationToken);
         }
         [Authorize(Roles = "ADM, SADM, EST, DOC")]
-        [HttpGet("idgrupo/{idGrupo}ididioma/{idIdioma}idmodulo/{idModulo}iddocente/{idDocente}")]
+        /*[HttpGet("idgrupo/{idGrupo}ididioma/{idIdioma}idmodulo/{idModulo}iddocente/{idDocente}")]
         public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByFilters(Guid idGrupo, Guid idIdioma, Guid idModulo, Guid idDocente, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllRegistrosByFilters { IdGrupo = idGrupo, IdIdioma = idIdioma, IdModulo = idModulo, IdDocente = idDocente }, cancellationToken);
-        }    
+        }*/
+        [HttpGet("idestudiante/{idEstudiante}/ididioma/{idIdioma}/estado/{estado}")]
+        public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByFilters(Guid idEstudiante, Guid idIdioma, RegistroEstado estado, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllRegistrosByEstudiante { IdEstudiante = idEstudiante, IdIdioma = idIdioma, Estado = estado}, cancellationToken);
+        }
         [Authorize(Roles = "ADM, SADM, EST, DOC")]
-        [HttpGet("iddocente/{idDocente}")]
+        [HttpGet("iddocente/{idDocente}/ididioma/{idIdioma}/estado/{estado}")]
         public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByDocente(Guid idDocente, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllRegistrosByDocente { IdDocente = idDocente }, cancellationToken);

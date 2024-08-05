@@ -23,18 +23,18 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
             var registros = await _context.Registro
                 .Include(r => r.IdGrupoNavigation)
                     .ThenInclude(g => g.IdModuloNavigation)
-                        .ThenInclude(m => m.IdIdiomaNavigation)
                 .Include(r => r.IdGrupoNavigation)
                     .ThenInclude(g => g.IdDocenteNavigation)
-                        .ThenInclude(d => d.IdPersonaNavigation)
                 .Include(r => r.IdEstudianteNavigation)
-                .Where(r => r.IdGrupoNavigation.IdDocente == request.IdDocente
-                            && r.IdGrupoNavigation.Habilitado == true
-                            && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
-                            && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
-                            && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
-                            && r.IdEstudianteNavigation.Habilitado == true)
-                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
+                .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
+                             && r.IdGrupoNavigation.IdDocente == request.IdDocente
+                             && r.Estado == request.Estado // Utiliza el nuevo parámetro
+                             && r.IdGrupoNavigation.Habilitado == true
+                             && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
+                             && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
+                             && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
+                             && r.IdEstudianteNavigation.Habilitado == true)
+                .OrderByDescending(e => e.CreadoEn) // Orden descendente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<RegistroDTO>>(registros);
