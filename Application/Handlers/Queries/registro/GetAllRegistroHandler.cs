@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Application.Services.Queries.Idioma;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
         {
             var getRegistros = await _context.Registro
                                 .Where(i => i.Habilitado == true)
+                                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                                 .ToListAsync(cancellationToken);
             var registros = _mapper.Map<List<RegistroDTO>>(getRegistros);
             return registros;

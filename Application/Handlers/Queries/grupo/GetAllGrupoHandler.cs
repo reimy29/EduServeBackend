@@ -33,6 +33,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                 .Include(g => g.HorarioGrupo)
                     .ThenInclude(hg => hg.IdHorarioNavigation)
                         .ThenInclude(h => h.IdDiaNavigation)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             var listaGrupos = new List<GrupoDTO>();

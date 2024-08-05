@@ -22,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.provincia
         {
             var provincias = await _context.Provincia
                 .Where(p => p.IdDepartamento == request.IdDepartamento)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<ProvinciaDTO>>(provincias);

@@ -26,6 +26,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.docente
                              && di.IdDocenteNavigation.Habilitado)
                 .Include(di => di.IdDocenteNavigation)
                 .ThenInclude(d => d.IdPersonaNavigation)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .Select(di => new DocenteDTO
                 {
                     IdDocente = di.IdDocenteNavigation.IdDocente,

@@ -22,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.programaidioma
         {
             var getprogramaidiomas = await _context.ProgramaIdioma
                                 .Where(i => i.Habilitado == true)
+                                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                                 .ToListAsync(cancellationToken);
             var programaidiomas = _mapper.Map<List<ProgramaIdiomaDTO>>(getprogramaidiomas);
             return programaidiomas;

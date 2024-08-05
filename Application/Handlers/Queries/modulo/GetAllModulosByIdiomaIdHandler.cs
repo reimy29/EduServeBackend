@@ -23,6 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
             Console.WriteLine("idioma: ", request.IdIdioma);
             var modulos = await _context.Modulo
                 .Where(m => m.IdIdioma == request.IdIdioma && m.Habilitado == true) // Filtra por Idioma y módulos habilitados
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<ModuloDTO>>(modulos);

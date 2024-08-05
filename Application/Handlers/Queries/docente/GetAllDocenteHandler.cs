@@ -31,6 +31,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.docente
                .Include(e => e.IdPersonaNavigation)
                    .ThenInclude(p => p.IdProvinciaNavigation)              
                .Where(e => e.Habilitado == true)
+               .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                .ToListAsync(cancellationToken);
 
             var listaDocentes = new List<DocentePersonaUserResponseDTO>();

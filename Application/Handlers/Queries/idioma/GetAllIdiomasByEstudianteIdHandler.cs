@@ -24,6 +24,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.idioma
                 .Where(ei => ei.IdInscripcionNavigation.IdEstudiante == request.IdEstudiante)
                 .Include(ei => ei.IdIdiomaNavigation) // Incluir la propiedad de navegación Idioma
                 .Select(ei => ei.IdIdiomaNavigation)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<IdiomaDTO>>(idiomas);

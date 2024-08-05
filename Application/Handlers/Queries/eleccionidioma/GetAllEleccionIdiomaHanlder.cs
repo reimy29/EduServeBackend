@@ -22,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.eleccionidioma
         {
             var geteleccionidiomas = await _context.EleccionIdioma
                                 .Where(i => i.Habilitado == true)
+                                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                                 .ToListAsync(cancellationToken);
             var eleccionidiomas = _mapper.Map<List<EleccionIdiomaDTO>>(geteleccionidiomas);
             return eleccionidiomas;

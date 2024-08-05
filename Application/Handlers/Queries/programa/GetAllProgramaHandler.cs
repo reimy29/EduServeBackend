@@ -22,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.programa
         {
             var getprogramas = await _context.Programa
                                 .Where(i => i.Habilitado == true)
+                                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                                 .ToListAsync(cancellationToken);
             var programas = _mapper.Map<List<ProgramaDTO>>(getprogramas);
             return programas;

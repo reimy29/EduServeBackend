@@ -22,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.departamento
         {
             var departamentos = await _context.Departamento
                 .Where(d => d.IdPais == request.IdPais)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<DepartamentoDTO>>(departamentos);

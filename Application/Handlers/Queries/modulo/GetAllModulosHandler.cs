@@ -22,6 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
         {
             var getModulos = await _context.Modulo
                                 .Where(i => i.Habilitado == true)
+                                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                                 .ToListAsync(cancellationToken);
             var modulos = _mapper.Map<List<ModuloDTO>>(getModulos);
             return modulos;

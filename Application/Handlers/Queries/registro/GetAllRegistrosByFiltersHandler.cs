@@ -37,7 +37,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                              && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
                              && r.IdEstudianteNavigation.Habilitado == true
                              && r.Estado == RegistroEstado.Progreso) // Filtrar por estado en progreso
-                .OrderByDescending(r => r.FechaRegistro) // Ordenar por FechaRegistro descendente
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<RegistroDTO>>(registros);

@@ -23,6 +23,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.idioma
             var modulos = await _context.Modulo
                 .Where(m => m.IdNivel == request.IdNivel && m.IdIdiomaNavigation.Habilitado == true)
                 .Include(m => m.IdIdiomaNavigation)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             var getIdiomas = modulos.Select(m => m.IdIdiomaNavigation).Distinct().ToList();

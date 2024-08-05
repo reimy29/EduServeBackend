@@ -26,6 +26,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.programa
                              && pi.IdProgramaNavigation.Habilitado == true) // Filtra por Programa habilitado
                 .Include(pi => pi.IdProgramaNavigation) // Include the Programa navigation property
                 .Select(pi => pi.IdProgramaNavigation)
+                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                 .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<ProgramaDTO>>(programas);
