@@ -20,11 +20,5 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public ModuloDTO? Modulo { get; set; }
         public ModalidadDTO? Modalidad { get; set; }
         public List<HorarioDTO> Horarios { get; set; }
-
-        // Agregar las propiedades de navegación
-        public ModuloDTO IdModuloNavigation { get; set; }
-        public DocenteDTO IdDocenteNavigation { get; set; }
-        public TurnoDTO IdTurnoNavigation { get; set; }
-        public ModalidadDTO IdModalidadNavigation { get; set; }
     }
 }
