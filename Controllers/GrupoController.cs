@@ -2,6 +2,8 @@
 using EduServer_Plataform.Application.Services.Queries.Grupo;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -67,10 +69,10 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetGrupoId { IdGrupo = id }, cancellationToken);
         }
 
-        [HttpGet("idestudiante/{idEstudiante}/ididioma/{idIdioma}")]
-        public async Task<ActionResult<List<GrupoDTO>>> GetAllGruposByEstudiante(Guid idEstudiante, Guid idIdioma, CancellationToken cancellationToken)
+        [HttpGet("idnivel/{idNivel}/idmodulo/{idModulo}/ididioma/{idIdioma}")]
+        public async Task<ActionResult<List<GrupoDTO>>> GetAllGruposByEstudiante(Guid idNivel, Guid idModulo, Guid idIdioma, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(new GetAllGruposByEstudiante { IdEstudiante = idEstudiante, IdIdioma = idIdioma }, cancellationToken);
+            return await Mediator.Send(new GetAllGruposByNivelModuloIdioma { IdNivel = idNivel, IdModulo = idModulo, IdIdioma = idIdioma }, cancellationToken);
         }
     }
 }
