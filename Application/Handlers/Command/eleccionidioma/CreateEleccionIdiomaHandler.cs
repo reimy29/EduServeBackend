@@ -41,7 +41,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.eleccionidioma
 
             if (nuevoEleccionIdioma == null)
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de la eleccion idioma, verifique que los datos enviados sean validos" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos de eleccion idioma, verifique que los datos enviados sean validos" });
             }
             return nuevoEleccionIdioma;
         }

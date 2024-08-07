@@ -34,7 +34,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<EstudiantePersonaUserResponseDTO>>> GetAllEstudiante()
         {
