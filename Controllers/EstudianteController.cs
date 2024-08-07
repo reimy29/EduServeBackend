@@ -1,8 +1,5 @@
-﻿using EduServer_Plataform.Application.Handlers.Queries.modulo;
-using EduServer_Plataform.Application.Services.Command.Estudiante;
-using EduServer_Plataform.Application.Services.Command.Modulo;
+﻿using EduServer_Plataform.Application.Services.Command.Estudiante;
 using EduServer_Plataform.Application.Services.Queries.Estudiante;
-using EduServer_Plataform.Application.Services.Queries.Modulo;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Paginacion;

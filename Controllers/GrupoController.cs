@@ -2,8 +2,6 @@
 using EduServer_Plataform.Application.Services.Queries.Grupo;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
