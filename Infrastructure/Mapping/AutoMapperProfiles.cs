@@ -36,6 +36,13 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Grupo, GrupoDTO>();
             CreateMap<GrupoDTO, Grupo>();
 
+            CreateMap<Grupo, GrupoDTO>()
+            .ForMember(dest => dest.IdModuloNavigation, opt => opt.MapFrom(src => src.IdModuloNavigation))
+            .ForMember(dest => dest.IdDocenteNavigation, opt => opt.MapFrom(src => src.IdDocenteNavigation))
+            .ForMember(dest => dest.IdTurnoNavigation, opt => opt.MapFrom(src => src.IdTurnoNavigation))
+            .ForMember(dest => dest.IdModalidadNavigation, opt => opt.MapFrom(src => src.IdModalidadNavigation));
+            CreateMap<GrupoDTO, Grupo>();
+
             CreateMap<Grupo, GrupoDTO>();
             CreateMap<Docente, DocenteDTO>();
 
