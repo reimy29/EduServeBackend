@@ -22,7 +22,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data);
         }
 
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<OrganizacionSocial>))]
@@ -61,6 +61,18 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteEstudiante { IdEstudiante = id }, token);
         }
+        //[Authorize(Roles = "ADM, SADM, EST, DOC")]
+        [HttpGet("idprograma/{idPrograma}")]
+        public async Task<ActionResult<List<EstudianteDTO>>> GetEstudiantesByPrograma(Guid idPrograma, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllEstudiantesByPrograma { IdPrograma = idPrograma }, cancellationToken);
 
+        }
+        //[Authorize(Roles = "ADM, SADM, EST, DOC")]
+        [HttpGet("tipoadmision/{idTipoAdmision}")]
+        public async Task<ActionResult<List<EstudianteDTO>>> GetEstudiantesByTipoAdmision(Guid idTipoAdmision, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllEstudiantesByTipoAdmision { IdTipoAdmision = idTipoAdmision }, cancellationToken);
+        }
     }
 }

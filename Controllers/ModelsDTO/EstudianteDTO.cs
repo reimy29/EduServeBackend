@@ -9,5 +9,6 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public Guid? IdOrganizacionSocial { get; set; }
         public Guid IdTipoAdmision { get; set; }
         public string NombreCompleto { get; set; }
+        public List<RegistroDTO> Registros { get; set; }
     }
 }

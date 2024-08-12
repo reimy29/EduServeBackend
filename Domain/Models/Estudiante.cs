@@ -1,7 +1,4 @@
 using EduServer_Plataform.Domain.Models;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace EduServer_Plataform.Models
 {
