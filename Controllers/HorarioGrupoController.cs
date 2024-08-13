@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class HorarioGrupoController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Horario>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Grupo>))]
