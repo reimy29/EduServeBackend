@@ -8,6 +8,7 @@ namespace EduServer_Plataform.Application.Services.Queries.Registro
     {
         public Guid IdDocente { get; set; }
         public Guid IdIdioma { get; set; }
+        public Guid IdGrupo { get; set; }
         public RegistroEstado Estado { get; set; }
     }
 }

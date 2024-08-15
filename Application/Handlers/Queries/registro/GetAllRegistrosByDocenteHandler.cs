@@ -23,21 +23,62 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
             var registros = await _context.Registro
                 .Include(r => r.IdGrupoNavigation)
                     .ThenInclude(g => g.IdModuloNavigation)
+                        .ThenInclude(m => m.IdIdiomaNavigation) // Incluye el idioma
                 .Include(r => r.IdGrupoNavigation)
                     .ThenInclude(g => g.IdDocenteNavigation)
+                        .ThenInclude(d => d.IdPersonaNavigation) // Incluye la persona asociada al docente
                 .Include(r => r.IdEstudianteNavigation)
+                    .ThenInclude(e => e.IdPersonaNavigation) // Incluye la persona asociada al estudiante
                 .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
                              && r.IdGrupoNavigation.IdDocente == request.IdDocente
-                             && r.Estado == request.Estado // Utiliza el nuevo parámetro
+                             && r.Estado == request.Estado
                              && r.IdGrupoNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
                              && r.IdEstudianteNavigation.Habilitado == true)
-                .OrderByDescending(e => e.CreadoEn) // Orden descendente
+                .OrderByDescending(e => e.CreadoEn)
                 .ToListAsync(cancellationToken);
 
-            return _mapper.Map<List<RegistroDTO>>(registros);
+            // Mapeo y creación del DTO
+            var registrosDTO = registros.Select(registro =>
+            {
+                var registroDTO = _mapper.Map<RegistroDTO>(registro);
+
+                // Mapear información del docente
+                if (registro.IdGrupoNavigation.IdDocenteNavigation?.IdPersonaNavigation != null)
+                {
+                    registroDTO.Docente = new DocenteDTO
+                    {
+                        IdDocente = registro.IdGrupoNavigation.IdDocenteNavigation.IdDocente,
+                        NombreCompleto = registro.IdGrupoNavigation.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
+                    };
+                }
+
+                // Mapear información del idioma
+                if (registro.IdGrupoNavigation.IdModuloNavigation?.IdIdiomaNavigation != null)
+                {
+                    registroDTO.Idioma = new IdiomaDTO
+                    {
+                        IdIdioma = registro.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.IdIdioma,
+                        Nombre = registro.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Nombre
+                    };
+                }
+
+                // Mapear información de los estudiantes
+                if (registro.IdEstudianteNavigation?.IdPersonaNavigation != null)
+                {
+                    registroDTO.Estudiante = new EstudianteDTO
+                    {
+                        IdEstudiante = registro.IdEstudianteNavigation.IdEstudiante,
+                        NombreCompleto = registro.IdEstudianteNavigation.IdPersonaNavigation.NombreCompleto
+                    };
+                }
+
+                return registroDTO;
+            }).ToList();
+
+            return registrosDTO;
         }
     }
 }

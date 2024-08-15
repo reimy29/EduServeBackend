@@ -64,10 +64,10 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetAllRegistrosByEstudiante { IdEstudiante = idEstudiante, IdIdioma = idIdioma, Estado = estado}, cancellationToken);
         }
         //[Authorize(Roles = "ADM, SADM, EST, DOC")]
-        [HttpGet("iddocente/{idDocente}/ididioma/{idIdioma}/estado/{estado}")]
-        public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByDocente(Guid idDocente, CancellationToken cancellationToken)
+        [HttpGet("iddocente/{idDocente}/ididioma/{idIdioma}/idgrupo/{idGrupo}/estado/{estado}")]
+        public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByDocente(Guid idDocente, Guid idIdioma, Guid idGrupo, RegistroEstado estado, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(new GetAllRegistrosByDocente { IdDocente = idDocente }, cancellationToken);
+            return await Mediator.Send(new GetAllRegistrosByDocente { IdDocente = idDocente, IdIdioma = idIdioma,  IdGrupo = idGrupo, Estado = estado }, cancellationToken);
         }
     }
 }
