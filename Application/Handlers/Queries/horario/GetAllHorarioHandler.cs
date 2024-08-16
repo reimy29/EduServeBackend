@@ -22,7 +22,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.horario
         {
             var getHorarios = await _context.Horario
                                 .Where(i => i.Habilitado == true)
-                                .Include(h => h.IdDiaNavigation) // Include the Dia entity
+                                .Include(h => h.IdDiaNavigation) 
                                 .ToListAsync(cancellationToken);
 
             var horarios = _mapper.Map<List<HorarioDTO>>(getHorarios);

@@ -45,6 +45,7 @@ namespace EduServer_Plataform.Controllers
             data.IdModulo = id;
             return await Mediator.Send(data, cancellationToken);
         }
+
         [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Modulo>))]
@@ -60,6 +61,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetAllModulosByNivelAndIdioma { IdNivel = idNivel, IdIdioma = idIdioma }, cancellationToken);
         }
+
         [Authorize(Roles = "ADM, SADM, EST")]
         [HttpGet("ididioma/{idIdioma}")]
         public async Task<ActionResult<List<ModuloDTO>>> GetModulosByIdiomaId(Guid idIdioma, CancellationToken cancellationToken)

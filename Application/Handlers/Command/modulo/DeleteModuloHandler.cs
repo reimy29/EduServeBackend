@@ -25,11 +25,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             idioma.EliminadoEn = DateTime.Now;
-            idioma.EliminadoPor = userNameSesion; //despues se cambia por user en sesion
+            idioma.EliminadoPor = userNameSesion;
             idioma.Habilitado = false;
             await _context.SaveChangesAsync(cancellationToken);
             return new NoContentResult();
         }
-
     }
 }

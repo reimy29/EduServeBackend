@@ -20,13 +20,30 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
 
         public async Task<List<ModuloDTO>> Handle(GetAllModulosByIdiomaId request, CancellationToken cancellationToken)
         {
-            Console.WriteLine("idioma: ", request.IdIdioma);
-            var modulos = await _context.Modulo
-                .Where(m => m.IdIdioma == request.IdIdioma && m.Habilitado == true) // Filtra por Idioma y módulos habilitados
-                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
+            /*var modulos = await _context.Modulo
+                .Where(m => m.IdIdioma == request.IdIdioma && m.Habilitado == true) 
+                .OrderByDescending(e => e.CreadoEn)
                 .ToListAsync(cancellationToken);
 
-            return _mapper.Map<List<ModuloDTO>>(modulos);
+            return _mapper.Map<List<ModuloDTO>>(modulos);*/
+            var modulos = await _context.Modulo
+            .Where(m => m.IdIdioma == request.IdIdioma && m.Habilitado == true)
+            .Include(m => m.IdNivelNavigation) // Incluir el nivel
+            .OrderByDescending(e => e.CreadoEn)
+            .ToListAsync(cancellationToken);
+
+            var listaModulos = new List<ModuloDTO>();
+
+            foreach (var modulo in modulos)
+            {
+                var moduloDTO = _mapper.Map<ModuloDTO>(modulo);
+                if (modulo.IdNivelNavigation != null)
+                {
+                    moduloDTO.Nivel = _mapper.Map<NivelDTO>(modulo.IdNivelNavigation);
+                }
+                listaModulos.Add(moduloDTO);
+            }
+            return listaModulos;
         }
     }
 }
