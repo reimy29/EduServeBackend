@@ -5,6 +5,7 @@ using EduServer_Plataform.Infrastructure.Persistence;
 using AutoMapper;
 using MediatR;
 using System.Net;
+using EduServer_Plataform.Domain.Models;
 
 namespace EduServer_Plataform.Application.Handlers.Command.registro
 {
@@ -28,6 +29,18 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             registro.FechaRegistro = request.FechaRegistro ?? registro.FechaRegistro;
+            if (request.Estado != null)
+            {
+                if (Enum.TryParse<RegistroEstado>(request.Estado, out var estado))
+                {
+                    registro.Estado = estado;
+                }
+                else
+                {
+                    // Puedes manejar el error aquí, lanzando una excepción, registrando el error, etc.
+                    throw new ArgumentException($"Estado inválido: {request.Estado}");
+                }
+            }
             //registro.Estado = request.Estado ?? registro.Estado;
             registro.NotaFinal = request.NotaFinal ?? registro.NotaFinal;
             registro.TotalPrecio = request.TotalPrecio ?? registro.TotalPrecio;

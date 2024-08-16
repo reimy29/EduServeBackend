@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
         public async Task<ActionResult<RegistroDTO>> UpdateRegistro(Guid id, UpdateRegistro data, CancellationToken cancellationToken)
