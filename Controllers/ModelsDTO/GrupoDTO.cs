@@ -19,6 +19,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public DocenteDTO? Docente { get; set; }
         public ModuloDTO? Modulo { get; set; }
         public ModalidadDTO? Modalidad { get; set; }
+        public IdiomaDTO? Idioma { get; set; }
         public List<HorarioDTO> Horarios { get; set; }
     }
 }

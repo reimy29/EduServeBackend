@@ -24,11 +24,14 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
             .Include(g => g.IdDocenteNavigation)           
                 .ThenInclude(d => d.IdPersonaNavigation)   
             .Include(g => g.IdModuloNavigation)            
+                .ThenInclude(m => m.IdIdiomaNavigation)
             .Include(g => g.IdModalidadNavigation)         
             .Include(g => g.HorarioGrupo)                  
                 .ThenInclude(hg => hg.IdHorarioNavigation) 
                 .ThenInclude(h => h.IdDiaNavigation)       
-            .Where(g => g.IdDocente == request.IdDocente && g.Habilitado)
+            .Where(g => g.IdDocente == request.IdDocente &&
+                        g.IdModuloNavigation.IdIdioma == request.IdIdioma &&
+                        g.Habilitado)  // Filtrar por IdDocente, IdIdioma y Habilitado
             .ToListAsync(cancellationToken);
 
             return _mapper.Map<List<GrupoDTO>>(grupos);
