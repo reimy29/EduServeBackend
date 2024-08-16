@@ -13,6 +13,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public Guid IdEstudiante { get; set; }
         public GrupoDTO Grupo { get; set; }
         public EstudianteDTO Estudiante { get; set; }
+        public ModuloDTO Modulo { get; set; }
         public DocenteDTO Docente { get; set; }
         public IdiomaDTO Idioma { get; set; }
     }

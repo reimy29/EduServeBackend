@@ -65,6 +65,20 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     };
                 }
 
+                // **Mapear información del módulo**
+                if (registro.IdGrupoNavigation.IdModuloNavigation != null)
+                {
+                    registroDTO.Modulo = new ModuloDTO
+                    {
+                        IdModulo = registro.IdGrupoNavigation.IdModuloNavigation.IdModulo,
+                        Nombre = registro.IdGrupoNavigation.IdModuloNavigation.Nombre,
+                        Sigla = registro.IdGrupoNavigation.IdModuloNavigation.Sigla,
+                        Estado = registro.IdGrupoNavigation.IdModuloNavigation.Estado.ToString(), // Asegúrate de convertir `Estado` a string si es necesario
+                        IdIdioma = registro.IdGrupoNavigation.IdModuloNavigation.IdIdioma,
+                        IdNivel = registro.IdGrupoNavigation.IdModuloNavigation.IdNivel
+                    };
+                }
+
                 // Mapear información de los estudiantes
                 if (registro.IdEstudianteNavigation?.IdPersonaNavigation != null)
                 {

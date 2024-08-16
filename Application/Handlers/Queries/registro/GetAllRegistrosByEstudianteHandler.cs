@@ -21,31 +21,31 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
         public async Task<List<RegistroDTO>> Handle(GetAllRegistrosByEstudiante request, CancellationToken cancellationToken)
         {
             var registros = await _context.Registro
-                 .Include(r => r.IdGrupoNavigation)
-                     .ThenInclude(g => g.IdModuloNavigation)
-                 .Include(r => r.IdGrupoNavigation)
-                     .ThenInclude(g => g.IdDocenteNavigation)
-                         .ThenInclude(d => d.IdPersonaNavigation)
-                 .Include(r => r.IdGrupoNavigation)
-                     .ThenInclude(g => g.IdTurnoNavigation)
-                 .Include(r => r.IdGrupoNavigation)
-                     .ThenInclude(g => g.IdModalidadNavigation)
-                 .Include(r => r.IdGrupoNavigation)
-                     .ThenInclude(g => g.HorarioGrupo)
-                         .ThenInclude(hg => hg.IdHorarioNavigation)
-                             .ThenInclude(h => h.IdDiaNavigation)
-                 .Include(r => r.IdEstudianteNavigation)
-                     .ThenInclude(e => e.IdPersonaNavigation)
-                 .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
-                             && r.IdEstudiante == request.IdEstudiante
-                             && r.Estado == request.Estado
-                             && r.IdGrupoNavigation.Habilitado == true
-                             && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
-                             && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
-                             && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
-                             && r.IdEstudianteNavigation.Habilitado == true)
-                 .OrderByDescending(e => e.CreadoEn)
-                 .ToListAsync(cancellationToken);
+                .Include(r => r.IdGrupoNavigation)
+                    .ThenInclude(g => g.IdModuloNavigation)
+                .Include(r => r.IdGrupoNavigation)
+                    .ThenInclude(g => g.IdDocenteNavigation)
+                        .ThenInclude(d => d.IdPersonaNavigation)
+                .Include(r => r.IdGrupoNavigation)
+                    .ThenInclude(g => g.IdTurnoNavigation)
+                .Include(r => r.IdGrupoNavigation)
+                    .ThenInclude(g => g.IdModalidadNavigation)
+                .Include(r => r.IdGrupoNavigation)
+                    .ThenInclude(g => g.HorarioGrupo)
+                        .ThenInclude(hg => hg.IdHorarioNavigation)
+                            .ThenInclude(h => h.IdDiaNavigation)
+                .Include(r => r.IdEstudianteNavigation)
+                    .ThenInclude(e => e.IdPersonaNavigation)
+                .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
+                            && r.IdEstudiante == request.IdEstudiante
+                            && r.Estado == request.Estado
+                            && r.IdGrupoNavigation.Habilitado == true
+                            && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
+                            && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
+                            && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
+                            && r.IdEstudianteNavigation.Habilitado == true)
+                .OrderByDescending(e => e.CreadoEn)
+                .ToListAsync(cancellationToken);
 
             var listaRegistros = new List<RegistroDTO>();
 
@@ -59,6 +59,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                 var turno = grupo?.IdTurnoNavigation;
                 var modalidad = grupo?.IdModalidadNavigation;
                 var horariosGrupo = grupo?.HorarioGrupo;
+                var modulo = grupo?.IdModuloNavigation;
 
                 var registroDTO = _mapper.Map<RegistroDTO>(registro);
 
@@ -117,6 +118,20 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     {
                         // Maneja el caso donde HorarioGrupo está vacío
                         registroDTO.Grupo.Horarios = new List<HorarioDTO>();
+                    }
+
+                    // Mapear modulo
+                    if (modulo != null)
+                    {
+                        registroDTO.Grupo.Modulo = new ModuloDTO
+                        {
+                            IdModulo = modulo.IdModulo,
+                            Nombre = modulo.Nombre,
+                            Sigla = modulo.Sigla,
+                            Estado = modulo.Estado.ToString(),
+                            IdIdioma = modulo.IdIdioma,
+                            IdNivel = modulo.IdNivel
+                        };
                     }
                 }
 
