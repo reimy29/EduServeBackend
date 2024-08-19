@@ -7,6 +7,7 @@ namespace EduServer_Plataform.Domain.Models
         Progreso,
         Reprobado,
         Aprobado,
+        Culminado,
     }
     public partial class Registro : BaseEntity
     {   
@@ -20,7 +21,6 @@ namespace EduServer_Plataform.Domain.Models
         public float TotalPrecio { get; set; }
         public Guid IdGrupo { get; set; }
         public Guid IdEstudiante { get; set; }
-
         public virtual Estudiante IdEstudianteNavigation { get; set; }
         public virtual Grupo IdGrupoNavigation { get; set; }
     }

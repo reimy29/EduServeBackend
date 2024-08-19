@@ -32,6 +32,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                 .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
                              && r.IdGrupoNavigation.IdDocente == request.IdDocente
                              && r.Estado == request.Estado
+                             && r.IdGrupo == request.IdGrupo
                              && r.IdGrupoNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
                              && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
