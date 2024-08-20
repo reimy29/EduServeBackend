@@ -17,7 +17,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
             _context = context;
             _mapper = mapper;
         }
-
         public async Task<List<RegistroDTO>> Handle(GetAllRegistrosByDocente request, CancellationToken cancellationToken)
         {
             var registros = await _context.Registro
@@ -40,12 +39,10 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                              && r.IdEstudianteNavigation.Habilitado == true)
                 .OrderByDescending(e => e.CreadoEn)
                 .ToListAsync(cancellationToken);
-
             // Mapeo y creación del DTO
             var registrosDTO = registros.Select(registro =>
             {
                 var registroDTO = _mapper.Map<RegistroDTO>(registro);
-
                 // Mapear información del docente
                 if (registro.IdGrupoNavigation.IdDocenteNavigation?.IdPersonaNavigation != null)
                 {
@@ -55,7 +52,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         NombreCompleto = registro.IdGrupoNavigation.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
                     };
                 }
-
                 // Mapear información del idioma
                 if (registro.IdGrupoNavigation.IdModuloNavigation?.IdIdiomaNavigation != null)
                 {
@@ -65,7 +61,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         Nombre = registro.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Nombre
                     };
                 }
-
                 // **Mapear información del módulo**
                 if (registro.IdGrupoNavigation.IdModuloNavigation != null)
                 {
@@ -79,7 +74,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         IdNivel = registro.IdGrupoNavigation.IdModuloNavigation.IdNivel
                     };
                 }
-
                 // Mapear información de los estudiantes
                 if (registro.IdEstudianteNavigation?.IdPersonaNavigation != null)
                 {
@@ -89,7 +83,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         NombreCompleto = registro.IdEstudianteNavigation.IdPersonaNavigation.NombreCompleto
                     };
                 }
-
                 return registroDTO;
             }).ToList();
 
