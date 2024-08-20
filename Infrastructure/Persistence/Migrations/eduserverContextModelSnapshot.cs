@@ -52,12 +52,12 @@ namespace EduServer_Plataform.Migrations
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
 
-                    b.Property<DateTime>("HoraFin")
-                        .HasColumnType("datetime2")
+                    b.Property<TimeSpan>("HoraFin")
+                        .HasColumnType("time")
                         .HasColumnName("horafin");
 
-                    b.Property<DateTime>("HoraInicio")
-                        .HasColumnType("datetime2")
+                    b.Property<TimeSpan>("HoraInicio")
+                        .HasColumnType("time")
                         .HasColumnName("horainicio");
 
                     b.Property<string>("Nombre")
@@ -1914,9 +1914,18 @@ namespace EduServer_Plataform.Migrations
                         .HasForeignKey("IdProvincia")
                         .HasConstraintName("FK_persona_provincia");
 
+                    b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", "IdUserNavigation")
+                        .WithMany()
+                        .HasForeignKey("Usuarioid")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_persona_usuario");
+
                     b.Navigation("IdDepartamentoNavigation");
 
                     b.Navigation("IdProvinciaNavigation");
+
+                    b.Navigation("IdUserNavigation");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

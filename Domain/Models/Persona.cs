@@ -22,11 +22,11 @@ namespace EduServer_Plataform.Models
         public Guid? IdProvincia { get; set; }
         public PersonaSexo Sexo { get; set; } = PersonaSexo.Otro;
         public string Usuarioid { get; set; }
-
-
+        
         public virtual ICollection<Docente> Docente { get; set; } = new HashSet<Docente>();
         public virtual ICollection<Estudiante> Estudiante { get; set; } = new HashSet<Estudiante>();
 
+        public virtual UserValidate IdUserNavigation { get; set; }
         public virtual Departamento IdDepartamentoNavigation { get; set; }
         public virtual Provincia IdProvinciaNavigation { get; set; }
     }

@@ -877,84 +877,89 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .HasConstraintName("FK_modulo_eleccionIdioma");
                 });
 
-                modelBuilder.Entity<Persona>(entity =>
-                {
-                    entity.HasKey(e => e.IdPersona)
-                        .HasName("PK_persona");
+            modelBuilder.Entity<Persona>(entity =>
+            {
+                entity.HasKey(e => e.IdPersona)
+                    .HasName("PK_persona");
 
-                    entity.ToTable("persona");
+                entity.ToTable("persona");
 
-                    entity.HasIndex(e => e.Usuarioid, "IX_persona_usuarioid")
-                        .IsUnique()
-                        .HasFilter("([usuarioid] IS NOT NULL)");
+                entity.HasIndex(e => e.Usuarioid, "IX_persona_usuarioid")
+                    .IsUnique()
+                    .HasFilter("([usuarioid] IS NOT NULL)");
 
-                    //entity.HasIndex(e => e.Ci, "UQ_persona");                      
-                    entity.Property(e => e.Ci)
-                        .IsRequired(false)
-                        .HasMaxLength(40)
-                        .HasColumnName("ci");
+                entity.Property(e => e.Ci)
+                    .IsRequired(false)
+                    .HasMaxLength(40)
+                    .HasColumnName("ci");
 
-                    entity.Property(e => e.Correo)
-                        .IsRequired(false)
-                        .HasMaxLength(100)                     
-                        .HasColumnName("correo");
+                entity.Property(e => e.Correo)
+                    .IsRequired(false)
+                    .HasMaxLength(100)
+                    .HasColumnName("correo");
 
-                    entity.Property(e => e.IdPersona)
-                        .HasDefaultValueSql("(newid())")
-                        .HasColumnName("idPersona");
+                entity.Property(e => e.IdPersona)
+                    .HasDefaultValueSql("(newid())")
+                    .HasColumnName("idPersona");
 
-                    entity.Property(e => e.AnioAdmision)
-                        .HasColumnType("date")
-                        .IsRequired(false)
-                        .HasColumnName("anioAdmision");
+                entity.Property(e => e.AnioAdmision)
+                    .HasColumnType("date")
+                    .IsRequired(false)
+                    .HasColumnName("anioAdmision");
 
-                    entity.Property(e => e.Celular)
-                    .HasColumnName("celular")
-                    .IsRequired();
+                entity.Property(e => e.Celular)
+                    .IsRequired()
+                    .HasColumnName("celular");
 
-                    entity.Property(e => e.IdDepartamento)
-                        .IsRequired()                       
-                        .IsUnicode(false)
-                        .HasColumnName("idDepartamento");
+                entity.Property(e => e.IdDepartamento)
+                    .IsRequired()
+                    .IsUnicode(false)
+                    .HasColumnName("idDepartamento");
 
-                    entity.Property(e => e.IdProvincia)
-                        .IsRequired(false)                      
-                        .IsUnicode(false)
-                        .HasColumnName("idProvincia");
+                entity.Property(e => e.IdProvincia)
+                    .IsRequired(false)
+                    .IsUnicode(false)
+                    .HasColumnName("idProvincia");
 
-                    entity.Property(e => e.FechaNacimiento)
-                        .IsRequired(false)
-                        .HasColumnType("date")
-                        .HasColumnName("fechaNacimiento");
+                entity.Property(e => e.FechaNacimiento)
+                    .IsRequired(false)
+                    .HasColumnType("date")
+                    .HasColumnName("fechaNacimiento");
 
-                    entity.Property(e => e.NombreCompleto)
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnName("nombreCompleto");
+                entity.Property(e => e.NombreCompleto)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombreCompleto");
 
-                    entity.Property(e => e.Sexo)
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .IsUnicode(false)
-                        .HasColumnName("sexo")                     
-                        .IsRequired()
-                        .HasConversion(
+                entity.Property(e => e.Sexo)
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnName("sexo")
+                    .HasConversion(
                         v => v.ToString(),
-                        v => (PersonaSexo)Enum.Parse(typeof(PersonaSexo), v)); ;
-                
-                    entity.Property(e => e.Usuarioid).HasColumnName("usuarioid");
+                        v => (PersonaSexo)Enum.Parse(typeof(PersonaSexo), v));
 
-                    entity.HasOne(d => d.IdDepartamentoNavigation)
-                        .WithMany(p => p.Persona)
-                        .HasForeignKey(d => d.IdDepartamento)
-                        .HasConstraintName("FK_persona_departamento");
+                entity.Property(e => e.Usuarioid)
+                    .HasColumnName("usuarioid");
 
-                    entity.HasOne(d => d.IdProvinciaNavigation)
-                        .WithMany(p => p.Persona)
-                        .HasForeignKey(d => d.IdProvincia)
-                        .HasConstraintName("FK_persona_provincia");
-                });;
+                // Configuración de la relación con UserValidate
+                entity.HasOne(d => d.IdUserNavigation)
+                    .WithMany()
+                    .HasForeignKey(d => d.Usuarioid)
+                    .HasConstraintName("FK_persona_usuario");
+
+                entity.HasOne(d => d.IdDepartamentoNavigation)
+                    .WithMany(p => p.Persona)
+                    .HasForeignKey(d => d.IdDepartamento)
+                    .HasConstraintName("FK_persona_departamento");
+
+                entity.HasOne(d => d.IdProvinciaNavigation)
+                    .WithMany(p => p.Persona)
+                    .HasForeignKey(d => d.IdProvincia)
+                    .HasConstraintName("FK_persona_provincia");
+            });
             modelBuilder.HasSequence<int>("UserSecuenciaUnique").StartsAt(50);
             OnModelCreatingPartial(modelBuilder);
             }

@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Controllers
 
     public class InscripcionController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Estudiante>))]
         public async Task<ActionResult<InscripcionDTO>> CreateInscripcion(CreateInscripcion data, CancellationToken token)

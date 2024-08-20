@@ -21,20 +21,26 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
         public async Task<List<EstudianteDTO>> Handle(GetAllEstudiantesByPrograma request, CancellationToken cancellationToken)
         {
             var estudiantes = await _context.Inscripcion
-                .Where(i => i.IdPrograma == request.IdPrograma)
-                .Include(i => i.IdEstudianteNavigation)
-                    .ThenInclude(e => e.IdPersonaNavigation)
-                .Include(i => i.IdEstudianteNavigation)
-                    .ThenInclude(e => e.Registro)
-                .Select(i => i.IdEstudianteNavigation)
-                .ToListAsync(cancellationToken);
+               .Where(i => i.IdPrograma == request.IdPrograma)
+               .Include(i => i.IdEstudianteNavigation)
+                   .ThenInclude(e => e.IdPersonaNavigation)
+                       .ThenInclude(p => p.IdUserNavigation) // Incluye UserValidate
+               .Include(i => i.IdEstudianteNavigation)
+                   .ThenInclude(e => e.Registro)
+               .Include(i => i.IdEstudianteNavigation)
+                   .ThenInclude(e => e.IdTipoAdmisionNavigation)
+               .Select(i => i.IdEstudianteNavigation)
+               .ToListAsync(cancellationToken);
 
             var estudianteDTOs = estudiantes
                 .Where(e => e.Habilitado == true) // Filtra solo los estudiantes habilitados
                 .Select(e => new EstudianteDTO
                 {
                     IdEstudiante = e.IdEstudiante,
+                    IdPersona = e.IdPersona,
+                    IdTipoAdmision = e.IdTipoAdmision,
                     NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
+                    Username = e.IdPersonaNavigation.IdUserNavigation.UserName, // Incluye Username
                     Registros = e.Registro
                         .Where(r => r.Habilitado == true) // Filtra solo los registros habilitados
                         .Select(r => new RegistroDTO

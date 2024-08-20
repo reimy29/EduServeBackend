@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
             var modulos = await _context.Modulo
             .Where(m => m.IdIdioma == request.IdIdioma && m.Habilitado == true)
             .Include(m => m.IdNivelNavigation) // Incluir el nivel
-            .OrderByDescending(e => e.CreadoEn)
+            .OrderBy(e => e.CreadoEn)
             .ToListAsync(cancellationToken);
 
             var listaModulos = new List<ModuloDTO>();
