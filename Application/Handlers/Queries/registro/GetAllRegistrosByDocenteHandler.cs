@@ -21,25 +21,28 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
         public async Task<List<RegistroDTO>> Handle(GetAllRegistrosByDocente request, CancellationToken cancellationToken)
         {
             var registros = await _context.Registro
-                .Include(r => r.IdGrupoNavigation)
-                    .ThenInclude(g => g.IdModuloNavigation)
-                        .ThenInclude(m => m.IdIdiomaNavigation) // Incluye el idioma
-                .Include(r => r.IdGrupoNavigation)
-                    .ThenInclude(g => g.IdDocenteNavigation)
-                        .ThenInclude(d => d.IdPersonaNavigation) // Incluye la persona asociada al docente
-                .Include(r => r.IdEstudianteNavigation)
-                    .ThenInclude(e => e.IdPersonaNavigation) // Incluye la persona asociada al estudiante
-                .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
-                             && r.IdGrupoNavigation.IdDocente == request.IdDocente
-                             && r.Estado == request.Estado
-                             && r.IdGrupo == request.IdGrupo
-                             && r.IdGrupoNavigation.Habilitado == true
-                             && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
-                             && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
-                             && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
-                             && r.IdEstudianteNavigation.Habilitado == true)
-                .OrderByDescending(e => e.CreadoEn)
-                .ToListAsync(cancellationToken);
+       .Include(r => r.IdGrupoNavigation)
+           .ThenInclude(g => g.IdModuloNavigation)
+               .ThenInclude(m => m.IdIdiomaNavigation)
+       .Include(r => r.IdGrupoNavigation)
+           .ThenInclude(g => g.IdDocenteNavigation)
+               .ThenInclude(d => d.IdPersonaNavigation)
+       .Include(r => r.IdEstudianteNavigation)
+           .ThenInclude(e => e.IdPersonaNavigation)
+               .ThenInclude(p => p.IdUserNavigation) // Navega desde Estudiante -> Persona -> User
+       .Include(r => r.IdEstudianteNavigation)
+           .ThenInclude(e => e.IdTipoAdmisionNavigation)
+       .Where(r => r.IdGrupoNavigation.IdModuloNavigation.IdIdioma == request.IdIdioma
+                    && r.IdGrupoNavigation.IdDocente == request.IdDocente
+                    && r.Estado == request.Estado
+                    && r.IdGrupo == request.IdGrupo
+                    && r.IdGrupoNavigation.Habilitado == true
+                    && r.IdGrupoNavigation.IdModuloNavigation.Habilitado == true
+                    && r.IdGrupoNavigation.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true
+                    && r.IdGrupoNavigation.IdDocenteNavigation.Habilitado == true
+                    && r.IdEstudianteNavigation.Habilitado == true)
+       .OrderByDescending(e => e.CreadoEn)
+       .ToListAsync(cancellationToken);
 
             // Mapeo y creación del DTO
             var registrosDTO = registros.Select(registro =>
@@ -52,6 +55,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     registroDTO.Docente = new DocenteDTO
                     {
                         IdDocente = registro.IdGrupoNavigation.IdDocenteNavigation.IdDocente,
+                        IdPersona = registro.IdGrupoNavigation.IdDocenteNavigation.IdPersona,
                         NombreCompleto = registro.IdGrupoNavigation.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
                     };
                 }
@@ -66,7 +70,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     };
                 }
 
-                // **Mapear información del módulo**
+                // Mapear información del módulo
                 if (registro.IdGrupoNavigation.IdModuloNavigation != null)
                 {
                     registroDTO.Modulo = new ModuloDTO
@@ -74,7 +78,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         IdModulo = registro.IdGrupoNavigation.IdModuloNavigation.IdModulo,
                         Nombre = registro.IdGrupoNavigation.IdModuloNavigation.Nombre,
                         Sigla = registro.IdGrupoNavigation.IdModuloNavigation.Sigla,
-                        Estado = registro.IdGrupoNavigation.IdModuloNavigation.Estado.ToString(), // Asegúrate de convertir `Estado` a string si es necesario
+                        Estado = registro.IdGrupoNavigation.IdModuloNavigation.Estado.ToString(), // Convierte `Estado` a string si es necesario
                         IdIdioma = registro.IdGrupoNavigation.IdModuloNavigation.IdIdioma,
                         IdNivel = registro.IdGrupoNavigation.IdModuloNavigation.IdNivel
                     };
@@ -86,7 +90,10 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     registroDTO.Estudiante = new EstudianteDTO
                     {
                         IdEstudiante = registro.IdEstudianteNavigation.IdEstudiante,
-                        NombreCompleto = registro.IdEstudianteNavigation.IdPersonaNavigation.NombreCompleto
+                        IdPersona = registro.IdEstudianteNavigation.IdPersonaNavigation.IdPersona,
+                        IdTipoAdmision = registro.IdEstudianteNavigation.IdTipoAdmision,
+                        NombreCompleto = registro.IdEstudianteNavigation.IdPersonaNavigation.NombreCompleto,
+                        Username = registro.IdEstudianteNavigation.IdPersonaNavigation.IdUserNavigation?.UserName // Asignar el UserName del estudiante
                     };
                 }
 
