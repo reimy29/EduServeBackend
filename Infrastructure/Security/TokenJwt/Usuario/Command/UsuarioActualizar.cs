@@ -14,70 +14,68 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
     public class UsuarioActualizar
     {
 
-        public class UpdateUser : IRequest<UsuarioDto>
+        public class UpdatePassword : IRequest<UsuarioDto>
         {
-            public string Password { get; set; }
-            public string Username { get; set; }
+            public string CurrentPassword { get; set; }
+            public string NewPassword { get; set; }
         }
-        public class Validador : AbstractValidator<UpdateUser>
+        public class Validador : AbstractValidator<UpdatePassword>
         {
             public Validador()
             {
-                RuleFor(x => x.Username).NotEmpty().WithMessage("El usuario no puede estar vacio");
-                RuleFor(x => x.Password).NotEmpty().WithMessage("La contraseña no puede ser vacía")
-                                        .MinimumLength(8).WithMessage("Debe ingresar una contraseña de 8 o mas digitos"); ;
+                RuleFor(x => x.CurrentPassword).NotEmpty().WithMessage("La contraseña actual no puede estar vacía");
+
+                RuleFor(x => x.NewPassword).NotEmpty().WithMessage("La nueva contraseña no puede estar vacía")
+                    .MinimumLength(8).WithMessage("Debe ingresar una contraseña de al menos 8 caracteres");
             }
         }
-        public class Handler : IRequestHandler<UpdateUser, UsuarioDto>
+        public class Handler : IRequestHandler<UpdatePassword, UsuarioDto>
         {
-            private readonly eduserverContext _context;
             private readonly UserManager<UserValidate> _userManager;
             private readonly IJWTGenerator _jwtGenerator;
-            private IPasswordHasher<UserValidate> _passwordhasher;
+            private readonly IHttpContextAccessor _httpContextAccessor;
 
-            public Handler(eduserverContext context, UserManager<UserValidate> userManager, IJWTGenerator jwtGenerator, IPasswordHasher<UserValidate> passwordhasher)
+            public Handler(UserManager<UserValidate> userManager, IJWTGenerator jwtGenerator, IHttpContextAccessor httpContextAccessor)
             {
-                _context = context;
                 _userManager = userManager;
                 _jwtGenerator = jwtGenerator;
-                _passwordhasher = passwordhasher;
+                _httpContextAccessor = httpContextAccessor;
             }
 
-            public async Task<UsuarioDto> Handle(UpdateUser request, CancellationToken cancellationToken)
+            public async Task<UsuarioDto> Handle(UpdatePassword request, CancellationToken cancellationToken)
             {
-                var usuarioIdent = await _userManager.FindByNameAsync(request.Username);
-                if (usuarioIdent == null)
+                // Obtener el usuario autenticado
+                var userId = _userManager.GetUserId(_httpContextAccessor.HttpContext.User);
+                var usuario = await _userManager.FindByIdAsync(userId);
+
+                if (usuario == null)
                 {
-                    throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontro el usuario", response = false });
+                    throw new HandlerException(HttpStatusCode.NotFound, new { info = "Usuario no encontrado", response = false });
                 }
 
-                var resultado = await _context.Users.Where(x => x.UserName != request.Username).AnyAsync();
-
-                if (resultado)
+                // Verificar la contraseña actual
+                var passwordCheck = await _userManager.CheckPasswordAsync(usuario, request.CurrentPassword);
+                if (!passwordCheck)
                 {
-                    throw new HandlerException(HttpStatusCode.BadRequest, new { info = "El nombre ingresado ya esta registrado con otro usuario", response = false });
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La contraseña actual es incorrecta", response = false });
                 }
 
-                usuarioIdent.PasswordHash = _passwordhasher.HashPassword(usuarioIdent, request.Password);
-                usuarioIdent.StartDate = DateTime.Now;
-                usuarioIdent.EndDate = DateTime.Now.AddMonths(3);
+                // Cambiar la contraseña
+                var result = await _userManager.ChangePasswordAsync(usuario, request.CurrentPassword, request.NewPassword);
 
-                var userUpdate = await _userManager.UpdateAsync(usuarioIdent);
-                var listaRolUser = await _userManager.GetRolesAsync(usuarioIdent);
-
-
-                if (userUpdate.Succeeded)
+                if (result.Succeeded)
                 {
+                    var roles = await _userManager.GetRolesAsync(usuario);
                     return new UsuarioDto
                     {
-                        Username = usuarioIdent.UserName,
-                        Token = _jwtGenerator.Creartoken(usuarioIdent, listaRolUser.ToList()),
-                        EndDate = usuarioIdent.EndDate,
+                        Username = usuario.UserName,
+                        Token = _jwtGenerator.Creartoken(usuario, roles.ToList()),
+                        EndDate = usuario.EndDate,
                         Response = true
                     };
                 }
 
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se logro actualizar el usuario, Verifique nuevamente los datos ingresados", response = false });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo actualizar la contraseña", response = false });
             }
         }
     }

@@ -21,16 +21,18 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
         public async Task<List<EstudianteDTO>> Handle(GetAllEstudiantesByTipoAdmision request, CancellationToken cancellationToken)
         {
             var estudiantes = await _context.Estudiante
-                .Include(e => e.IdPersonaNavigation)
-                .Where(e => e.IdTipoAdmision == request.IdTipoAdmision)
-                .ToListAsync(cancellationToken);
+               .Include(e => e.IdPersonaNavigation)
+               .Where(e => e.IdTipoAdmision == request.IdTipoAdmision)
+               .ToListAsync(cancellationToken);
 
             var estudianteDTOs = estudiantes
                 .Where(e => e.Habilitado == true) // Filtra solo los estudiantes habilitados
                 .Select(e => new EstudianteDTO
                 {
                     IdEstudiante = e.IdEstudiante,
-                    NombreCompleto = e.IdPersonaNavigation.NombreCompleto
+                    IdPersona = e.IdPersona, // Asigna IdPersona
+                    IdTipoAdmision = e.IdTipoAdmision, // Asigna IdTipoAdmision
+                    NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
                 }).ToList();
 
             return estudianteDTOs;
