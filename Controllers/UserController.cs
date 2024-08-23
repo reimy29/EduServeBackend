@@ -30,13 +30,12 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new UsuarioActual.Ejecutar());
         }
-        [Authorize(Roles = "ADM, SADM")]
 
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpPut()]
-        public async Task<ActionResult<UsuarioDto>> ActualizarUsuario(UsuarioActualizar.UpdateUser parametro)
+        public async Task<ActionResult<UsuarioDto>> ActualizarPassword(UsuarioActualizar.UpdatePassword parametro)
         {
             return await Mediator.Send(parametro);
         }
-
     }
 }
