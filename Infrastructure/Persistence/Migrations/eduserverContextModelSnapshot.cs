@@ -695,52 +695,6 @@ namespace EduServer_Plataform.Migrations
                     b.ToTable("nivel", (string)null);
                 });
 
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.OrganizacionSocial", b =>
-                {
-                    b.Property<Guid>("IdOrganizacionSocial")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idOrganizacionSocial");
-
-                    b.Property<DateTime?>("ActualizadoEn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ActualizadoPor")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("CreadoEn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("CreadoPor")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Descripcion")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)")
-                        .HasColumnName("descripcion");
-
-                    b.Property<DateTime?>("EliminadoEn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("EliminadoPor")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("Habilitado")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)")
-                        .HasColumnName("nombre");
-
-                    b.HasKey("IdOrganizacionSocial")
-                        .HasName("PK_organizacionSocial");
-
-                    b.ToTable("organizacionSocial", (string)null);
-                });
-
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
                 {
                     b.Property<Guid>("IdPais")
@@ -1231,10 +1185,8 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("CreadoPor")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Cv")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                    b.Property<byte[]>("Cv")
+                        .HasColumnType("varbinary(max)")
                         .HasColumnName("cv");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1286,10 +1238,6 @@ namespace EduServer_Plataform.Migrations
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
 
-                    b.Property<Guid?>("IdOrganizacionSocial")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("idOrganizacionSocial");
-
                     b.Property<Guid>("IdPersona")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idPersona");
@@ -1298,9 +1246,14 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("IdTipoAdmision");
 
-                    b.HasKey("IdEstudiante");
+                    b.Property<string>("OrganizacionSocial")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("organizacion_social");
 
-                    b.HasIndex("IdOrganizacionSocial");
+                    b.HasKey("IdEstudiante");
 
                     b.HasIndex("IdTipoAdmision");
 
@@ -1377,6 +1330,13 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("apellido");
+
                     b.Property<string>("Celular")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
@@ -1421,12 +1381,12 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idProvincia");
 
-                    b.Property<string>("NombreCompleto")
+                    b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)
                         .IsUnicode(false)
                         .HasColumnType("varchar(100)")
-                        .HasColumnName("nombreCompleto");
+                        .HasColumnName("nombre");
 
                     b.Property<string>("Sexo")
                         .IsRequired()
@@ -1873,12 +1833,6 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
                 {
-                    b.HasOne("EduServer_Plataform.Domain.Models.OrganizacionSocial", "IdOrganizacionSocialNavigation")
-                        .WithMany("Estudiante")
-                        .HasForeignKey("IdOrganizacionSocial")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("FK_Estudiante_OrganizacionSocial");
-
                     b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
                         .WithMany("Estudiante")
                         .HasForeignKey("IdPersona")
@@ -1892,8 +1846,6 @@ namespace EduServer_Plataform.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("FK_Estudiante_IdTipoAdmision");
-
-                    b.Navigation("IdOrganizacionSocialNavigation");
 
                     b.Navigation("IdPersonaNavigation");
 
@@ -2032,11 +1984,6 @@ namespace EduServer_Plataform.Migrations
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Nivel", b =>
                 {
                     b.Navigation("Modulo");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.OrganizacionSocial", b =>
-                {
-                    b.Navigation("Estudiante");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>

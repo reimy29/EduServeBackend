@@ -32,7 +32,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                     IdEstudiante = e.IdEstudiante,
                     IdPersona = e.IdPersona, // Asigna IdPersona
                     IdTipoAdmision = e.IdTipoAdmision, // Asigna IdTipoAdmision
-                    NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
+                    NombreCompleto = $"{e.IdPersonaNavigation.Nombre} {e.IdPersonaNavigation.Apellido}",
+                    //NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
                 }).ToList();
 
             return estudianteDTOs;

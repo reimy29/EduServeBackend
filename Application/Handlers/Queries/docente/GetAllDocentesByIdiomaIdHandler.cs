@@ -32,7 +32,9 @@ namespace EduServer_Plataform.Application.Handlers.Queries.docente
                     IdDocente = di.IdDocenteNavigation.IdDocente,
                     IdPersona = di.IdDocenteNavigation.IdPersona,
                     Cv = di.IdDocenteNavigation.Cv,
-                    NombreCompleto = di.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
+                    // Concatenamos Nombre y Apellido para formar el NombreCompleto
+                    NombreCompleto = $"{di.IdDocenteNavigation.IdPersonaNavigation.Nombre} {di.IdDocenteNavigation.IdPersonaNavigation.Apellido}"
+                    //NombreCompleto = di.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
                 })
                 .ToListAsync(cancellationToken);
 

@@ -41,7 +41,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
                 var estudiante = new EstudianteDTO
                 {
                     IdPersona = request.IdPersona,
-                    IdOrganizacionSocial = request.IdOrganizacionSocial,
+                    OrganizacionSocial = request.OrganizacionSocial,
+                    //IdOrganizacionSocial = request.IdOrganizacionSocial,
                     IdTipoAdmision = request.IdTipoAdmision
                 };
 

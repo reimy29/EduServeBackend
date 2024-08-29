@@ -94,8 +94,8 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Unidad, UnidadDTO>();
             CreateMap<UnidadDTO, Unidad>();
 
-            CreateMap<OrganizacionSocial, OrganizacionSocialDTO>();
-            CreateMap<OrganizacionSocialDTO, OrganizacionSocial>();      
+            /*CreateMap<OrganizacionSocial, OrganizacionSocialDTO>();
+            CreateMap<OrganizacionSocialDTO, OrganizacionSocial>();*/   
         }
     }
 }

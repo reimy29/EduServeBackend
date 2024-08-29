@@ -3,6 +3,7 @@ using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
+using EduServer_Plataform.Models;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using System.Net;
@@ -45,19 +46,21 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
 
                 var listaRoles = await _userManager.GetRolesAsync(usuario);
 
+                var nombreCompleto = $"{username.Nombre} {username.Apellido}";
+
                 if (codEst != null)
                 {
                     return new UsuarioDto
                     {
                         Username = usuario.UserName,                    
-                        NombreCompleto = username.NombreCompleto,
+                        NombreCompleto = nombreCompleto,
                         Token = _jwtGenerador.Creartoken(usuario, listaRoles.ToList())
                     };
                 }
                 return new UsuarioDto
                 {
                     Username = usuario.UserName,
-                    NombreCompleto = username.NombreCompleto,
+                    NombreCompleto = nombreCompleto,
                     Token = _jwtGenerador.Creartoken(usuario, listaRoles.ToList())
                 };
             }

@@ -43,7 +43,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<Turno> Turno { get; set; }
         public virtual DbSet<Modalidad> Modalidad { get; set; }
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; }
-        public virtual DbSet<OrganizacionSocial> OrganizacionSocial { get; set; }
+        //public virtual DbSet<OrganizacionSocial> OrganizacionSocial { get; set; }
         
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -146,7 +146,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasConstraintName("FK_nivel_modulo");
             });
 
-            modelBuilder.Entity<OrganizacionSocial>(entity =>
+            /*modelBuilder.Entity<OrganizacionSocial>(entity =>
             {
                 entity.HasKey(e => e.IdOrganizacionSocial)
                     .HasName("PK_organizacionSocial");
@@ -169,7 +169,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .WithOne(e => e.IdOrganizacionSocialNavigation)
                     .HasForeignKey(e => e.IdOrganizacionSocial)
                     .HasConstraintName("FK_estudiante_organizacionSocial");
-            });
+            });*/
 
             modelBuilder.Entity<Dia>(entity =>
             {
@@ -482,9 +482,8 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsRequired();
 
                 entity.Property(e => e.Cv)
-                    .HasMaxLength(100)
-                    .IsUnicode(false)
-                    .HasColumnName("cv");
+                    .HasColumnName("cv")
+                    .HasColumnType("varbinary(max)");
 
                 entity.HasOne(d => d.IdPersonaNavigation)
                     .WithMany(p => p.Docente)
@@ -537,8 +536,14 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("idEstudiante");
 
+                entity.Property(e => e.OrganizacionSocial)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("organizacion_social");
+
                 entity.Property(e => e.IdPersona).HasColumnName("idPersona").IsRequired();
-                entity.Property(e => e.IdOrganizacionSocial).HasColumnName("idOrganizacionSocial").IsRequired(false);
+                //entity.Property(e => e.IdOrganizacionSocial).HasColumnName("idOrganizacionSocial").IsRequired(false);
                 entity.Property(e => e.IdTipoAdmision).HasColumnName("IdTipoAdmision").IsRequired();
 
 
@@ -552,11 +557,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey<Inscripcion>(i => i.IdEstudiante)
                     .HasConstraintName("FK_estudiante_inscripcion");
 
-                entity.HasOne(e => e.IdOrganizacionSocialNavigation)
+                /*entity.HasOne(e => e.IdOrganizacionSocialNavigation)
                     .WithMany(os => os.Estudiante)
                     .HasForeignKey(e => e.IdOrganizacionSocial)
                     .HasConstraintName("FK_Estudiante_OrganizacionSocial")
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.Restrict);*/
 
                 entity.HasOne(e => e.IdTipoAdmisionNavigation)
                     .WithMany(os => os.Estudiante)
@@ -926,11 +931,23 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasColumnType("date")
                     .HasColumnName("fechaNacimiento");
 
-                entity.Property(e => e.NombreCompleto)
+                /*entity.Property(e => e.NombreCompleto)
                     .IsRequired()
                     .HasMaxLength(100)
                     .IsUnicode(false)
-                    .HasColumnName("nombreCompleto");
+                    .HasColumnName("nombreCompleto");*/
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("nombre");
+
+                entity.Property(e => e.Apellido)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("apellido");
 
                 entity.Property(e => e.Sexo)
                     .IsRequired()

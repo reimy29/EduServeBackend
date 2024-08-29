@@ -50,7 +50,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                     {
                         IdDocente = docente.IdDocente,
                         IdPersona = personaDocente?.IdPersona ?? Guid.Empty,
-                        NombreCompleto = personaDocente.NombreCompleto
+                        NombreCompleto = $"{personaDocente.Nombre} {personaDocente.Apellido}"
+                        //NombreCompleto = personaDocente.NombreCompleto
                     };
                 }
 

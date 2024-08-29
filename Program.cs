@@ -27,7 +27,7 @@ using EduServer_Plataform.Infrastructure.Configuration.Dapper.Pais;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Departamento;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Provincia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAdmision;
-using EduServer_Plataform.Infrastructure.Configuration.Dapper.OrganizacionSocial;
+//using EduServer_Plataform.Infrastructure.Configuration.Dapper.OrganizacionSocial;
 using EduServer_Plataform.Infrastructure.Helpers.Middleware;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
@@ -117,7 +117,7 @@ builder.Services.AddScoped<IUnidad, UnidadRepository>();
 builder.Services.AddScoped<IDocenteIdioma, DocenteIdiomaRepository>();
 builder.Services.AddScoped<IProgramaIdioma, ProgramaIdiomaRepository>();
 builder.Services.AddScoped<ICursoExtraPrograma, CursoExtraProgramaRepository>();
-builder.Services.AddScoped<IOrganizacionSocial, OrganizacionSocialRepository>();
+//builder.Services.AddScoped<IOrganizacionSocial, OrganizacionSocialRepository>();
 
 //Filtros
 builder.Services.AddScoped(typeof(ValidarExisteEntidadById<>));

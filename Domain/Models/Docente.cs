@@ -6,7 +6,7 @@ namespace EduServer_Plataform.Models
     {
         public Guid IdDocente { get; set; }
         public Guid IdPersona { get; set; }
-        public string? Cv { get; set; }
+        public byte[]? Cv { get; set; }
 
         public virtual Persona IdPersonaNavigation { get; set; }
         public virtual ICollection<DocenteIdioma> DocenteIdioma { get; set; } = new HashSet<DocenteIdioma>();

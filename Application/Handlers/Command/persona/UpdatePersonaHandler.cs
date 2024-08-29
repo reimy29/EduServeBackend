@@ -29,7 +29,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         {
             public ValidaPersona()
             {
-                RuleFor(x => x.NombreCompleto).MaximumLength(100).WithMessage("El nombre no puede exceder los 100 caracteres");                                      
+                //RuleFor(x => x.NombreCompleto).MaximumLength(100).WithMessage("El nombre no puede exceder los 100 caracteres");
+                RuleFor(x => x.Nombre).MaximumLength(100).WithMessage("El nombre no puede exceder los 100 caracteres");
+                RuleFor(x => x.Apellido).MaximumLength(100).WithMessage("El apellido no puede exceder los 100 caracteres");
             }
         }
 
@@ -38,7 +40,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
             var persona = (Persona)_httpContextAccessor.HttpContext.Items["Persona"];
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
-            persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
+            //persona.NombreCompleto = request.NombreCompleto ?? persona.NombreCompleto;
+            persona.Nombre = request.Nombre ?? persona.Nombre;
+            persona.Apellido = request.Apellido ?? persona.Apellido;
             persona.Ci = request.Ci ?? persona.Ci;
 
             persona.FechaNacimiento = request.FechaNacimiento ?? persona.FechaNacimiento;

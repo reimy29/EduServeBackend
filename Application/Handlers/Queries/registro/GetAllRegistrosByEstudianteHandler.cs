@@ -70,7 +70,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     {
                         IdEstudiante = estudiante.IdEstudiante,
                         IdPersona = personaEstudiante.IdPersona,
-                        NombreCompleto = personaEstudiante.NombreCompleto,
+                        NombreCompleto = $"{personaEstudiante.Nombre} {personaEstudiante.Apellido}",
+                        //NombreCompleto = personaEstudiante.NombreCompleto,
                     };
                 }
 
@@ -86,7 +87,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         {
                             IdDocente = docente.IdDocente,
                             IdPersona = personaDocente.IdPersona,
-                            NombreCompleto = personaDocente.NombreCompleto,
+                            NombreCompleto = $"{personaDocente.Nombre} {personaDocente.Apellido}",
+                            //NombreCompleto = personaDocente.NombreCompleto,
                         };
                     }
 
