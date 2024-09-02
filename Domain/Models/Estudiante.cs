@@ -6,12 +6,10 @@ namespace EduServer_Plataform.Models
     {
         public Guid IdEstudiante { get; set; }
         public Guid IdPersona { get; set; }
-        public Guid? IdOrganizacionSocial { get; set; }//aqui corregi
+        public String? OrganizacionSocial { get; set; }
         public Guid IdTipoAdmision { get; set; }
-
         public virtual Persona IdPersonaNavigation { get; set; }   
         public virtual Inscripcion IdInscripcionNavigation { get; set; }
-        public virtual OrganizacionSocial IdOrganizacionSocialNavigation { get; set; }
         public virtual TipoAdmision IdTipoAdmisionNavigation { get; set; }
         public virtual ICollection<Registro> Registro { get; set; } = new HashSet<Registro>();
     }

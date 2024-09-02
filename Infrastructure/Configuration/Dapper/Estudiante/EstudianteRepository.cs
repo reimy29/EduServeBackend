@@ -83,9 +83,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
                 var estudianteCreado = await connection.QueryFirstOrDefaultAsync<EstudianteDTO>(new CommandDefinition(storeProcedure, new
                 {
                     idPersona = param.IdPersona,
-                    idOrganizacionSocial = param.IdOrganizacionSocial,
+                    OrganizacionSocial = param.OrganizacionSocial,
                     idTipoAdmision = param.IdTipoAdmision,
-                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
+                    creadoPor = userNameSesion,
                     actualizadoPor = userNameSesion,
                 },
                  commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));

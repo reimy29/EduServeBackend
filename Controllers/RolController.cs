@@ -47,7 +47,7 @@ namespace EduServer_Plataform.Controllers
         }
 
 
-        [Authorize(Roles = "SADM")]
+        //[Authorize(Roles = "ADM")]
         [HttpGet("ListRolUser/{username}")]
         public async Task<ActionResult<List<string>>> ListUserRol(string username)
         {

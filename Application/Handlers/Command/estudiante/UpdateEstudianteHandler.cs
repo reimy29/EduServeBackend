@@ -40,7 +40,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
             var estudiante = (Estudiante)_httpContextAccessor.HttpContext.Items["Estudiante"];
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
-            estudiante.IdOrganizacionSocial = request.IdOrganizacionSocial ?? estudiante.IdOrganizacionSocial;
+            estudiante.OrganizacionSocial = request.OrganizacionSocial ?? estudiante.OrganizacionSocial;
             estudiante.IdTipoAdmision = request.IdTipoAdmision ?? estudiante.IdTipoAdmision;
             estudiante.ActualizadoEn = DateTime.Now;
             estudiante.ActualizadoPor = userNameSesion;

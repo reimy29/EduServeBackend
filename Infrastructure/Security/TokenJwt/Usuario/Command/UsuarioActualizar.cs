@@ -52,7 +52,6 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
                 {
                     throw new HandlerException(HttpStatusCode.NotFound, new { info = "Usuario no encontrado", response = false });
                 }
-
                 // Verificar la contraseña actual
                 var passwordCheck = await _userManager.CheckPasswordAsync(usuario, request.CurrentPassword);
                 if (!passwordCheck)
@@ -74,7 +73,6 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Command
                         Response = true
                     };
                 }
-
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo actualizar la contraseña", response = false });
             }
         }

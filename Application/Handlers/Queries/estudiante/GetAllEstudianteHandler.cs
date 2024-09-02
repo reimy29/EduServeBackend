@@ -29,8 +29,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                    .ThenInclude(p => p.IdDepartamentoNavigation)
                .Include(e => e.IdPersonaNavigation)
                    .ThenInclude(p => p.IdProvinciaNavigation)
-               .Include(e => e.IdTipoAdmisionNavigation)
-               .Include(e => e.IdOrganizacionSocialNavigation)
+               .Include(e => e.IdTipoAdmisionNavigation)             
                .Where(e => e.Habilitado == true)
                .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
                .ToListAsync(cancellationToken);
@@ -49,10 +48,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                     Username = usuario.UserName
                 };
 
-                var tipoAdmision = _mapper.Map<TipoAdmisionDTO>(estudiante.IdTipoAdmisionNavigation);
-                var organizacionSocial = estudiante.IdOrganizacionSocialNavigation != null
-                    ? _mapper.Map<OrganizacionSocialDTO>(estudiante.IdOrganizacionSocialNavigation)
-                    : null;
+                var tipoAdmision = _mapper.Map<TipoAdmisionDTO>(estudiante.IdTipoAdmisionNavigation);            
 
                 var departamento = _mapper.Map<DepartamentoDTO>(estudiante.IdPersonaNavigation.IdDepartamentoNavigation);
                 var provincia = estudiante.IdPersonaNavigation.IdProvinciaNavigation != null
@@ -64,8 +60,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                     Usuario = usuarioResponse,
                     Persona = personaResponse,
                     Estudiante = estudianteResponse,
-                    TipoAdmision = tipoAdmision,
-                    OrganizacionSocial = organizacionSocial,
+                    TipoAdmision = tipoAdmision,                   
                     Departamento = departamento,
                     Provincia = provincia
                 };
