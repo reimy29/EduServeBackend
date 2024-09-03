@@ -37,7 +37,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<Turno> Turno { get; set; }
         public virtual DbSet<Modalidad> Modalidad { get; set; }
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; }      
-        
+      
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             var timeOnlyConverter = new TimeOnlyConverter(); // Instancia del conversor
@@ -133,7 +133,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .WithOne(m => m.IdNivelNavigation)
                     .HasForeignKey(m => m.IdNivel)
                     .HasConstraintName("FK_nivel_modulo");
-            });         
+            });
 
             modelBuilder.Entity<Dia>(entity =>
             {
@@ -428,9 +428,8 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasColumnName("idPersona");                  
 
                 entity.Property(e => e.Cv)
-                    .HasMaxLength(100)
-                    .IsUnicode(false)
-                    .HasColumnName("cv");
+                    .HasColumnName("cv")
+                    .HasColumnType("varbinary(max)");
 
                 entity.HasOne(d => d.IdPersonaNavigation)
                     .WithMany(p => p.Docente)
@@ -843,11 +842,17 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasColumnType("date")
                     .HasColumnName("fechaNacimiento");
 
-                entity.Property(e => e.NombreCompleto)
+                entity.Property(e => e.Nombre)
                     .IsRequired()
                     .HasMaxLength(100)
                     .IsUnicode(false)
-                    .HasColumnName("nombreCompleto");
+                    .HasColumnName("nombre");
+
+                entity.Property(e => e.Apellido)
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnName("apellido");
 
                 entity.Property(e => e.Sexo)
                     .IsRequired()

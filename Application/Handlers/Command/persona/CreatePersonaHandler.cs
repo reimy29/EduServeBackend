@@ -35,7 +35,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         {
             public ValidaPersona()
             {
-                RuleFor(x => x.NombreCompleto).NotEmpty().WithMessage("Ingrese el nombre completo, no se puede enviar un campo vacío");
+                //RuleFor(x => x.NombreCompleto).NotEmpty().WithMessage("Ingrese el nombre completo, no se puede enviar un campo vacío");
+                RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío");
+                RuleFor(x => x.Apellido).NotEmpty().WithMessage("Ingrese el apellido, no se puede enviar un campo vacío");
                 RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso del número telefónico es obligatorio");
                 RuleFor(x => x.Sexo).NotEmpty().WithMessage("Ingrese el dato de género, no se puede enviar un campo vacío");
                 RuleFor(x => x.IdDepartamento).NotEmpty().WithMessage("Ingrese el departamento, no puede estar un campo vacío");
@@ -65,7 +67,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
                 var persona = new PersonaDTO
                 {
-                    NombreCompleto = request.NombreCompleto,
+                    //NombreCompleto = request.NombreCompleto,
+                    Nombre = request.Nombre,
+                    Apellido = request.Apellido,
                     Ci = request.Ci,
                     Correo = request.Correo,
                     Celular = request.Celular,
@@ -107,7 +111,5 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 throw;
             }
         }
-
-
     }
 }

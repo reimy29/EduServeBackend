@@ -47,7 +47,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                     Id = usuario.Id,
                     Username = usuario.UserName
                 };
-
                 var tipoAdmision = _mapper.Map<TipoAdmisionDTO>(estudiante.IdTipoAdmisionNavigation);            
 
                 var departamento = _mapper.Map<DepartamentoDTO>(estudiante.IdPersonaNavigation.IdDepartamentoNavigation);

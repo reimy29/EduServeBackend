@@ -50,11 +50,11 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                     {
                         IdDocente = docente.IdDocente,
                         IdPersona = personaDocente?.IdPersona ?? Guid.Empty,
-                        NombreCompleto = personaDocente.NombreCompleto
+                        Nombre = personaDocente.Nombre,
+                        Apellido = personaDocente.Apellido
                     };
                 }
 
-                // Mapear información del módulo
                 if (grupo.IdModuloNavigation != null)
                 {
                     var modulo = grupo.IdModuloNavigation;

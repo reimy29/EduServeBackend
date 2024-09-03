@@ -1185,10 +1185,8 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("CreadoPor")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Cv")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
+                    b.Property<byte[]>("Cv")
+                        .HasColumnType("varbinary(max)")
                         .HasColumnName("cv");
 
                     b.Property<DateTime?>("EliminadoEn")
@@ -1329,6 +1327,13 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("date")
                         .HasColumnName("anioAdmision");
 
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("apellido");
+
                     b.Property<string>("Celular")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
@@ -1373,12 +1378,12 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idProvincia");
 
-                    b.Property<string>("NombreCompleto")
+                    b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)
                         .IsUnicode(false)
                         .HasColumnType("varchar(100)")
-                        .HasColumnName("nombreCompleto");
+                        .HasColumnName("nombre");
 
                     b.Property<string>("Sexo")
                         .IsRequired()

@@ -59,7 +59,7 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                 var fechaFinal = usuario.EndDate;
                 
 
-                var persona = _context.Persona.Where(x => x.Usuarioid == usuario.Id).Select(x => x.NombreCompleto).FirstOrDefault();
+                var persona = _context.Persona.Where(x => x.Usuarioid == usuario.Id).Select(x => new { x.Nombre, x.Apellido }).FirstOrDefault();
 
 
                 if (usuario == null)
@@ -89,14 +89,12 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                         Id = usuario.Id,
                         Token = _jwtGen.Creartoken(usuario, listaRoles.ToList()),
                         Username = usuario.UserName,
-                        NombreCompleto = persona,
+                        NombreCompleto = $"{persona.Nombre} {persona.Apellido}", // Concatenando Nombre y Apellido
                         EndDate = usuario.EndDate,
                         Response = true
                     };
                 }
-
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No autorizado", response = false });
-
             }
         }
     }

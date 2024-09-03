@@ -79,7 +79,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                 var connection = _factoryConnection.GetConnection();
                 var resultado = await connection.QueryFirstOrDefaultAsync<PersonaDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombreCompleto = param.NombreCompleto,
+                    //nombreCompleto = param.NombreCompleto,
+                    nombre = param.Nombre,
+                    apellido = param.Apellido,
                     celular = param.Celular,
                     correo = param.Correo,
                     ci = param.Ci,

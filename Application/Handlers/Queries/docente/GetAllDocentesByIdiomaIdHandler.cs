@@ -32,7 +32,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.docente
                     IdDocente = di.IdDocenteNavigation.IdDocente,
                     IdPersona = di.IdDocenteNavigation.IdPersona,
                     Cv = di.IdDocenteNavigation.Cv,
-                    NombreCompleto = di.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto
+                    Nombre = di.IdDocenteNavigation.IdPersonaNavigation.Nombre,
+                    Apellido = di.IdDocenteNavigation.IdPersonaNavigation.Apellido
                 })
                 .ToListAsync(cancellationToken);
 

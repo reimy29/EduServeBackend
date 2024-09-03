@@ -70,7 +70,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     {
                         IdEstudiante = estudiante.IdEstudiante,
                         IdPersona = personaEstudiante.IdPersona,
-                        NombreCompleto = personaEstudiante.NombreCompleto,
+                        Nombre = personaEstudiante.Nombre,
+                        Apellido = personaEstudiante.Apellido,
                     };
                 }
 
@@ -86,7 +87,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         {
                             IdDocente = docente.IdDocente,
                             IdPersona = personaDocente.IdPersona,
-                            NombreCompleto = personaDocente.NombreCompleto,
+                            Nombre = personaDocente.Nombre,
+                            Apellido = personaDocente.Apellido,
                         };
                     }
 
@@ -102,7 +104,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         registroDTO.Grupo.Modalidad = _mapper.Map<ModalidadDTO>(modalidad);
                     }
 
-                    // Mapear horarios
                     if (horariosGrupo != null && horariosGrupo.Any())
                     {
                         registroDTO.Grupo.Horarios = horariosGrupo.Select(hg => new HorarioDTO
@@ -111,16 +112,14 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                             HoraInicio = hg.IdHorarioNavigation?.HoraInicio ?? TimeSpan.Zero,
                             HoraFin = hg.IdHorarioNavigation?.HoraFin ?? TimeSpan.Zero,
                             IdDia = hg.IdHorarioNavigation?.IdDia ?? Guid.Empty,
-                            Dia = _mapper.Map<DiaDTO>(hg.IdHorarioNavigation?.IdDiaNavigation) // Mapea el día si está presente
+                            Dia = _mapper.Map<DiaDTO>(hg.IdHorarioNavigation?.IdDiaNavigation) 
                         }).ToList();
                     }
                     else
                     {
-                        // Maneja el caso donde HorarioGrupo está vacío
                         registroDTO.Grupo.Horarios = new List<HorarioDTO>();
                     }
 
-                    // Mapear modulo
                     if (modulo != null)
                     {
                         registroDTO.Grupo.Modulo = new ModuloDTO
@@ -134,10 +133,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         };
                     }
                 }
-
                 listaRegistros.Add(registroDTO);
             }
-
             return listaRegistros;
         }
     }

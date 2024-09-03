@@ -26,13 +26,14 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                .ToListAsync(cancellationToken);
 
             var estudianteDTOs = estudiantes
-                .Where(e => e.Habilitado == true) // Filtra solo los estudiantes habilitados
+                .Where(e => e.Habilitado == true)
                 .Select(e => new EstudianteDTO
                 {
                     IdEstudiante = e.IdEstudiante,
-                    IdPersona = e.IdPersona, // Asigna IdPersona
-                    IdTipoAdmision = e.IdTipoAdmision, // Asigna IdTipoAdmision
-                    NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
+                    IdPersona = e.IdPersona, 
+                    IdTipoAdmision = e.IdTipoAdmision,
+                    Nombre = e.IdPersonaNavigation.Nombre,
+                    Apellido = e.IdPersonaNavigation.Apellido,                  
                 }).ToList();
 
             return estudianteDTOs;

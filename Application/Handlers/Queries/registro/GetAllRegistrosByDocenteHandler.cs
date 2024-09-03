@@ -64,7 +64,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                         IdModulo = registro.IdGrupoNavigation.IdModuloNavigation.IdModulo,
                         Nombre = registro.IdGrupoNavigation.IdModuloNavigation.Nombre,
                         Sigla = registro.IdGrupoNavigation.IdModuloNavigation.Sigla,
-                        Estado = registro.IdGrupoNavigation.IdModuloNavigation.Estado.ToString(), // Convierte `Estado` a string si es necesario
+                        Estado = registro.IdGrupoNavigation.IdModuloNavigation.Estado.ToString(),
                         IdIdioma = registro.IdGrupoNavigation.IdModuloNavigation.IdIdioma,
                         IdNivel = registro.IdGrupoNavigation.IdModuloNavigation.IdNivel
                     };
@@ -76,7 +76,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.registro
                     {
                         IdEstudiante = registro.IdEstudianteNavigation.IdEstudiante,
                         IdPersona = registro.IdEstudianteNavigation.IdPersonaNavigation.IdPersona,
-                        NombreCompleto = registro.IdEstudianteNavigation.IdPersonaNavigation.NombreCompleto,
+                        Nombre = registro.IdEstudianteNavigation.IdPersonaNavigation.Nombre,
+                        Apellido = registro.IdEstudianteNavigation.IdPersonaNavigation.Apellido,
                         Username = registro.IdEstudianteNavigation.IdPersonaNavigation.IdUserNavigation?.UserName
                     };
                 }

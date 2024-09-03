@@ -25,6 +25,7 @@ namespace EduServer_Plataform.Controllers
         //[Authorize(Roles = "ADM, SADM")]
         [HttpPost]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
+
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<TipoAdmision>))]
         public async Task<ActionResult<EstudianteDTO>> CrearEstudiante(CreateEstudiante data)
         {
@@ -46,6 +47,7 @@ namespace EduServer_Plataform.Controllers
         [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Estudiante>))]
+
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<TipoAdmision>))]
         public async Task<ActionResult<EstudianteDTO>> UpdateEstudiante(Guid id, UpdateEstudiante data, CancellationToken cancellationToken)
         {

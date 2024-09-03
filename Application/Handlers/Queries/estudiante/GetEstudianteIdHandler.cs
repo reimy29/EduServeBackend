@@ -48,7 +48,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
             };
 
             var tipoAdmision = _mapper.Map<TipoAdmisionDTO>(estudiante.IdTipoAdmisionNavigation);           
-
             var departamento = _mapper.Map<DepartamentoDTO>(estudiante.IdPersonaNavigation.IdDepartamentoNavigation);
             var provincia = estudiante.IdPersonaNavigation.IdProvinciaNavigation != null
                 ? _mapper.Map<ProvinciaDTO>(estudiante.IdPersonaNavigation.IdProvinciaNavigation)

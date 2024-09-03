@@ -39,7 +39,9 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                     IdEstudiante = e.IdEstudiante,
                     IdPersona = e.IdPersona,
                     IdTipoAdmision = e.IdTipoAdmision,
-                    NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
+                    Nombre = e.IdPersonaNavigation.Nombre,
+                    Apellido = e.IdPersonaNavigation.Apellido,
+                    //NombreCompleto = e.IdPersonaNavigation.NombreCompleto,
                     Username = e.IdPersonaNavigation.IdUserNavigation.UserName, // Incluye Username
                     Registros = e.Registro
                         .Where(r => r.Habilitado == true) // Filtra solo los registros habilitados

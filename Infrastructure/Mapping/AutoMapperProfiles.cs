@@ -90,7 +90,6 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Turno, TurnoDTO>();
             CreateMap<TurnoDTO, Turno>();
 
-
             CreateMap<Unidad, UnidadDTO>();
             CreateMap<UnidadDTO, Unidad>();         
         }

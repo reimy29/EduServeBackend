@@ -42,7 +42,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                     {
                         IdDocente = grupo.IdDocenteNavigation.IdDocente,
                         IdPersona = grupo.IdDocenteNavigation.IdPersona,
-                        NombreCompleto = grupo.IdDocenteNavigation.IdPersonaNavigation.NombreCompleto,
+                        Nombre = grupo.IdDocenteNavigation.IdPersonaNavigation.Nombre,
+                        Apellido = grupo.IdDocenteNavigation.IdPersonaNavigation.Apellido,
                         Cv = grupo.IdDocenteNavigation.Cv
                     };
                 }
