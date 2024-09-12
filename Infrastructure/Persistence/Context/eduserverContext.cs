@@ -285,15 +285,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.Nombre)
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnName("nombre");
-
-                entity.Property(e => e.HoraInicio)
-                    .IsRequired()
-                    .HasColumnName("horainicio");
-
-                entity.Property(e => e.HoraFin)
-                    .IsRequired()
-                    .HasColumnName("horafin");
+                    .HasColumnName("nombre");               
 
                 entity.HasMany(d => d.Inscripcion)
                     .WithOne(p => p.IdCursoExtraNavigation)
@@ -610,19 +602,16 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.IdIdioma)                   
                     .HasColumnName("ididioma");
 
-                // Relación muchos a uno con Programa
                 entity.HasOne(pi => pi.IdProgramaNavigation)
                     .WithMany(p => p.ProgramaIdioma)
                     .HasForeignKey(pi => pi.IdPrograma)
                     .HasConstraintName("FK_programaidioma_programa");
 
-                // Relación muchos a uno con Idioma
                 entity.HasOne(pi => pi.IdIdiomaNavigation)
                     .WithMany(i => i.ProgramaIdioma)
                     .HasForeignKey(pi => pi.IdIdioma)
                     .HasConstraintName("FK_programaidioma_idioma");
 
-                // Índice único en IdPrograma y IdIdioma
                 entity.HasIndex(pi => new { pi.IdPrograma, pi.IdIdioma })
                     .IsUnique()
                     .HasDatabaseName("IX_ProgramaIdioma_IdPrograma_IdIdioma");

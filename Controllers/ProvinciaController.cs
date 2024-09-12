@@ -12,7 +12,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class ProvinciaController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
         public async Task<ActionResult<ProvinciaDTO>> CreateProvincia (CreateProvincia data, CancellationToken token)

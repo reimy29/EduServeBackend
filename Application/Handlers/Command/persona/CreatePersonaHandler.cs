@@ -9,6 +9,8 @@ using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.persona
@@ -34,8 +36,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         public class ValidaPersona : AbstractValidator<CreatePersona>
         {
             public ValidaPersona()
-            {
-                //RuleFor(x => x.NombreCompleto).NotEmpty().WithMessage("Ingrese el nombre completo, no se puede enviar un campo vacío");
+            {             
                 RuleFor(x => x.Nombre).NotEmpty().WithMessage("Ingrese el nombre, no se puede enviar un campo vacío");
                 RuleFor(x => x.Apellido).NotEmpty().WithMessage("Ingrese el apellido, no se puede enviar un campo vacío");
                 RuleFor(x => x.Celular).NotEmpty().WithMessage("El ingreso del número telefónico es obligatorio");
@@ -47,10 +48,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
         public async Task<PersonaUserResponseDTO> Handle(CreatePersona request, CancellationToken cancellationToken)
         {
             await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
-
             try
             {
+                var connection = _context.Database.GetDbConnection();
                 var username = await _generatorUsername.GenerateUniqueUsernameAsync("EDU", transaction);
+
                 var usuario = new UserValidate
                 {
                     UserName = username,
@@ -67,7 +69,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
                 var persona = new PersonaDTO
                 {
-                    //NombreCompleto = request.NombreCompleto,
                     Nombre = request.Nombre,
                     Apellido = request.Apellido,
                     Ci = request.Ci,
@@ -81,7 +82,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                     IdProvincia = request.IdProvincia
                 };
 
-                var personaCreada = await _personarepository.RegisterPersona(persona, cancellationToken);
+                // Use the same connection and transaction for Dapper
+                var personaCreada = await _personarepository.RegisterPersona(persona, connection, transaction.GetDbTransaction(), cancellationToken);
 
                 if (personaCreada == null)
                 {
@@ -96,7 +98,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                     EndDate = usuario.EndDate,
                     Id = usuario.Id
                 };
-               
+
                 await transaction.CommitAsync(cancellationToken);
 
                 return new PersonaUserResponseDTO
@@ -106,7 +108,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 };
             }
             catch (Exception ex)
-            {             
+            {
                 await transaction.RollbackAsync(cancellationToken);
                 throw;
             }

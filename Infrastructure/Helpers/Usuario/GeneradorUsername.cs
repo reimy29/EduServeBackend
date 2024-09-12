@@ -15,7 +15,7 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Usuario
         }
 
         public async Task<string> GenerateUniqueUsernameAsync(string baseName, IDbContextTransaction transaction)
-        {
+        {          
             string transformedYear = GetAnioTransformado();
             int nextSequenceValue = await GetNextSequenceValueFromSqlServer(transaction);
             string username = $"{baseName}{transformedYear}{nextSequenceValue}";

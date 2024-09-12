@@ -28,9 +28,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.cursoextra
             var cursoextra = (CursoExtra)_httpContextAccessor.HttpContext.Items["CursoExtra"];
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
-            cursoextra.Nombre = request.Nombre ?? cursoextra.Nombre;
-            cursoextra.HoraInicio = request.HoraInicio ?? cursoextra.HoraInicio;
-            cursoextra.HoraFin = request.HoraFin ?? cursoextra.HoraFin;
+            cursoextra.Nombre = request.Nombre ?? cursoextra.Nombre;          
             cursoextra.ActualizadoEn = DateTime.Now;
             cursoextra.ActualizadoPor = userNameSesion;
 

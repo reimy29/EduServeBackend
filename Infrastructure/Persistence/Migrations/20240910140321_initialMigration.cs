@@ -6,11 +6,15 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace EduServer_Plataform.Migrations
 {
     /// <inheritdoc />
-    public partial class addnewmodelSnapshop : Migration
+    public partial class initialMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateSequence<int>(
+                name: "UserSecuenciaUnique",
+                startValue: 50L);
+
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
@@ -58,9 +62,7 @@ namespace EduServer_Plataform.Migrations
                 {
                     IdCursoExtra = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    horainicio = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    horafin = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -79,7 +81,7 @@ namespace EduServer_Plataform.Migrations
                 {
                     idDia = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -99,7 +101,7 @@ namespace EduServer_Plataform.Migrations
                     idIdioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     sigla = table.Column<string>(type: "varchar(15)", unicode: false, maxLength: 15, nullable: false),
                     nombre = table.Column<string>(type: "varchar(60)", unicode: false, maxLength: 60, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -117,7 +119,14 @@ namespace EduServer_Plataform.Migrations
                 columns: table => new
                 {
                     idModalidad = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    nombre = table.Column<string>(type: "varchar(40)", unicode: false, maxLength: 40, nullable: false)
+                    nombre = table.Column<string>(type: "varchar(40)", unicode: false, maxLength: 40, nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    EliminadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EliminadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Habilitado = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -130,7 +139,7 @@ namespace EduServer_Plataform.Migrations
                 {
                     idNivel = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "varchar(20)", unicode: false, maxLength: 20, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -144,32 +153,12 @@ namespace EduServer_Plataform.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "organizacionSocial",
-                columns: table => new
-                {
-                    idOrganizacionSocial = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    nombre = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                    descripcion = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    EliminadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EliminadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    Habilitado = table.Column<bool>(type: "bit", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_organizacionSocial", x => x.idOrganizacionSocial);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "pais",
                 columns: table => new
                 {
                     idpais = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -190,7 +179,7 @@ namespace EduServer_Plataform.Migrations
                     nombre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     duracion = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     totalprecio = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -209,7 +198,7 @@ namespace EduServer_Plataform.Migrations
                 {
                     idTipoAdmision = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "nvarchar(40)", maxLength: 40, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -228,7 +217,7 @@ namespace EduServer_Plataform.Migrations
                 {
                     idTurno = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "varchar(40)", unicode: false, maxLength: 40, nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -355,7 +344,7 @@ namespace EduServer_Plataform.Migrations
                     horaInicio = table.Column<TimeSpan>(type: "time", nullable: false),
                     horaFin = table.Column<TimeSpan>(type: "time", nullable: false),
                     idDia = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -367,11 +356,11 @@ namespace EduServer_Plataform.Migrations
                 {
                     table.PrimaryKey("PK_horario", x => x.idHorario);
                     table.ForeignKey(
-                        name: "FK_horario_hia",
+                        name: "FK_horario_dia",
                         column: x => x.idDia,
                         principalTable: "dia",
                         principalColumn: "idDia",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -384,7 +373,7 @@ namespace EduServer_Plataform.Migrations
                     estado = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "Vigente"),
                     idIdioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idNivel = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -414,7 +403,7 @@ namespace EduServer_Plataform.Migrations
                     idDepartamento = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     idpais = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -430,7 +419,7 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idpais,
                         principalTable: "pais",
                         principalColumn: "idpais",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -440,7 +429,7 @@ namespace EduServer_Plataform.Migrations
                     idcursoextraprograma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idcursoextra = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idprograma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -456,13 +445,13 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idcursoextra,
                         principalTable: "CursoExtra",
                         principalColumn: "IdCursoExtra",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_cursoextraprograma_programa",
                         column: x => x.idprograma,
                         principalTable: "Programa",
                         principalColumn: "IdPrograma",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -472,7 +461,7 @@ namespace EduServer_Plataform.Migrations
                     idprogramaidioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idprograma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ididioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -488,13 +477,13 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.ididioma,
                         principalTable: "idioma",
                         principalColumn: "idIdioma",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_programaidioma_programa",
                         column: x => x.idprograma,
                         principalTable: "Programa",
                         principalColumn: "IdPrograma",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -505,9 +494,10 @@ namespace EduServer_Plataform.Migrations
                     nrounidad = table.Column<int>(type: "int", nullable: false),
                     nombre = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     descripcion = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    documento = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    documento = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
+                    nombredocumento = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     idmodulo = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -523,7 +513,7 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idmodulo,
                         principalTable: "modulo",
                         principalColumn: "idModulo",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -533,7 +523,7 @@ namespace EduServer_Plataform.Migrations
                     idProvincia = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     nombre = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false),
                     idDepartamento = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -557,17 +547,18 @@ namespace EduServer_Plataform.Migrations
                 columns: table => new
                 {
                     idPersona = table.Column<Guid>(type: "uniqueidentifier", nullable: false, defaultValueSql: "(newid())"),
-                    nombreCompleto = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false),
-                    celular = table.Column<long>(type: "bigint", nullable: false),
+                    nombre = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false),
+                    apellido = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false),
+                    celular = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     correo = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Ci = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    ci = table.Column<string>(type: "nvarchar(40)", maxLength: 40, nullable: true),
                     fechaNacimiento = table.Column<DateTime>(type: "date", nullable: true),
                     anioAdmision = table.Column<DateTime>(type: "date", nullable: true),
                     idDepartamento = table.Column<Guid>(type: "uniqueidentifier", unicode: false, nullable: false),
                     idProvincia = table.Column<Guid>(type: "uniqueidentifier", unicode: false, nullable: true),
-                    sexo = table.Column<int>(type: "int", unicode: false, maxLength: 10, nullable: false),
-                    usuarioid = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    sexo = table.Column<string>(type: "varchar(10)", unicode: false, maxLength: 10, nullable: false),
+                    usuarioid = table.Column<string>(type: "nvarchar(450)", nullable: true),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -589,6 +580,11 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idProvincia,
                         principalTable: "provincia",
                         principalColumn: "idProvincia");
+                    table.ForeignKey(
+                        name: "FK_persona_usuario",
+                        column: x => x.usuarioid,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -597,8 +593,8 @@ namespace EduServer_Plataform.Migrations
                 {
                     idDocente = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idPersona = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    cv = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: true),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    cv = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -613,7 +609,8 @@ namespace EduServer_Plataform.Migrations
                         name: "FK_docente_persona",
                         column: x => x.idPersona,
                         principalTable: "persona",
-                        principalColumn: "idPersona");
+                        principalColumn: "idPersona",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -622,9 +619,9 @@ namespace EduServer_Plataform.Migrations
                 {
                     idEstudiante = table.Column<Guid>(type: "uniqueidentifier", unicode: false, nullable: false),
                     idPersona = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    idOrganizacionSocial = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    OrganizacionSocial = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     IdTipoAdmision = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -640,13 +637,7 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.IdTipoAdmision,
                         principalTable: "tipoAdmision",
                         principalColumn: "idTipoAdmision",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Estudiante_OrganizacionSocial",
-                        column: x => x.idOrganizacionSocial,
-                        principalTable: "organizacionSocial",
-                        principalColumn: "idOrganizacionSocial",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_estudiante_persona",
                         column: x => x.idPersona,
@@ -662,7 +653,7 @@ namespace EduServer_Plataform.Migrations
                     idDocenteIdioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idDocente = table.Column<Guid>(type: "uniqueidentifier", unicode: false, maxLength: 40, nullable: false),
                     idIdioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -702,7 +693,7 @@ namespace EduServer_Plataform.Migrations
                     idDocente = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idModulo = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idModalidad = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -730,13 +721,13 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idDocente,
                         principalTable: "docente",
                         principalColumn: "idDocente",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_grupo_modulo",
                         column: x => x.idModulo,
                         principalTable: "modulo",
                         principalColumn: "idModulo",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -748,7 +739,7 @@ namespace EduServer_Plataform.Migrations
                     idPrograma = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     idEstudiante = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idCursoExtra = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -763,8 +754,7 @@ namespace EduServer_Plataform.Migrations
                         name: "FK_inscripcion_cursoExtra",
                         column: x => x.idCursoExtra,
                         principalTable: "CursoExtra",
-                        principalColumn: "IdCursoExtra",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "IdCursoExtra");
                     table.ForeignKey(
                         name: "FK_inscripcion_estudiante",
                         column: x => x.idEstudiante,
@@ -775,8 +765,7 @@ namespace EduServer_Plataform.Migrations
                         name: "FK_programa_inscripcion",
                         column: x => x.idPrograma,
                         principalTable: "Programa",
-                        principalColumn: "IdPrograma",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "IdPrograma");
                 });
 
             migrationBuilder.CreateTable(
@@ -787,7 +776,7 @@ namespace EduServer_Plataform.Migrations
                     nroAula = table.Column<int>(type: "int", nullable: true),
                     idHorario = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idGrupo = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -824,7 +813,7 @@ namespace EduServer_Plataform.Migrations
                     idgrupo = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idEstudiante = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     IdiomaIdIdioma = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -840,13 +829,12 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idgrupo,
                         principalTable: "grupo",
                         principalColumn: "idGrupo",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_registro_estudiante",
                         column: x => x.idEstudiante,
                         principalTable: "estudiante",
-                        principalColumn: "idEstudiante",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "idEstudiante");
                     table.ForeignKey(
                         name: "FK_registro_idioma_IdiomaIdIdioma",
                         column: x => x.IdiomaIdIdioma,
@@ -862,7 +850,7 @@ namespace EduServer_Plataform.Migrations
                     idIdioma = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idInscripcion = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     idModulo = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreadoEn = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ActualizadoPor = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ActualizadoEn = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -878,19 +866,19 @@ namespace EduServer_Plataform.Migrations
                         column: x => x.idIdioma,
                         principalTable: "idioma",
                         principalColumn: "idIdioma",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_eleccionIdioma_inscripcion",
                         column: x => x.idInscripcion,
                         principalTable: "inscripcion",
                         principalColumn: "idInscripcion",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_modulo_eleccionIdioma",
                         column: x => x.idModulo,
                         principalTable: "modulo",
                         principalColumn: "idModulo",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -981,11 +969,6 @@ namespace EduServer_Plataform.Migrations
                 name: "IX_eleccionIdioma_idModulo",
                 table: "eleccionIdioma",
                 column: "idModulo");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_estudiante_idOrganizacionSocial",
-                table: "estudiante",
-                column: "idOrganizacionSocial");
 
             migrationBuilder.CreateIndex(
                 name: "IX_estudiante_idPersona",
@@ -1081,21 +1064,15 @@ namespace EduServer_Plataform.Migrations
                 filter: "([usuarioid] IS NOT NULL)");
 
             migrationBuilder.CreateIndex(
-                name: "UQ_persona",
-                table: "persona",
-                column: "Ci",
-                unique: true,
-                filter: "[Ci] IS NOT NULL");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_programaidioma_ididioma",
                 table: "programaidioma",
                 column: "ididioma");
 
             migrationBuilder.CreateIndex(
-                name: "IX_programaidioma_idprograma",
+                name: "IX_ProgramaIdioma_IdPrograma_IdIdioma",
                 table: "programaidioma",
-                column: "idprograma");
+                columns: new[] { "idprograma", "ididioma" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_provincia_idDepartamento",
@@ -1166,9 +1143,6 @@ namespace EduServer_Plataform.Migrations
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "AspNetUsers");
-
-            migrationBuilder.DropTable(
                 name: "inscripcion");
 
             migrationBuilder.DropTable(
@@ -1205,9 +1179,6 @@ namespace EduServer_Plataform.Migrations
                 name: "tipoAdmision");
 
             migrationBuilder.DropTable(
-                name: "organizacionSocial");
-
-            migrationBuilder.DropTable(
                 name: "persona");
 
             migrationBuilder.DropTable(
@@ -1220,10 +1191,16 @@ namespace EduServer_Plataform.Migrations
                 name: "provincia");
 
             migrationBuilder.DropTable(
+                name: "AspNetUsers");
+
+            migrationBuilder.DropTable(
                 name: "departamento");
 
             migrationBuilder.DropTable(
                 name: "pais");
+
+            migrationBuilder.DropSequence(
+                name: "UserSecuenciaUnique");
         }
     }
 }

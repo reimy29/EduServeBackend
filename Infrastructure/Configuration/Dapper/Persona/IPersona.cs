@@ -10,7 +10,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
 
         Task<PersonaDTO> ObtenerPersonaId(Guid id);
 
-        Task<PersonaDTO> RegisterPersona(PersonaDTO data, CancellationToken cancellationtoken);
+        Task<PersonaDTO> RegisterPersona(PersonaDTO data, IDbConnection connection, IDbTransaction transaction, CancellationToken cancellationtoken);
 
         Task<long> UpdatePersona(PersonaDTO param);
 

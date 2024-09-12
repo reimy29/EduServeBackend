@@ -52,14 +52,6 @@ namespace EduServer_Plataform.Migrations
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
 
-                    b.Property<TimeSpan>("HoraFin")
-                        .HasColumnType("time")
-                        .HasColumnName("horafin");
-
-                    b.Property<TimeSpan>("HoraInicio")
-                        .HasColumnType("time")
-                        .HasColumnName("horainicio");
-
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)

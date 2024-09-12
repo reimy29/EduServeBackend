@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class DepartamentoController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Pais>))]
         public async Task<ActionResult<DepartamentoDTO>> CreateDepartamento (CreateDepartamento data, CancellationToken token)
