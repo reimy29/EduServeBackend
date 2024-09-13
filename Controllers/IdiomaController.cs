@@ -49,8 +49,7 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
         public async Task<IActionResult> DeleteIdioma(Guid id, CancellationToken cancellationToken)
-        {   
-            //devuelve noContent con codigo 204
+        {             
             return await Mediator.Send(new DeleteIdioma { IdIdioma = id }, cancellationToken);
         }
 
@@ -74,7 +73,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetAllIdiomasByEstudianteId { IdEstudiante = idEstudiante }, cancellationToken);
         }
         [Authorize(Roles = "ADM, SADM")]
-        [HttpGet("idioma/{idIdioma}/niveles")]
+        [HttpGet("ididioma/{idIdioma}/niveles")]
         public async Task<ActionResult<List<NivelDTO>>> GetNivelesByIdioma(Guid idIdioma, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetNivelesByIdioma { IdIdioma = idIdioma }, cancellationToken);

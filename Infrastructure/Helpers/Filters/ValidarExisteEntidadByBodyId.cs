@@ -3,6 +3,7 @@ using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Helpers.Filters
 {
@@ -32,8 +33,9 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Filters
 
                     if (idValue.HasValue && !await EntidadExiste<TEntity>(idValue.Value))
                     {
-                        context.Result = new BadRequestObjectResult(new { message = $"El {typeof(TEntity).Name} con id: {idValue} no existe" });
-                        return;
+                        /*context.Result = new BadRequestObjectResult(new { message = $"El {typeof(TEntity).Name} con id: {idValue} no existe" });
+                        return;*/
+                        throw new HandlerException(HttpStatusCode.BadRequest, new { message = $"El {typeof(TEntity).Name} no existe" });
                     }
                 }
             }
