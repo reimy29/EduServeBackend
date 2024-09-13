@@ -1,8 +1,6 @@
-﻿using EduServer_Plataform.Domain.Models;
-
-namespace EduServer_Plataform.Controllers.ModelsDTO
+﻿namespace EduServer_Plataform.Controllers.ModelsDTO
 {
-    public class CursoExtraProgramaDTO : BaseEntity
+    public class CursoExtraProgramaDTO
     {
         public Guid IdCursoExtraPrograma { get; set; }
         public Guid IdCursoExtra { get; set; }
