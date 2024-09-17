@@ -28,7 +28,33 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
 
         private async Task HandlerExceptionAsync(HttpContext context, Exception ex, ILogger<HandlerErrorMiddleware> logger)
         {
-            object? errors = null;
+            string? message = null;
+
+            switch (ex)
+            {
+                case HandlerException he:
+                    logger.LogError(ex, "Handler error");
+                    // Serializar 'Errores' a string si es un objeto
+                    message = JsonConvert.SerializeObject(he.Errores);
+                    context.Response.StatusCode = (int)he.Codigo;
+                    break;
+
+                case Exception e:
+                    logger.LogError(ex, "Server error");
+                    message = string.IsNullOrWhiteSpace(e.Message) ? "An unexpected error occurred." : e.Message;
+                    context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                    break;
+            }
+
+            context.Response.ContentType = "application/json";
+
+            var resultado = JsonConvert.SerializeObject(new
+            {
+                message = message ?? "An error occurred."  // Asegura que siempre haya un mensaje
+            });
+
+            await context.Response.WriteAsync(resultado);
+            /*object? errors = null;
 
             switch (ex)
             {
@@ -51,7 +77,7 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
 
                 await context.Response.WriteAsync(resultado);
 
-            }
+            }*/
 
         }
     }

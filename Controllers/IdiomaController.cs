@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Controllers
 
     public class IdiomaController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<IdiomaDTO>> CreateIdioma(CreateIdioma data, CancellationToken token)
         {         
@@ -74,7 +74,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetAllIdiomasByEstudianteId { IdEstudiante = idEstudiante }, cancellationToken);
         }
         [Authorize(Roles = "ADM, SADM")]
-        [HttpGet("idioma/{idIdioma}/niveles")]
+        [HttpGet("ididioma/{idIdioma}/niveles")]
         public async Task<ActionResult<List<NivelDTO>>> GetNivelesByIdioma(Guid idIdioma, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetNivelesByIdioma { IdIdioma = idIdioma }, cancellationToken);

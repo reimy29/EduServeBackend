@@ -20,7 +20,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data);
         }
-        [Authorize(Roles = "ADM, DOC, SADM")]
+        //[Authorize(Roles = "ADM, DOC, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
         public async Task<ActionResult<DocenteDTO>> CreateDocente(CreateDocente data)
