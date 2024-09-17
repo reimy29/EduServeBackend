@@ -49,8 +49,7 @@ namespace EduServer_Plataform.Controllers
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Idioma>))]
         public async Task<IActionResult> DeleteIdioma(Guid id, CancellationToken cancellationToken)
-        {   
-            //devuelve noContent con codigo 204
+        {             
             return await Mediator.Send(new DeleteIdioma { IdIdioma = id }, cancellationToken);
         }
 
