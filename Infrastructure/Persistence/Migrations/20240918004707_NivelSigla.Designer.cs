@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EduServer_Plataform.Migrations
 {
     [DbContext(typeof(eduserverContext))]
-    [Migration("20240912124704_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20240918004707_NivelSigla")]
+    partial class NivelSigla
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -54,14 +54,6 @@ namespace EduServer_Plataform.Migrations
 
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
-
-                    b.Property<TimeSpan>("HoraFin")
-                        .HasColumnType("time")
-                        .HasColumnName("horafin");
-
-                    b.Property<TimeSpan>("HoraInicio")
-                        .HasColumnType("time")
-                        .HasColumnName("horainicio");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -693,6 +685,13 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("varchar(20)")
                         .HasColumnName("nombre");
 
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("sigla");
+
                     b.HasKey("IdNivel");
 
                     b.ToTable("nivel", (string)null);
@@ -1250,11 +1249,8 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnName("IdTipoAdmision");
 
                     b.Property<string>("OrganizacionSocial")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("organizacion_social");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("OrganizacionSocial");
 
                     b.HasKey("IdEstudiante");
 
@@ -1399,7 +1395,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnName("sexo");
 
                     b.Property<string>("Usuarioid")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("usuarioid");
 
@@ -1555,14 +1550,14 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.CursoExtra", "IdCursoExtraNavigation")
                         .WithMany("CursoExtraPrograma")
                         .HasForeignKey("IdCursoExtra")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_cursoextraprograma_cursoextra");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Programa", "IdProgramaNavigation")
                         .WithMany("CursoExtraPrograma")
                         .HasForeignKey("IdPrograma")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_cursoextraprograma_programa");
 
@@ -1576,7 +1571,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Pais", "IdPaisNavigation")
                         .WithMany("Departamento")
                         .HasForeignKey("IdPais")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_departamento_pais");
 
@@ -1609,21 +1604,21 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
                         .WithMany("EleccionIdioma")
                         .HasForeignKey("IdIdioma")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_eleccionIdioma_idioma");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Inscripcion", "IdInscripcionNavigation")
                         .WithMany("EleccionIdioma")
                         .HasForeignKey("IdInscripcion")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_eleccionIdioma_inscripcion");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
                         .WithMany("EleccionIdioma")
                         .HasForeignKey("IdModulo")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_modulo_eleccionIdioma");
 
@@ -1639,7 +1634,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
                         .WithMany("Grupo")
                         .HasForeignKey("IdDocente")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_grupo_docente");
 
@@ -1653,7 +1648,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
                         .WithMany("Grupo")
                         .HasForeignKey("IdModulo")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_grupo_modulo");
 
@@ -1678,9 +1673,9 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Dia", "IdDiaNavigation")
                         .WithMany("Horario")
                         .HasForeignKey("IdDia")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_horario_hia");
+                        .HasConstraintName("FK_horario_dia");
 
                     b.Navigation("IdDiaNavigation");
                 });
@@ -1711,7 +1706,6 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.CursoExtra", "IdCursoExtraNavigation")
                         .WithMany("Inscripcion")
                         .HasForeignKey("IdCursoExtra")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("FK_inscripcion_cursoExtra");
 
                     b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
@@ -1724,7 +1718,6 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Programa", "IdProgramaNavigation")
                         .WithMany("Inscripcion")
                         .HasForeignKey("IdPrograma")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("FK_programa_inscripcion");
 
                     b.Navigation("IdCursoExtraNavigation");
@@ -1739,12 +1732,14 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
                         .WithMany("Modulo")
                         .HasForeignKey("IdIdioma")
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_modulo_mdioma");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Nivel", "IdNivelNavigation")
                         .WithMany("Modulo")
                         .HasForeignKey("IdNivel")
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_modulo_nivel");
 
@@ -1758,14 +1753,14 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
                         .WithMany("ProgramaIdioma")
                         .HasForeignKey("IdIdioma")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_programaidioma_idioma");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Programa", "IdProgramaNavigation")
                         .WithMany("ProgramaIdioma")
                         .HasForeignKey("IdPrograma")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_programaidioma_programa");
 
@@ -1791,14 +1786,14 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
                         .WithMany("Registro")
                         .HasForeignKey("IdEstudiante")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_registro_estudiante");
 
                     b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
                         .WithMany("Registro")
                         .HasForeignKey("IdGrupo")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_registro_Grupo");
 
@@ -1816,7 +1811,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
                         .WithMany("Unidad")
                         .HasForeignKey("IdModulo")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_unidad_modulo");
 
@@ -1828,6 +1823,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
                         .WithMany("Docente")
                         .HasForeignKey("IdPersona")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_docente_persona");
 
@@ -1846,7 +1842,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.TipoAdmision", "IdTipoAdmisionNavigation")
                         .WithMany("Estudiante")
                         .HasForeignKey("IdTipoAdmision")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_Estudiante_IdTipoAdmision");
 
@@ -1872,8 +1868,6 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", "IdUserNavigation")
                         .WithMany()
                         .HasForeignKey("Usuarioid")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
                         .HasConstraintName("FK_persona_usuario");
 
                     b.Navigation("IdDepartamentoNavigation");

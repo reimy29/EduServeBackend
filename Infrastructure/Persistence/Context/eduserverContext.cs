@@ -129,6 +129,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("nombre");
 
+                entity.Property(n => n.Sigla)
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnName("sigla");
+
                 entity.HasMany(n => n.Modulo)
                     .WithOne(m => m.IdNivelNavigation)
                     .HasForeignKey(m => m.IdNivel)

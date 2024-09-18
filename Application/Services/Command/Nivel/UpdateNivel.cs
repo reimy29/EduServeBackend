@@ -7,5 +7,6 @@ namespace EduServer_Plataform.Application.Services.Command.Nivel
     {
         public Guid? IdNivel { get; set; }
         public string? Nombre { get; set; }
+        public string Sigla { get; set; }
     }
 }

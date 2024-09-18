@@ -21,25 +21,26 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
         public async Task<List<GrupoDTO>> Handle(GetAllGruposByNivelModuloIdioma request, CancellationToken cancellationToken)
         {
             var grupos = await _context.Grupo
-                .Include(g => g.IdDocenteNavigation)
-                    .ThenInclude(d => d.IdPersonaNavigation)
-                .Include(g => g.IdModuloNavigation)
-                    .ThenInclude(m => m.IdNivelNavigation)
-                .Include(g => g.IdModuloNavigation)
-                    .ThenInclude(m => m.IdIdiomaNavigation)
-                .Include(g => g.IdTurnoNavigation)
-                .Include(g => g.IdModalidadNavigation)
-                .Include(g => g.HorarioGrupo)
-                    .ThenInclude(hg => hg.IdHorarioNavigation)
-                        .ThenInclude(h => h.IdDiaNavigation)
-                .Where(g => g.IdModulo == request.IdModulo
-                            && g.IdModuloNavigation.IdNivel == request.IdNivel
-                            && g.IdModuloNavigation.IdIdioma == request.IdIdioma
-                            && g.Habilitado == true
-                            && g.IdModuloNavigation.Habilitado == true
-                            && g.IdModuloNavigation.IdNivelNavigation.Habilitado == true
-                            && g.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true)
-                .ToListAsync(cancellationToken);
+        .Include(g => g.IdDocenteNavigation)
+            .ThenInclude(d => d.IdPersonaNavigation)
+        .Include(g => g.IdModuloNavigation)
+            .ThenInclude(m => m.IdNivelNavigation)
+        .Include(g => g.IdModuloNavigation)
+            .ThenInclude(m => m.IdIdiomaNavigation)
+        .Include(g => g.IdTurnoNavigation)
+        .Include(g => g.IdModalidadNavigation)
+        .Include(g => g.HorarioGrupo)
+            .ThenInclude(hg => hg.IdHorarioNavigation)
+                .ThenInclude(h => h.IdDiaNavigation)
+        .Where(g => g.IdModulo == request.IdModulo
+                    && g.IdModuloNavigation.IdNivel == request.IdNivel
+                    && g.IdModuloNavigation.IdIdioma == request.IdIdioma
+                    && g.IdTurno == request.IdTurno
+                    && g.Habilitado == true
+                    && g.IdModuloNavigation.Habilitado == true
+                    && g.IdModuloNavigation.IdNivelNavigation.Habilitado == true
+                    && g.IdModuloNavigation.IdIdiomaNavigation.Habilitado == true)
+        .ToListAsync(cancellationToken);
 
             var listaGrupos = new List<GrupoDTO>();
 
@@ -58,7 +59,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
                         IdPersona = persona.IdPersona,
                         Cv = docente.Cv,
                         Nombre = persona.Nombre,
-                        Apellido = persona.Apellido,                     
+                        Apellido = persona.Apellido,
                     };
                     grupoDTO.Docente = docenteDTO;
                 }
@@ -100,6 +101,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
 
                 listaGrupos.Add(grupoDTO);
             }
+
             return listaGrupos;
         }
     }

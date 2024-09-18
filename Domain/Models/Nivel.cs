@@ -11,6 +11,7 @@ namespace EduServer_Plataform.Domain.Models
     {
         public Guid IdNivel { get; set; }
         public string Nombre { get; set; }
+        public string Sigla { get; set; }
 
         public virtual ICollection<Modulo> Modulo { get; set; } = new HashSet<Modulo>();
     }

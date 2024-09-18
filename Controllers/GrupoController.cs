@@ -67,10 +67,10 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetGrupoId { IdGrupo = id }, cancellationToken);
         }
 
-        [HttpGet("idnivel/{idNivel}/idmodulo/{idModulo}/ididioma/{idIdioma}")]
-        public async Task<ActionResult<List<GrupoDTO>>> GetAllGruposByEstudiante(Guid idNivel, Guid idModulo, Guid idIdioma, CancellationToken cancellationToken)
+        [HttpGet("idnivel/{idNivel}/idmodulo/{idModulo}/ididioma/{idIdioma}/idturno/{idTurno}")]
+        public async Task<ActionResult<List<GrupoDTO>>> GetAllGruposByEstudiante(Guid idNivel, Guid idModulo, Guid idIdioma, Guid idTurno, CancellationToken cancellationToken)
         {
-            return await Mediator.Send(new GetAllGruposByNivelModuloIdioma { IdNivel = idNivel, IdModulo = idModulo, IdIdioma = idIdioma }, cancellationToken);
+            return await Mediator.Send(new GetAllGruposByNivelModuloIdioma { IdNivel = idNivel, IdModulo = idModulo, IdIdioma = idIdioma, IdTurno = idTurno }, cancellationToken);
         }
         [HttpGet("iddocente/{iddocente}/ididioma/{ididioma}")]
         public async Task<ActionResult<List<GrupoDTO>>> GetGruposByDocente(Guid iddocente, Guid ididioma, CancellationToken cancellationToken)

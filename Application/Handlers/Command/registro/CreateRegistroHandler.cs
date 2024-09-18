@@ -1,5 +1,6 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Registro;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
@@ -34,6 +35,20 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
         }
         public async Task<RegistroDTO> Handle(CreateRegistro request, CancellationToken cancellationToken)
         {
+            // Verificar si ya existe un registro para este estudiante en este grupo
+            var registroExistente = await _registrorepository.GetByEstudianteAndGrupo(request.IdEstudiante, request.IdGrupo);
+
+            if (Enum.TryParse<RegistroEstado>(registroExistente.Estado, out var estadoEnum))
+            {
+                if (estadoEnum != RegistroEstado.Reprobado)
+                {
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo y no ha reprobado." });
+                }
+            }
+            else
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Estado del registro no válido." });
+            }
 
             var registroData = new RegistroDTO
             {
