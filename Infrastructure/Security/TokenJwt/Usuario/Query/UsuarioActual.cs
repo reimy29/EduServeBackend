@@ -53,14 +53,14 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                     return new UsuarioDto
                     {
                         Username = usuario.UserName,                    
-                        NombreCompleto = nombreCompleto,
+                        Nombre = nombreCompleto,
                         Token = _jwtGenerador.Creartoken(usuario, listaRoles.ToList())
                     };
                 }
                 return new UsuarioDto
                 {
                     Username = usuario.UserName,
-                    NombreCompleto = nombreCompleto,
+                    Nombre = nombreCompleto,
                     Token = _jwtGenerador.Creartoken(usuario, listaRoles.ToList())
                 };
             }

@@ -89,7 +89,8 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                         Id = usuario.Id,
                         Token = _jwtGen.Creartoken(usuario, listaRoles.ToList()),
                         Username = usuario.UserName,
-                        NombreCompleto = $"{persona.Nombre} {persona.Apellido}", // Concatenando Nombre y Apellido
+                        Nombre = persona.Nombre,
+                        Apellido = persona.Apellido,
                         EndDate = usuario.EndDate,
                         Response = true
                     };
