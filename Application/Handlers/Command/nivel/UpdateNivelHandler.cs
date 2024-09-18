@@ -47,7 +47,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.nivel
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
 
+            if (await SiglaExiste(request.Sigla, cancellationToken))
+            {
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
+            }
+
             nivel.Nombre = request.Nombre ?? nivel.Nombre;
+            nivel.Sigla = request.Sigla ?? nivel.Sigla;
             nivel.ActualizadoEn = DateTime.Now;
             nivel.ActualizadoPor = userNameSesion;
 
@@ -61,6 +67,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.nivel
             return await _context.Nivel
                 .AnyAsync(i => i.Nombre == nombre && i.IdNivel != IdNivel && i.Habilitado == true, cancellationToken);
         }
-
+        private async Task<bool> SiglaExiste(string sigla, CancellationToken cancellationToken)
+        {
+            return await _context.Nivel
+                .AnyAsync(i => i.Sigla == sigla && i.Habilitado == true, cancellationToken);
+        }
     }
 }

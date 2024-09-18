@@ -69,6 +69,27 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 
             return registroList;
         }
+        public async Task<RegistroDTO> GetByEstudianteAndGrupo(Guid IdEstudiante, Guid IdGrupo)
+        {
+            var storeProcedure = "proc_obtener_registro_por_estudiante_grupo";
+            using (var connection = _factoryConnection.GetConnection())
+            {
+                try
+                {
+                    var registro = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(
+                        storeProcedure,
+                        new { IdEstudiante, IdGrupo },
+                        commandType: CommandType.StoredProcedure
+                    );
+                    return registro;
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Error al obtener el registro por estudiante y grupo", ex);
+                }
+            }
+        }
+
         public async Task<RegistroDTO> RegisterRegistro(RegistroDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_registro";

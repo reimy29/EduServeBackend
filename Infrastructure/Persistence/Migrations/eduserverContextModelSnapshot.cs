@@ -682,6 +682,13 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("varchar(20)")
                         .HasColumnName("nombre");
 
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("sigla");
+
                     b.HasKey("IdNivel");
 
                     b.ToTable("nivel", (string)null);

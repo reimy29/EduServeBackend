@@ -79,7 +79,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel
                 var connection = _factoryConnection.GetConnection();
                 var nivelCreado = await connection.QueryFirstOrDefaultAsync<NivelDTO>(new CommandDefinition(storeProcedure, new
                 {
-                    nombre = param.Nombre,                  
+                    nombre = param.Nombre,
+                    sigla = param.Sigla,
                     creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
                     actualizadoPor = userNameSesion,
                     eliminadoPor = userNameSesion,
