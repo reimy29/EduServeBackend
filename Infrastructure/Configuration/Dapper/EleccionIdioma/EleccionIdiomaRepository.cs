@@ -84,10 +84,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.EleccionIdioma
                     idInscripcion = param.IdInscripcion,
                     idIdioma = param.IdIdioma,
                     idModulo = param.IdModulo,
-                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = userNameSesion,
-                    eliminadoPor = userNameSesion,
-                    eliminadoEn = (DateTime?)null
+                    creadoPor = userNameSesion,
+                    actualizadoPor = userNameSesion
+                    
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

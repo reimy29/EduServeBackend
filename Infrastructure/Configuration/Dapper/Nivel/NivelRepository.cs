@@ -82,9 +82,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Nivel
                     nombre = param.Nombre,
                     sigla = param.Sigla,
                     creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = userNameSesion,
-                    eliminadoPor = userNameSesion,
-                    eliminadoEn = (DateTime?)null
+                    actualizadoPor = userNameSesion
+                    
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

@@ -82,9 +82,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Idioma
                     nombre = param.Nombre,
                     sigla = param.Sigla,
                     creadoPor = userNameSesion , 
-                    actualizadoPor = userNameSesion,
-                    eliminadoPor = userNameSesion,//estas dos lineas para abajo seran quitadas despues
-                    eliminadoEn = (DateTime?)null
+                    actualizadoPor = userNameSesion
+                    
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
