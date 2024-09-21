@@ -80,10 +80,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Horario
                     horaInicio = param.HoraInicio,
                     horaFin = param.HoraFin,                 
                     idDia = param.IdDia,
-                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = userNameSesion,
-                    eliminadoPor = userNameSesion,
-                    eliminadoEn = (DateTime?)null
+                    creadoPor = userNameSesion,
+                    actualizadoPor = userNameSesion
+                    
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

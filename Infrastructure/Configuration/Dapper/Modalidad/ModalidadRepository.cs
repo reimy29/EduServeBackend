@@ -80,10 +80,9 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modalidad
                 var modalidadCreado = await connection.QueryFirstOrDefaultAsync<ModalidadDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
-                    creadoPor = userNameSesion, //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = userNameSesion,
-                    eliminadoPor = userNameSesion,
-                    eliminadoEn = (DateTime?)null
+                    creadoPor = userNameSesion,
+                    actualizadoPor = userNameSesion
+                    
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 

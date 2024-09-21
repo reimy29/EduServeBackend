@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Net;
 
@@ -9,10 +10,12 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
     public class DocenteIdiomaRepository : IDocenteIdioma
     {
         private readonly IFactoryConnection _factoryConnection;
+        private readonly IUserSesion _userSesion;
 
-        public DocenteIdiomaRepository(IFactoryConnection factoryConnection)
+        public DocenteIdiomaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
         {
             _factoryConnection = factoryConnection;
+            _userSesion = userSesion;
         }
 
         public Task<long> DeleteDocenteIdioma(long id)
@@ -69,6 +72,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
         public async Task<DocenteIdiomaDTO> RegisterDocenteIdioma(DocenteIdiomaDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_docenteidioma";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
             try
             {
                 var connection = _factoryConnection.GetConnection();
@@ -76,8 +81,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.DocenteIdioma
                 {
                     idDocente = param.IdDocente,
                     idIdioma = param.IdIdioma,
-                    creadoPor = "", //aqui sera reemplazado el valor por el usuario en sesion
-                    actualizadoPor = "",
+                    creadoPor = userNameSesion,
+                    actualizadoPor = userNameSesion
                 },
                 commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
 
