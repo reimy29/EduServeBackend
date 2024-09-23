@@ -34,8 +34,10 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
             {
                 case HandlerException he:
                     logger.LogError(ex, "Handler error");
-                    // Serializar 'Errores' a string si es un objeto
-                    message = JsonConvert.SerializeObject(he.Errores);
+
+                    // Verifica si 'Errores' ya es un string (JSON) o si es un objeto para serializar
+                    message = he.Errores is string ? (string)he.Errores : JsonConvert.SerializeObject(he.Errores);
+
                     context.Response.StatusCode = (int)he.Codigo;
                     break;
 
@@ -48,37 +50,20 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
 
             context.Response.ContentType = "application/json";
 
-            var resultado = JsonConvert.SerializeObject(new
+            // Si el mensaje ya es JSON válido, no lo vuelvas a serializar
+            if (message != null && message.StartsWith("{") && message.EndsWith("}"))
             {
-                message = message ?? "An error occurred."  // Asegura que siempre haya un mensaje
-            });
-
-            await context.Response.WriteAsync(resultado);
-            /*object? errors = null;
-
-            switch (ex)
-            {
-                case HandlerException he:
-                    logger.LogError(ex, "Handler error");
-                    errors = he.Errores;
-                    context.Response.StatusCode = (int)he.Codigo;
-                    break;
-
-                case Exception e:
-                    logger.LogError(ex, "Error server");
-                    errors = string.IsNullOrWhiteSpace(e.Message) ? "error" : e.Message;
-                    context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-                    break;
+                await context.Response.WriteAsync(message);
             }
-            context.Response.ContentType = "application/json";
-            if (errors != null)
+            else
             {
-                var resultado = JsonConvert.SerializeObject(new { errors });
+                var resultado = JsonConvert.SerializeObject(new
+                {
+                    message = message ?? "An error occurred."
+                });
 
                 await context.Response.WriteAsync(resultado);
-
-            }*/
-
+            }
         }
     }
 }
