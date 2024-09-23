@@ -31,14 +31,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.turno
         }
         public async Task<TurnoDTO> Handle(CreateTurno request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de turno ya existe" });
             }
 
             var turno = new TurnoDTO
             {
-                Nombre = request.Nombre
+                Nombre = request.Nombre.Trim()
             };
 
             var nuevoturno = await _turnorepository.RegisterTurno(turno, cancellationToken);

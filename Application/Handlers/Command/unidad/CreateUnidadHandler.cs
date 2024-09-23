@@ -58,7 +58,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.unidad
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El numero de unidad ya existe" });
             }
 
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
@@ -71,8 +71,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.unidad
             var unidadData = new UnidadDTO
             {
                 NroUnidad = request.NroUnidad,
-                Nombre = request.Nombre,
-                Descripcion = request.Descripcion,
+                Nombre = request.Nombre.Trim(),
+                Descripcion = request.Descripcion.Trim(),
                 Documento = request.Documento,
                 NombreDocumento = request.NombreDocumento,
                 IdModulo = request.IdModulo

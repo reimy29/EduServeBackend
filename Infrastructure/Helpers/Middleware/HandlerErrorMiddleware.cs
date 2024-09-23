@@ -35,6 +35,7 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
                 case HandlerException he:
                     logger.LogError(ex, "Handler error");
                     // Serializar 'Errores' a string si es un objeto
+                    //message = he.Message;
                     message = JsonConvert.SerializeObject(he.Errores);
                     context.Response.StatusCode = (int)he.Codigo;
                     break;
@@ -77,8 +78,8 @@ namespace EduServer_Plataform.Infrastructure.Helpers.Middleware
 
                 await context.Response.WriteAsync(resultado);
 
-            }*/
-
+            }
+*/
 
         }
     }

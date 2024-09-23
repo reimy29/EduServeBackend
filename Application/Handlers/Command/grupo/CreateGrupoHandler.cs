@@ -49,9 +49,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
 
         public async Task<GrupoDTO> Handle(CreateGrupo request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de grupo ya existe" });
             }         
 
          /*   if (await CuentaZoomExiste(request.CuentaZoom, cancellationToken))
@@ -66,12 +66,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
 
             var grupo = new GrupoDTO
             {
-                Nombre = request.Nombre,
+                Nombre = request.Nombre.Trim(),
                 Cupos = request.Cupos,
-                CuentaZoom = request.CuentaZoom,
-                ContrasenaZoom = request.ContrasenaZoom,
-                NombreAuxiliar = request.NombreAuxiliar,
-                CelularAuxiliar = request.CelularAuxiliar,
+                CuentaZoom = request.CuentaZoom.Trim(),
+                ContrasenaZoom = request.ContrasenaZoom.Trim(),
+                NombreAuxiliar = request.NombreAuxiliar?.Trim(),
+                CelularAuxiliar = request.CelularAuxiliar?.Trim(),
                 IdTurno = request.IdTurno,
                 IdModulo = request.IdModulo,
                 IdDocente = request.IdDocente,

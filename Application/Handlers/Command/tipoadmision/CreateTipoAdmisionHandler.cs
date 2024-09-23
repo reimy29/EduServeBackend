@@ -38,14 +38,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.tipoadmision
 
         public async Task<TipoAdmisionDTO> Handle(CreateTipoAdmision request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de admision ya existe" });
             }
 
             var tipoadmisionData = new TipoAdmisionDTO
             {
-                Nombre = request.Nombre
+                Nombre = request.Nombre.Trim()
             };
 
             var nuevoTipoAdmision = await _tipoadmisionrepository.RegisterTipoAdmision(tipoadmisionData, cancellationToken);

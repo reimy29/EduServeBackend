@@ -45,15 +45,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.programa
        
         public async Task<ProgramaDTO> Handle(CreatePrograma request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de programa ya existe" });
             }
         
             var programaData = new ProgramaDTO
             {
-                Nombre = request.Nombre,
-                Duracion = request.Duracion,
+                Nombre = request.Nombre.Trim(),
+                Duracion = request.Duracion.Trim(),
                 TotalPrecio = request.TotalPrecio
             };
 

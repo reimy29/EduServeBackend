@@ -42,20 +42,20 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
         }
         public async Task<ModuloDTO> Handle(CreateModulo request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, request.IdIdioma,  cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), request.IdIdioma,  cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de modulo ya existe" });
             }
 
-            if (await SiglaExiste(request.Sigla, request.IdIdioma, cancellationToken))
+            if (await SiglaExiste(request.Sigla.Trim(), request.IdIdioma, cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla de modulo ya existe" });
             }  
 
             var moduloData = new ModuloDTO
             {
-                Nombre = request.Nombre,
-                Sigla = request.Sigla,
+                Nombre = request.Nombre.Trim(),
+                Sigla = request.Sigla.Trim(),
                 IdNivel = request.IdNivel,
                 IdIdioma = request.IdIdioma,
             };

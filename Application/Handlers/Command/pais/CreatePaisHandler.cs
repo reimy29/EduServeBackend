@@ -38,14 +38,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.pais
 
         public async Task<PaisDTO> Handle(CreatePais request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de pais ya existe" });
             }
 
             var paisData = new PaisDTO
             {
-                Nombre = request.Nombre
+                Nombre = request.Nombre.Trim()
             };
 
             var nuevoPais = await _paisrepository.RegisterPais(paisData, cancellationToken);

@@ -69,11 +69,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
 
                 var persona = new PersonaDTO
                 {
-                    Nombre = request.Nombre,
-                    Apellido = request.Apellido,
-                    Ci = request.Ci,
-                    Correo = request.Correo,
-                    Celular = request.Celular,
+                    Nombre = request.Nombre.Trim(),
+                    Apellido = request.Apellido.Trim(),
+                    Ci = request.Ci.Trim(),
+                    Correo = request.Correo.Trim(),
+                    Celular = request.Celular.Trim(),
                     Sexo = request.Sexo,
                     AnioAdmision = request.AnioAdmision,
                     FechaNacimiento = request.FechaNacimiento,

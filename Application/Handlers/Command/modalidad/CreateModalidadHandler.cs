@@ -37,14 +37,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.modalidad
 
         public async Task<ModalidadDTO> Handle(CreateModalidad request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de modalidad ya existe" });
             }
 
             var modalidadData = new ModalidadDTO
             {
-                Nombre = request.Nombre
+                Nombre = request.Nombre.Trim()
             };
 
             var nuevoModalidad = await _modalidadrepository.RegisterModalidad(modalidadData, cancellationToken);

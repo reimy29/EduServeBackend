@@ -41,14 +41,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.Departamento
         
         public async Task<DepartamentoDTO> Handle(CreateDepartamento request,  CancellationToken cancellationToken)
         {
-                if (await NombreExiste(request.Nombre, cancellationToken))
+                if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
                 {
-                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de departamento ya existe" });
                 }
 
                 var departamentoData = new DepartamentoDTO
                 {
-                    Nombre = request.Nombre,
+                    Nombre = request.Nombre.Trim(),
                     IdPais = request.IdPais
                 };
 

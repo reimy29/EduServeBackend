@@ -35,7 +35,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.inscripcion
             {
       
                /* MetodoPago = request.MetodoPago,*/
-                Descripcion = request.Descripcion,
+                Descripcion = request.Descripcion.Trim(),
                 IdPrograma = request.IdPrograma,
                 IdEstudiante = request.IdEstudiante,
                 IdCursoExtra = request.IdCursoExtra

@@ -35,20 +35,20 @@ namespace EduServer_Plataform.Application.Handlers.Command.idioma
         }
         public async Task<IdiomaDTO> Handle(CreateIdioma request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de idioma ya existe" });
             }
 
-            if (await SiglaExiste(request.Sigla, cancellationToken))
+            if (await SiglaExiste(request.Sigla.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La sigla de idoma ya existe" });
             }
 
             var idiomaData = new IdiomaDTO
             {
-                Nombre = request.Nombre,
-                Sigla = request.Sigla
+                Nombre = request.Nombre.Trim(),
+                Sigla = request.Sigla.Trim()
 
             };
 

@@ -43,15 +43,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.horario
 
         public async Task<HorarioDTO> Handle(CreateHorario request, CancellationToken cancellationToken)
         {
-            if (await HoraInicioExiste(request.HoraInicio, cancellationToken))
+            /*if (await HoraInicioExiste(request.HoraInicio, cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La fecha de inicio ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La hora de inicio ya existe" });
             }
 
             if (await HoraFinExiste(request.HoraFin, cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La fecha de salida ya existe" });
-            }
+            }*/
 
             var horarioData = new HorarioDTO
             {

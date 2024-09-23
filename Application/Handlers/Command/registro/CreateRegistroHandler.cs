@@ -42,7 +42,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
             {
                 if (estadoEnum != RegistroEstado.Reprobado)
                 {
-                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo y no ha reprobado." });
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo." });
                 }
             }
             else

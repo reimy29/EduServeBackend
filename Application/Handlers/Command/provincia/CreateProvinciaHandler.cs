@@ -40,14 +40,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.provincia
         }
         public async Task<ProvinciaDTO> Handle(CreateProvincia request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de provincia ya existe" });
             }
 
             var provinciaData = new ProvinciaDTO
             {
-                Nombre = request.Nombre,
+                Nombre = request.Nombre.Trim(),
                 IdDepartamento = request.IdDepartamento
             };
 

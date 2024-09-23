@@ -37,14 +37,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.dia
 
         public async Task<DiaDTO> Handle(CreateDia request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre, cancellationToken))
+            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
             {
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre ya existe" });
             }
 
             var diaData = new DiaDTO
             {
-                Nombre = request.Nombre
+                Nombre = request.Nombre.Trim()
             };
 
             var nuevoDia = await _diarepository.RegisterDia(diaData, cancellationToken);
