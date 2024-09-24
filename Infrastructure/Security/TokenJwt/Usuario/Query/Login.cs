@@ -67,10 +67,10 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                     throw new HandlerException(HttpStatusCode.NotFound, new { info = "No se encontró el usuario", response = false });
                 }
 
-                if (fechaFinal < fechaActual)
+               /* if (fechaFinal < fechaActual)
                 {
                     throw new HandlerException(HttpStatusCode.Conflict, new { info = "Hola, parece que ha pasado un tiempo desde que cambiaste tu contraseña por última vez. Por tu seguridad, te recomendamos que actualices tu contraseña ahora.", response = false });
-                }
+                }*/
 
                 //if (persona == null)
                 //{
@@ -95,7 +95,7 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.Usuario.Query
                         Response = true
                     };
                 }
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No autorizado", response = false });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Usuario o contraseña incorrectos", response = false });
             }
         }
     }
