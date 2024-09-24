@@ -15,7 +15,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class TurnoController : CustomControllerBase
     {
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<TurnoDTO>> CreateTurno(CreateTurno data, CancellationToken token)
         {

@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
@@ -69,7 +70,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 
             return registroList;
         }
-        public async Task<RegistroDTO> GetByEstudianteAndGrupo(Guid IdEstudiante, Guid IdGrupo)
+        /*public async Task<RegistroDTO> GetByEstudianteAndGrupo(Guid IdEstudiante, Guid IdGrupo)
         {
             var storeProcedure = "proc_obtener_registro_por_estudiante_grupo";
             using (var connection = _factoryConnection.GetConnection())
@@ -88,30 +89,51 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                     throw new Exception("Error al obtener el registro por estudiante y grupo", ex);
                 }
             }
-        }
+        }*/
 
         public async Task<RegistroDTO> RegisterRegistro(RegistroDTO param, CancellationToken cancellationToken)
         {
-            var storeProcedure = "proc_reg_registro";
+            var storeProcedureCheck = "proc_obtener_registro_por_estudiante_grupo";
+            var storeProcedureInsert = "proc_reg_registro";
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             try
             {
-                var connection = _factoryConnection.GetConnection();
-                var resultado = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(new CommandDefinition(storeProcedure, new
+                using (var connection = _factoryConnection.GetConnection())
                 {
-                    fechaRegistro = param.FechaRegistro,                   
-                    notaFinal = param.NotaFinal,
-                    totalPrecio = param.TotalPrecio,
-                    idGrupo = param.IdGrupo,
-                    idEstudiante = param.IdEstudiante,
-                    creadoPor = userNameSesion,
-                    actualizadoPor = userNameSesion,
-                },
-                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+                    // Verificar si ya existe un registro para este estudiante en este grupo
+                    var registroExistente = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(
+                        storeProcedureCheck,
+                        new { IdEstudiante = param.IdEstudiante, IdGrupo = param.IdGrupo },
+                        commandType: CommandType.StoredProcedure
+                    );
 
-                _factoryConnection.CloseConnection();
-                return resultado;
+                    if (registroExistente != null)
+                    {
+                        // Verificar si el registro previo está en estado "Reprobado"
+                        if (Enum.TryParse<RegistroEstado>(registroExistente.Estado, out var estadoEnum) && estadoEnum != RegistroEstado.Reprobado)
+                        {
+                            // Si el registro previo no está en estado "Reprobado", lanzar excepción
+                            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo." });
+                        }
+                    }
+
+                    // Si no existe o está en estado "Reprobado", proceder a insertar un nuevo registro
+                    var resultado = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(
+                        new CommandDefinition(storeProcedureInsert, new
+                        {
+                            fechaRegistro = param.FechaRegistro,
+                            notaFinal = param.NotaFinal,
+                            totalPrecio = param.TotalPrecio,
+                            idGrupo = param.IdGrupo,
+                            idEstudiante = param.IdEstudiante,
+                            creadoPor = userNameSesion,
+                            actualizadoPor = userNameSesion,
+                        },
+                        commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken));
+
+                    return resultado;
+                }
             }
             catch (Exception e)
             {
