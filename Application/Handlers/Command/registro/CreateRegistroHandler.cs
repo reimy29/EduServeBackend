@@ -35,21 +35,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
         }
         public async Task<RegistroDTO> Handle(CreateRegistro request, CancellationToken cancellationToken)
         {
-            // Verificar si ya existe un registro para este estudiante en este grupo
-            var registroExistente = await _registrorepository.GetByEstudianteAndGrupo(request.IdEstudiante, request.IdGrupo);
-
-            if (Enum.TryParse<RegistroEstado>(registroExistente.Estado, out var estadoEnum))
-            {
-                if (estadoEnum != RegistroEstado.Reprobado)
-                {
-                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo." });
-                }
-            }
-            else
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Estado del registro no válido." });
-            }
-
             var registroData = new RegistroDTO
             {
                 FechaRegistro = request.FechaRegistro,
@@ -58,15 +43,15 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 TotalPrecio = request.TotalPrecio,
                 IdGrupo = request.IdGrupo,
                 IdEstudiante = request.IdEstudiante
-
             };
 
+            // Registrar el nuevo registro
             var nuevoRegistro = await _registrorepository.RegisterRegistro(registroData, cancellationToken);
-
             if (nuevoRegistro == null)
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del registro, verifique que los datos enviados sean validos" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del registro, verifique que los datos enviados sean válidos" });
             }
+
             return nuevoRegistro;
         }
     }

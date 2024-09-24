@@ -4,7 +4,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 {
     public interface IRegistro
     {
-        Task<RegistroDTO> GetByEstudianteAndGrupo(Guid IdEstudiante, Guid IdGrupo);
+        //Task<RegistroDTO> GetByEstudianteAndGrupo(Guid IdEstudiante, Guid IdGrupo);
         Task<IEnumerable<RegistroDTO>> ObtenerRegistro();
 
         Task<RegistroDTO> ObtenerRegistroId(Guid id);
