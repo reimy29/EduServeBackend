@@ -110,11 +110,17 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 
                     if (registroExistente != null)
                     {
-                        // Verificar si el registro previo está en estado "Reprobado"
-                        if (Enum.TryParse<RegistroEstado>(registroExistente.Estado, out var estadoEnum) && estadoEnum != RegistroEstado.Reprobado)
+                        if (Enum.TryParse<RegistroEstado>(registroExistente.Estado, out var estadoEnum))
                         {
-                            // Si el registro previo no está en estado "Reprobado", lanzar excepción
-                            throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo." });
+                            if (estadoEnum != RegistroEstado.Reprobado)
+                            {
+                                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo." });
+                            }
+                        }
+                        else
+                        {
+                            // Si no es capaz de convertir el estado, podría haber un problema en la base de datos o en la asignación
+                            throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al procesar el estado del registro." });
                         }
                     }
 
