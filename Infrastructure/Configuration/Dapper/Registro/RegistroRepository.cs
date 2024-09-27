@@ -112,14 +112,21 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                     {
                         if (Enum.TryParse<RegistroEstado>(registroExistente.Estado, out var estadoEnum))
                         {
-                            if (estadoEnum != RegistroEstado.Reprobado)
+                            if (estadoEnum == RegistroEstado.Aprobado)
+                            {
+                                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Estudiante vencio este modulo." });
+                            }
+                            else if (estadoEnum == RegistroEstado.Progreso)
+                            {
+                                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "Estudiante ya esta cursando este modulo." });
+                            }
+                            else if (estadoEnum != RegistroEstado.Reprobado)
                             {
                                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El estudiante ya está registrado en este grupo." });
                             }
                         }
                         else
                         {
-                            // Si no es capaz de convertir el estado, podría haber un problema en la base de datos o en la asignación
                             throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al procesar el estado del registro." });
                         }
                     }
