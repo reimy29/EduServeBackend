@@ -21,8 +21,8 @@ namespace EduServer_Plataform.Application.Handlers.Queries.departamento
         public async Task<List<DepartamentoDTO>> Handle(GetAllDepartamentoIdPais request, CancellationToken cancellationToken)
         {
             var departamentos = await _context.Departamento
-                .Where(d => d.IdPais == request.IdPais)
-                .OrderByDescending(e => e.CreadoEn)
+                .Where(d => d.IdPais == request.IdPais && d.Habilitado == true) // Filtrar por IdPais y Habilitado
+                .OrderByDescending(e => e.CreadoEn) // Ordenar de forma descendente
                 .ToListAsync(cancellationToken);
             return _mapper.Map<List<DepartamentoDTO>>(departamentos);
         }

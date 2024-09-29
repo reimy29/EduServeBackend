@@ -150,7 +150,15 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
             }
             catch (Exception e)
             {
+                if (e is HandlerException)
+                {
+                    // No modificamos los mensajes de HandlerException, los lanzamos tal cual
+                    throw;
+                }
+
+                // Si es cualquier otro tipo de excepción, lanzamos el error genérico
                 throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de los registros", server = e });
+                //throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de los registros", server = e });
             }
         }
 
