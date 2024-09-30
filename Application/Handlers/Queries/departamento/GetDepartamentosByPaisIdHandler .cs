@@ -24,7 +24,6 @@ namespace EduServer_Plataform.Application.Handlers.Queries.departamento
                 .Where(d => d.IdPais == request.IdPais && d.Habilitado == true) // Filtrar por IdPais y Habilitado
                 .OrderByDescending(e => e.CreadoEn) // Ordenar de forma descendente
                 .ToListAsync(cancellationToken);
-
             return _mapper.Map<List<DepartamentoDTO>>(departamentos);
         }
     }
