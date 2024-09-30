@@ -43,21 +43,11 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteGrupo { IdGrupo = id }, token);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<List<GrupoDTO>>> GetAllGrupo(CancellationToken token)
         {
-            // Envía una solicitud al Mediator para obtener todos los grupos
-            var grupos = await Mediator.Send(new GetAllGrupo(), token);
-
-            // Verifica si los grupos son nulos o vacíos
-            if (grupos == null || !grupos.Any())
-            {
-                return NotFound("No se encontraron grupos.");
-            }
-
-            // Devuelve una respuesta HTTP 200 OK con la lista de grupos
-            return Ok(grupos);
+            return await Mediator.Send(new GetAllGrupo());
         }
         [Authorize(Roles = "ADM, SADM")]
         [HttpGet("{id}")]
