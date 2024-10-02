@@ -25,6 +25,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.grupo
         public async Task<List<GrupoDTO>> Handle(GetAllGrupo request, CancellationToken cancellationToken)
         {
             var grupos = await _context.Grupo
+                .Where(g => g.Habilitado == true)
                 .Include(g => g.IdDocenteNavigation)
                     .ThenInclude(d => d.IdPersonaNavigation)
                 .Include(g => g.IdModuloNavigation)

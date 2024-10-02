@@ -43,7 +43,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteGrupo { IdGrupo = id }, token);
         }
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet()]
         public async Task<ActionResult<List<GrupoDTO>>> GetAllGrupo(CancellationToken token)
         {
