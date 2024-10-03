@@ -22,8 +22,7 @@ namespace EduServer_Plataform.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.HasSequence<int>("UserSecuenciaUnique")
-                .StartsAt(50L);
+            modelBuilder.HasSequence<int>("UserSecuenciaUnique");
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.CursoExtra", b =>
                 {
