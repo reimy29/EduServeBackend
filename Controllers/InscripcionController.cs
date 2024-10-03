@@ -1,4 +1,5 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Inscripcion;
+using EduServer_Plataform.Application.Services.Queries.Inscripcion;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
@@ -34,6 +35,18 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteInscripcion { IdInscripcion = id }, token);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpGet("{id}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Inscripcion>))]
+        public async Task<ActionResult<InscripcionDTO>> GetOneInscripcion(Guid id, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetInscripcionId { IdInscripcion = id }, cancellationToken);
+        }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpGet()]
+        public async Task<ActionResult<IEnumerable<InscripcionDTO>>> GetAllInscripcion()
+        {
+            return await Mediator.Send(new GetAllInscripcion());
+        }
     }
 }
