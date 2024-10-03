@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class ModalidadController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<ModalidadDTO>> CreateModalidad(CreateModalidad data, CancellationToken token)
         {

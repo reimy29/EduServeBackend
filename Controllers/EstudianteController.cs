@@ -22,7 +22,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(data);
         }
 
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Persona>))]
 

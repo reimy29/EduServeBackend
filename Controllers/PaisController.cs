@@ -12,7 +12,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class PaisController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<PaisDTO>> CreatePais (CreatePais data, CancellationToken token)
         {

@@ -13,7 +13,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class PersonaController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Provincia>))]

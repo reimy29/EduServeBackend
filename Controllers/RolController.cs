@@ -11,7 +11,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class RolController : CustomControllerBase
     {
-        //[Authorize(Roles = "SADM")]
+        [Authorize(Roles = "SADM")]
         [HttpPost]
         public async Task<ActionResult<Unit>> RegisterRol(NuevoRol.Crear parametro)
         {
@@ -32,7 +32,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new ListadoRol.lista());
         }
 
-        //[Authorize(Roles = "ADM,SADM")]
+        [Authorize(Roles = "ADM,SADM")]
         [HttpPost("AddRolUser")]
         public async Task<ActionResult<Unit>> AddRolUser(UsuarioRol.AddROl parametro)
         {
@@ -47,7 +47,7 @@ namespace EduServer_Plataform.Controllers
         }
 
 
-        //[Authorize(Roles = "ADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("ListRolUser/{username}")]
         public async Task<ActionResult<List<string>>> ListUserRol(string username)
         {
