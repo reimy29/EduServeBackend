@@ -10,7 +10,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class UserController : CustomControllerBase
     {
-       // [Authorize(Roles = "ADM, SADM")]
+        //[Authorize(Roles = "ADM, SADM")]
         [HttpPost("login")]
         public async Task<ActionResult<UsuarioDto>> Login(Login.Ejecuta parametro)
         {

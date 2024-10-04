@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Controllers
 
     public class IdiomaController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<IdiomaDTO>> CreateIdioma(CreateIdioma data, CancellationToken token)
         {         

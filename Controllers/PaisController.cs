@@ -12,7 +12,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class PaisController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         public async Task<ActionResult<PaisDTO>> CreatePais (CreatePais data, CancellationToken token)
         {
@@ -40,7 +40,6 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new GetAllPais());
         }
         [Authorize(Roles = "ADM, SADM")]
-        // GET("{id}"): getOnePais
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
         public async Task<ActionResult<PaisDTO>> GetOnePais(Guid id, CancellationToken cancellationToken)

@@ -14,7 +14,7 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class ModuloController : CustomControllerBase
     {
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Idioma>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Nivel>))]

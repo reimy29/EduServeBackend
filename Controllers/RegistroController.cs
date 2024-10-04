@@ -21,7 +21,7 @@ namespace EduServer_Plataform.Controllers
         {
             _mediator = mediator;
         }
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Grupo>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Estudiante>))]
@@ -29,7 +29,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-        //[Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
         public async Task<ActionResult<RegistroDTO>> UpdateRegistro(Guid id, UpdateRegistro data, CancellationToken cancellationToken)
@@ -57,13 +57,13 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetRegistroId { IdRegistro = id }, cancellationToken);
         }
-        //[Authorize(Roles = "ADM, SADM, EST, DOC")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet("idestudiante/{idEstudiante}/ididioma/{idIdioma}/estado/{estado}")]
         public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByFilters(Guid idEstudiante, Guid idIdioma, RegistroEstado estado, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAllRegistrosByEstudiante { IdEstudiante = idEstudiante, IdIdioma = idIdioma, Estado = estado}, cancellationToken);
         }
-        //[Authorize(Roles = "ADM, SADM, EST, DOC")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet("iddocente/{idDocente}/ididioma/{idIdioma}/idgrupo/{idGrupo}/estado/{estado}")]
         public async Task<ActionResult<List<RegistroDTO>>> GetAllRegistrosByDocente(Guid idDocente, Guid idIdioma, Guid idGrupo, RegistroEstado estado, CancellationToken cancellationToken)
         {
