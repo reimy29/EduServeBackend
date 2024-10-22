@@ -16,5 +16,24 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public ModuloDTO Modulo { get; set; }
         public DocenteDTO Docente { get; set; }
         public IdiomaDTO Idioma { get; set; }
+
+        // Notas del Bloque 1
+        public float ParticipacionBloque1 { get; set; }
+        public float WritingBloque1 { get; set; }
+        public float SpeakingBloque1 { get; set; }
+        public float TareasBloque1 { get; set; }
+        public float ExamenBloque1 { get; set; }
+        public float? PromedioBloque1 { get; set; }
+
+        // Notas del Bloque 2
+        public float ParticipacionBloque2 { get; set; }
+        public float WritingBloque2 { get; set; }
+        public float SpeakingBloque2 { get; set; }
+        public float TareasBloque2 { get; set; }
+        public float ExamenBloque2 { get; set; }
+        public float? PromedioBloque2 { get; set; }
+        // Puntos Extras
+        public float PuntosExtras { get; set; }
+
     }
 }

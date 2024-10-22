@@ -71,6 +71,75 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasDefaultValue(0)
                     .HasColumnName("notafinal");
 
+                //BLOQUE 1 DE NOTA DE 50%
+
+                entity.Property(e => e.ParticipacionBloque1)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("participacionbloque1");
+
+                entity.Property(e => e.WritingBloque1)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("writingbloque1");
+
+                entity.Property(e => e.SpeakingBloque1)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("speakingbloque1");
+
+                entity.Property(e => e.TareasBloque1)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("tareasbloque1");
+
+                entity.Property(e => e.ExamenBloque1)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("examenbloque1");
+
+                entity.Property(e => e.PromedioBloque1) 
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("promediobloque1");
+
+                //BLOQUE 2 DE NOTA DE 50%
+
+                entity.Property(e => e.ParticipacionBloque2)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("participacionbloque2");
+
+                entity.Property(e => e.WritingBloque2)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("writingbloque2");
+
+                entity.Property(e => e.SpeakingBloque2)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("speakingbloque2");
+
+                entity.Property(e => e.TareasBloque2)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("tareasbloque2");
+
+                entity.Property(e => e.ExamenBloque2)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("examenbloque2");
+
+                entity.Property(e => e.PromedioBloque2)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("promediobloque2");
+
+                entity.Property(e => e.PuntosExtras)
+                    .IsRequired(false)
+                    .HasDefaultValue(0)
+                    .HasColumnName("puntosextras");
+
                 entity.Property(e => e.TotalPrecio)
                     .IsRequired()
                     .HasColumnName("totalprecio");
@@ -878,7 +947,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasConstraintName("FK_persona_provincia");
             });
             
-            modelBuilder.HasSequence<int>("UserSecuenciaUnique").StartsAt(50);
+            modelBuilder.HasSequence<int>("UserSecuenciaUnique").StartsAt(1);
             OnModelCreatingPartial(modelBuilder);
             }
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);

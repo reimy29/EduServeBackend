@@ -137,6 +137,22 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                         {
                             fechaRegistro = param.FechaRegistro,
                             notaFinal = param.NotaFinal,
+                            //BLOQUE 1
+                            participacionbloque1 = param.ParticipacionBloque1,
+                            writingbloque1 = param.WritingBloque1,
+                            speakingbloque1 = param.SpeakingBloque1,
+                            tareasbloque1 = param.TareasBloque1,
+                            examenbloque1 =param.ExamenBloque1,
+                            promediobloque1 = param.PromedioBloque1,
+                            //BLOQUE 2
+                            participacionbloque2 = param.ParticipacionBloque2,
+                            writingbloque2 = param.WritingBloque2,
+                            speakingbloque2 = param.SpeakingBloque2,
+                            tareasbloque2 = param.TareasBloque2,
+                            examenbloque2 = param.ExamenBloque2,
+                            promediobloque2 = param.PromedioBloque2,
+                            //PUNTOS EXTRAS
+                            puntosextras = param.PuntosExtras,
                             totalPrecio = param.TotalPrecio,
                             idGrupo = param.IdGrupo,
                             idEstudiante = param.IdEstudiante,
@@ -162,9 +178,65 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
             }
         }
 
-        public Task<long> UpdateRegistro(RegistroDTO param)
+        public async Task<long> UpdateRegistro(RegistroDTO param)
+        {
+            var storeProcedure = "proc_update_registro";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+
+            try
+            {
+                using (var connection = _factoryConnection.GetConnection())
+                {
+                    // Ejecutar el procedimiento almacenado para actualizar el registro
+                    var resultado = await connection.ExecuteAsync(
+                        storeProcedure,
+                        new
+                        {
+                            idregistro = param.IdRegistro,
+                            fechaRegistro = param.FechaRegistro,
+                            notaFinal = param.NotaFinal,
+                            totalPrecio = param.TotalPrecio,
+                            idGrupo = param.IdGrupo,
+                            idEstudiante = param.IdEstudiante,
+                            //BLOQUE 1
+                            participacionbloque1 = param.ParticipacionBloque1,
+                            writingbloque1 = param.WritingBloque1,
+                            speakingbloque1 = param.SpeakingBloque1,
+                            tareasbloque1 = param.TareasBloque1,
+                            examenbloque1 = param.ExamenBloque1,
+                            promediobloque1 = param.PromedioBloque1,
+                            //BLOQUE 2
+                            participacionbloque2 = param.ParticipacionBloque2,
+                            writingbloque2 = param.WritingBloque2,
+                            speakingbloque2 = param.SpeakingBloque2,
+                            tareasbloque2 = param.TareasBloque2,
+                            examenbloque2 = param.ExamenBloque2,
+                            promediobloque2 = param.PromedioBloque2,
+                            //PUNTOS EXTRAS
+                            puntosextras = param.PuntosExtras,
+                            ActualizadoPor = userNameSesion
+                        },
+                        commandType: CommandType.StoredProcedure
+                    );
+
+                    return resultado;
+                }
+            }
+            catch (Exception e)
+            {
+                if (param.NotaFinal > 100)
+                {
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La NotaFinal no puede ser mayor a 100." });
+                }
+
+                // Manejo de excepciones
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al actualizar el registro", server = e });
+            }
+        }
+
+        /*public Task<long> UpdateRegistro(RegistroDTO param)
         {
             throw new NotImplementedException();
-        }
+        }*/
     }
 }

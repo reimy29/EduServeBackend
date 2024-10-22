@@ -42,7 +42,23 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 NotaFinal = request.NotaFinal,
                 TotalPrecio = request.TotalPrecio,
                 IdGrupo = request.IdGrupo,
-                IdEstudiante = request.IdEstudiante
+                IdEstudiante = request.IdEstudiante,
+                //BLOQUE 1
+                ParticipacionBloque1 = request.ParticipacionBloque1,
+                WritingBloque1 = request.WritingBloque1,
+                SpeakingBloque1 = request.SpeakingBloque1,
+                TareasBloque1 = request.TareasBloque1,
+                ExamenBloque1 = request.ExamenBloque1,
+                PromedioBloque1 = request.PromedioBloque1,
+                //BLOQUE 2
+                ParticipacionBloque2 = request.ParticipacionBloque2,
+                WritingBloque2 = request.WritingBloque2,
+                SpeakingBloque2 = request.SpeakingBloque2,
+                TareasBloque2 = request.TareasBloque2,
+                ExamenBloque2 = request.ExamenBloque2,
+                PromedioBloque2 = request.PromedioBloque2,
+                //PUNTOS EXTRAS
+                PuntosExtras = request.PuntosExtras
             };
 
             // Registrar el nuevo registro

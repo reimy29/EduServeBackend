@@ -46,8 +46,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(parametro);
         }
 
-
-        [Authorize(Roles = "ADM")]
+        [Authorize(Roles = "ADM, SADM")]
         [HttpGet("ListRolUser/{username}")]
         public async Task<ActionResult<List<string>>> ListUserRol(string username)
         {
