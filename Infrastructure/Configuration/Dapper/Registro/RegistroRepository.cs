@@ -178,7 +178,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
             }
         }
 
-        public async Task<long> UpdateRegistro(RegistroDTO param)
+        public async Task<RegistroDTO> UpdateRegistro(RegistroDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_update_registro";
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
@@ -219,7 +219,19 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                         commandType: CommandType.StoredProcedure
                     );
 
-                    return resultado;
+                    if (resultado == 0)
+                    {
+                        throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo actualizar el registro." });
+                    }
+
+                    // Realizar una consulta para obtener el objeto actualizado
+                    var registroActualizado = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(
+                        "SELECT * FROM Registro WHERE IdRegistro = @IdRegistro",
+                        new { IdRegistro = param.IdRegistro }
+                    );
+
+                    return registroActualizado;
+                    //return resultado;
                 }
             }
             catch (Exception e)

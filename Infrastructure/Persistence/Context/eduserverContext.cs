@@ -68,76 +68,76 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.Property(e => e.NotaFinal)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("notafinal");
 
                 //BLOQUE 1 DE NOTA DE 50%
 
                 entity.Property(e => e.ParticipacionBloque1)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("participacionbloque1");
 
                 entity.Property(e => e.WritingBloque1)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("writingbloque1");
 
                 entity.Property(e => e.SpeakingBloque1)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("speakingbloque1");
 
                 entity.Property(e => e.TareasBloque1)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("tareasbloque1");
 
                 entity.Property(e => e.ExamenBloque1)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("examenbloque1");
 
                 entity.Property(e => e.PromedioBloque1) 
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("promediobloque1");
 
                 //BLOQUE 2 DE NOTA DE 50%
 
                 entity.Property(e => e.ParticipacionBloque2)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("participacionbloque2");
 
                 entity.Property(e => e.WritingBloque2)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("writingbloque2");
 
                 entity.Property(e => e.SpeakingBloque2)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("speakingbloque2");
 
                 entity.Property(e => e.TareasBloque2)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("tareasbloque2");
 
                 entity.Property(e => e.ExamenBloque2)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("examenbloque2");
 
                 entity.Property(e => e.PromedioBloque2)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("promediobloque2");
 
                 entity.Property(e => e.PuntosExtras)
                     .IsRequired(false)
-                    .HasDefaultValue(0)
+                    .HasDefaultValue(null)
                     .HasColumnName("puntosextras");
 
                 entity.Property(e => e.TotalPrecio)

@@ -911,6 +911,14 @@ namespace EduServer_Plataform.Migrations
                         .HasDefaultValue("Progreso")
                         .HasColumnName("estado");
 
+                    b.Property<float?>("ExamenBloque1")
+                        .HasColumnType("real")
+                        .HasColumnName("examenbloque1");
+
+                    b.Property<float?>("ExamenBloque2")
+                        .HasColumnType("real")
+                        .HasColumnName("examenbloque2");
+
                     b.Property<DateTime>("FechaRegistro")
                         .HasColumnType("datetime2")
                         .HasColumnName("fecharegistro");
@@ -929,15 +937,57 @@ namespace EduServer_Plataform.Migrations
                     b.Property<Guid?>("IdiomaIdIdioma")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("NotaFinal")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
+                    b.Property<float?>("NotaFinal")
+                        .HasColumnType("real")
                         .HasColumnName("notafinal");
+
+                    b.Property<float?>("ParticipacionBloque1")
+                        .HasColumnType("real")
+                        .HasColumnName("participacionbloque1");
+
+                    b.Property<float?>("ParticipacionBloque2")
+                        .HasColumnType("real")
+                        .HasColumnName("participacionbloque2");
+
+                    b.Property<float?>("PromedioBloque1")
+                        .HasColumnType("real")
+                        .HasColumnName("promediobloque1");
+
+                    b.Property<float?>("PromedioBloque2")
+                        .HasColumnType("real")
+                        .HasColumnName("promediobloque2");
+
+                    b.Property<float?>("PuntosExtras")
+                        .HasColumnType("real")
+                        .HasColumnName("puntosextras");
+
+                    b.Property<float?>("SpeakingBloque1")
+                        .HasColumnType("real")
+                        .HasColumnName("speakingbloque1");
+
+                    b.Property<float?>("SpeakingBloque2")
+                        .HasColumnType("real")
+                        .HasColumnName("speakingbloque2");
+
+                    b.Property<float?>("TareasBloque1")
+                        .HasColumnType("real")
+                        .HasColumnName("tareasbloque1");
+
+                    b.Property<float?>("TareasBloque2")
+                        .HasColumnType("real")
+                        .HasColumnName("tareasbloque2");
 
                     b.Property<float>("TotalPrecio")
                         .HasColumnType("real")
                         .HasColumnName("totalprecio");
+
+                    b.Property<float?>("WritingBloque1")
+                        .HasColumnType("real")
+                        .HasColumnName("writingbloque1");
+
+                    b.Property<float?>("WritingBloque2")
+                        .HasColumnType("real")
+                        .HasColumnName("writingbloque2");
 
                     b.HasKey("IdRegistro");
 
