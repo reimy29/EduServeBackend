@@ -28,10 +28,10 @@ namespace EduServer_Plataform.Application.Handlers.Queries.dia
             {
                 { "Lunes", 1 },
                 { "Martes", 2 },
-                { "Miércoles", 3 },
+                { "Miercoles", 3 },
                 { "Jueves", 4 },
                 { "Viernes", 5 },
-                { "Sábado", 6 },
+                { "Sabado", 6 },
                 { "Domingo", 7 }
             };
 

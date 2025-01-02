@@ -14,10 +14,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.nivel
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IUserSesion _userSesion;
 
-        public DeleteNivelHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor)
+        public DeleteNivelHandler(eduserverContext context, IHttpContextAccessor httpContextAccessor, IUserSesion userSesion)
         {
             _context = context;
             _httpContextAccessor = httpContextAccessor;
+            _userSesion = userSesion;
         }
         public async Task<IActionResult> Handle(DeleteNivel request, CancellationToken cancellationToken)
         {
