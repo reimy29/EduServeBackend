@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
-//using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Data;
 using System.Net;

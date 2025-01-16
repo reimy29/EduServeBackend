@@ -36,7 +36,9 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<CursoExtraPrograma> CursoExtraPrograma { get; set; }
         public virtual DbSet<Turno> Turno { get; set; }
         public virtual DbSet<Modalidad> Modalidad { get; set; }
-        public virtual DbSet<TipoAdmision> TipoAdmision { get; set; }      
+        public virtual DbSet<TipoAdmision> TipoAdmision { get; set; } 
+        public virtual DbSet<Asistencia> Asistencia { get; set; }
+        public virtual DbSet<TipoAsistencia> TipoAsistencia { get; set; }
       
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -181,6 +183,61 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .WithOne(e => e.IdTipoAdmisionNavigation)
                     .HasForeignKey(e => e.IdTipoAdmision)
                     .HasConstraintName("FK_estudiante_tipoAdmision");
+            });
+
+            modelBuilder.Entity<Asistencia>(entity =>
+            {
+                entity.ToTable("asistencia");
+
+                entity.HasKey(e => e.IdAsistencia)
+                    .HasName("PK_Asistencia");
+
+                entity.Property(e => e.IdAsistencia)
+                    .HasColumnName("idAsistencia");
+
+                entity.Property(e => e.FechaAsistencia)
+                    .IsRequired()
+                    .HasColumnName("fechaasistencia");
+
+                entity.Property(e => e.IdTipoAsistencia)
+                    .HasColumnName("idtipoasistencia");
+
+                entity.Property(e => e.IdRegistro)
+                    .HasColumnName("idregistro");
+
+                entity.HasOne(d => d.IdTipoAsistenciaNavigation)
+                    .WithMany()
+                    .HasForeignKey(d => d.IdTipoAsistencia)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_Asistencia_TipoAsistencia");
+
+                // Relación con Registro
+                entity.HasOne(d => d.IdRegistroNavigation)
+                    .WithMany(p => p.Asistencia) // Si "Registro" tiene una colección "Asistencias"
+                    .HasForeignKey(d => d.IdRegistro)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK_Asistencia_Registro");
+            });
+
+            modelBuilder.Entity<TipoAsistencia>(entity =>
+            {
+                entity.ToTable("tipoAsistencia");
+
+                entity.HasKey(e => e.IdTipoAsistencia)
+                    .HasName("PK_tipoAsistencia");
+
+                entity.Property(e => e.IdTipoAsistencia)
+                    .HasColumnName("idTipoAsistencia");
+
+                entity.Property(e => e.Nombre)
+                    .IsRequired()
+                    .HasMaxLength(40)
+                    .HasColumnName("nombre");
+
+                entity.Property(e => e.Sigla)
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnName("sigla");
             });
 
             modelBuilder.Entity<Nivel>(entity =>

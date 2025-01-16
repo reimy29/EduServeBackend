@@ -1,7 +1,5 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Nivel;
-using EduServer_Plataform.Application.Services.Command.Turno;
 using EduServer_Plataform.Application.Services.Queries.Nivel;
-using EduServer_Plataform.Application.Services.Queries.Turno;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;

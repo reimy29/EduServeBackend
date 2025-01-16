@@ -24,6 +24,61 @@ namespace EduServer_Plataform.Migrations
 
             modelBuilder.HasSequence<int>("UserSecuenciaUnique");
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Asistencia", b =>
+                {
+                    b.Property<Guid>("IdAsistencia")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idAsistencia");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FechaAsistencia")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechaasistencia");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("IdRegistro")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idregistro");
+
+                    b.Property<Guid>("IdTipoAsistencia")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idtipoasistencia");
+
+                    b.Property<Guid?>("TipoAsistenciaIdTipoAsistencia")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("IdAsistencia")
+                        .HasName("PK_Asistencia");
+
+                    b.HasIndex("IdRegistro");
+
+                    b.HasIndex("IdTipoAsistencia");
+
+                    b.HasIndex("TipoAsistenciaIdTipoAsistencia");
+
+                    b.ToTable("asistencia", (string)null);
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.CursoExtra", b =>
                 {
                     b.Property<Guid>("IdCursoExtra")
@@ -1040,6 +1095,52 @@ namespace EduServer_Plataform.Migrations
                     b.ToTable("tipoAdmision", (string)null);
                 });
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAsistencia", b =>
+                {
+                    b.Property<Guid>("IdTipoAsistencia")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idTipoAsistencia");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)")
+                        .HasColumnName("sigla");
+
+                    b.HasKey("IdTipoAsistencia")
+                        .HasName("PK_tipoAsistencia");
+
+                    b.ToTable("tipoAsistencia", (string)null);
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Turno", b =>
                 {
                     b.Property<Guid>("IdTurno")
@@ -1591,6 +1692,31 @@ namespace EduServer_Plataform.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Asistencia", b =>
+                {
+                    b.HasOne("EduServer_Plataform.Domain.Models.Registro", "IdRegistroNavigation")
+                        .WithMany("Asistencia")
+                        .HasForeignKey("IdRegistro")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_Asistencia_Registro");
+
+                    b.HasOne("EduServer_Plataform.Domain.Models.TipoAsistencia", "IdTipoAsistenciaNavigation")
+                        .WithMany()
+                        .HasForeignKey("IdTipoAsistencia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_Asistencia_TipoAsistencia");
+
+                    b.HasOne("EduServer_Plataform.Domain.Models.TipoAsistencia", null)
+                        .WithMany("Asistencia")
+                        .HasForeignKey("TipoAsistenciaIdTipoAsistencia");
+
+                    b.Navigation("IdRegistroNavigation");
+
+                    b.Navigation("IdTipoAsistenciaNavigation");
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.CursoExtraPrograma", b =>
                 {
                     b.HasOne("EduServer_Plataform.Domain.Models.CursoExtra", "IdCursoExtraNavigation")
@@ -2048,9 +2174,19 @@ namespace EduServer_Plataform.Migrations
                     b.Navigation("Persona");
                 });
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Registro", b =>
+                {
+                    b.Navigation("Asistencia");
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAdmision", b =>
                 {
                     b.Navigation("Estudiante");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAsistencia", b =>
+                {
+                    b.Navigation("Asistencia");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Turno", b =>

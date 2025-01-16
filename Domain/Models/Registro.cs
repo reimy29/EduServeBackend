@@ -43,5 +43,6 @@ namespace EduServer_Plataform.Domain.Models
 
         public virtual Estudiante IdEstudianteNavigation { get; set; }
         public virtual Grupo IdGrupoNavigation { get; set; }
+        public virtual ICollection<Asistencia> Asistencia { get; set; } = new HashSet<Asistencia>();
     }
 }

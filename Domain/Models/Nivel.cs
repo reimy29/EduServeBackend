@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EduServer_Plataform.Domain.Models
 {
-    public class Nivel : BaseEntity
+    public partial class Nivel : BaseEntity
     {
         public Guid IdNivel { get; set; }
         public string Nombre { get; set; }

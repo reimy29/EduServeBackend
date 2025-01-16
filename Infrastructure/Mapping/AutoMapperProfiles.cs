@@ -9,6 +9,9 @@ namespace EduServer_Plataform.Infrastructure.Mapping
     {
         public AutoMapperProfiles()
         {
+            CreateMap<Asistencia, AsistenciaDTO>();
+            CreateMap<AsistenciaDTO, Asistencia>();
+
             CreateMap<CursoExtra, CursoExtraDTO>();
             CreateMap<CursoExtraDTO, CursoExtra>();
 
@@ -86,6 +89,9 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             
             CreateMap<TipoAdmision, TipoAdmisionDTO>();
             CreateMap<TipoAdmisionDTO, TipoAdmision>();
+
+            CreateMap<TipoAsistencia, TipoAsistenciaDTO>();
+            CreateMap<TipoAsistenciaDTO, TipoAsistencia>();
 
             CreateMap<Turno, TurnoDTO>();
             CreateMap<TurnoDTO, Turno>();
