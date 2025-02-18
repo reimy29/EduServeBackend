@@ -6,8 +6,8 @@ using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading;
 using MediatR;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -16,10 +16,12 @@ namespace EduServer_Plataform.Controllers
     public class RegistroController : CustomControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly IRegistro _registroRepository;
 
-        public RegistroController(IMediator mediator)
+        public RegistroController(IMediator mediator, IRegistro registroRepository)
         {
             _mediator = mediator;
+            _registroRepository = registroRepository;
         }
         [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
@@ -69,5 +71,42 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetAllRegistrosByDocente { IdDocente = idDocente, IdIdioma = idIdioma,  IdGrupo = idGrupo, Estado = estado }, cancellationToken);
         }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpGet("EstadosAllPorMes")]
+        public async Task<IActionResult> ObtenerEstadosPorMes(int mes, int anio)
+        {
+            try
+            {
+                var registros = await _registroRepository.ObtenerEstadosPorMes(mes, anio);
+                return Ok(registros); // Devuelve la lista de registros filtrados
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, new { mensaje = "Error al obtener los registros", error = e.Message });
+            }
+        }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpGet("EstadosUnicos")]
+        public async Task<IActionResult> ObtenerRegistrosPorEstado(string estado, int mes, int anio)
+        {
+            try
+            {
+                // Intenta convertir el texto a un valor del enum
+                if (!Enum.TryParse<RegistroEstado>(estado, true, out var estadoEnum))
+                {
+                    return BadRequest(new { mensaje = $"El estado '{estado}' no es válido." });
+                }
+
+                // Llama al repositorio con el enum convertido
+                var registros = await _registroRepository.ObtenerRegistrosPorEstado(estadoEnum, mes, anio);
+
+                return Ok(registros); // Devuelve la lista de registros filtrados
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, new { mensaje = "Error al obtener los registros", error = e.Message });
+            }
+        }
+
     }
 }

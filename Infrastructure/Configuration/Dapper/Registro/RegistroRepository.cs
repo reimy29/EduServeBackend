@@ -4,6 +4,7 @@ using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
+using System.Data.Common;
 using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
@@ -70,6 +71,57 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 
             return registroList;
         }
+        public async Task<IEnumerable<RegistroDTO>> ObtenerEstadosPorMes(int mes, int anio)
+        {
+            IEnumerable<RegistroDTO>? registroList = null;
+            var storeProcedure = "proc_obtener_registro"; // Asegúrate de que el nombre coincide con tu procedimiento almacenado
+
+            try
+            {
+                using var connection = _factoryConnection.GetConnection();
+
+                // Agregar parámetros para el procedimiento almacenado
+                var parameters = new DynamicParameters();
+                parameters.Add("@Mes", mes, DbType.Int32);
+                parameters.Add("@Anio", anio, DbType.Int32);
+
+                registroList = await connection.QueryAsync<RegistroDTO>(
+                    storeProcedure,
+                    parameters,
+                    commandType: CommandType.StoredProcedure
+                );
+            }
+            catch (Exception e)
+            {
+                // Captura errores generales y agrega detalles
+                throw new Exception("Error al obtener los registros por mes y estados", e);
+            }
+            finally
+            {
+                // Cerrar la conexión
+                _factoryConnection.CloseConnection();
+            }
+
+            return registroList;
+        }
+        public async Task<IEnumerable<RegistroDTO>> ObtenerRegistrosPorEstado(RegistroEstado estado, int mes, int anio)
+        {
+            using (var connection = _factoryConnection.GetConnection())
+            {
+                var registros = await connection.QueryAsync<RegistroDTO>(
+                    "ObtenerRegistrosPorEstado", // Nombre del procedimiento almacenado
+                    new
+                    {
+                        Estado = estado.ToString(), // Pasa el texto del enum al procedimiento almacenado
+                        Mes = mes,
+                        Anio = anio
+                    },
+                    commandType: CommandType.StoredProcedure
+                );
+                return registros;
+            }
+        }
+
         /*public async Task<RegistroDTO> GetByEstudianteAndGrupo(Guid IdEstudiante, Guid IdGrupo)
         {
             var storeProcedure = "proc_obtener_registro_por_estudiante_grupo";

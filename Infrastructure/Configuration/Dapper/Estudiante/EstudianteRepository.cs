@@ -84,6 +84,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Estudiante
                 {
                     idPersona = param.IdPersona,
                     organizacionSocial = param.OrganizacionSocial,
+                    credito = param.Credito,
                     idTipoAdmision = param.IdTipoAdmision,
                     creadoPor = userNameSesion,
                     actualizadoPor = userNameSesion,

@@ -42,6 +42,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
                 {
                     IdPersona = request.IdPersona,
                     OrganizacionSocial = request.OrganizacionSocial.Trim(),
+                    Credito = request.Credito,
                     IdTipoAdmision = request.IdTipoAdmision
                 };
 

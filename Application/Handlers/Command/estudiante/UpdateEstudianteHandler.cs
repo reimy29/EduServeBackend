@@ -41,6 +41,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
             var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
             estudiante.OrganizacionSocial = request.OrganizacionSocial ?? estudiante.OrganizacionSocial;
+            estudiante.Credito = request.Credito ?? estudiante.Credito;
             estudiante.IdTipoAdmision = request.IdTipoAdmision ?? estudiante.IdTipoAdmision;
             estudiante.ActualizadoEn = DateTime.Now;
             estudiante.ActualizadoPor = userNameSesion;

@@ -1,4 +1,5 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
 {
@@ -8,6 +9,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
         Task<IEnumerable<RegistroDTO>> ObtenerRegistro();
 
         Task<RegistroDTO> ObtenerRegistroId(Guid id);
+        Task<IEnumerable<RegistroDTO>> ObtenerEstadosPorMes(int mes, int anio);
+        Task<IEnumerable<RegistroDTO>> ObtenerRegistrosPorEstado(RegistroEstado estado, int mes, int anio);
 
         Task<RegistroDTO> RegisterRegistro(RegistroDTO data, CancellationToken cancellationtoken);
 

@@ -7,6 +7,7 @@ namespace EduServer_Plataform.Application.Services.Command.Estudiante
     {
         public Guid? IdEstudiante { get; set; }
         public String? OrganizacionSocial { get; set; }
+        public int? Credito { get; set; }
         public Guid? IdTipoAdmision { get; set; }
     }
 }

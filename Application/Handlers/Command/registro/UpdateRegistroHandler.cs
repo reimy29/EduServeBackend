@@ -9,6 +9,7 @@ using MediatR;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Net;
+using Microsoft.EntityFrameworkCore;
 
 namespace EduServer_Plataform.Application.Handlers.Command.registro
 {
@@ -30,84 +31,105 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
         }
         public async Task<RegistroDTO> Handle(UpdateRegistro request, CancellationToken cancellationToken)
         {
-            // Obtener el registro actual de la base de datos
-            var registroExistente = await _registrorepository.ObtenerRegistroId(request.IdRegistro);
+            Console.WriteLine($"🔍 Iniciando actualización del registro {request.IdRegistro}");
 
+            // 1. Obtener el registro actual ANTES de la actualización
+            var registroExistente = await _registrorepository.ObtenerRegistroId(request.IdRegistro);
             if (registroExistente == null)
             {
+                Console.WriteLine("❌ El registro no existe.");
                 throw new HandlerException(HttpStatusCode.NotFound, new { message = "El registro no existe." });
             }
 
-            // Construir el objeto RegistroDTO usando valores actuales si no se envían
+            // 2. Construir el DTO usando los valores de la solicitud o los existentes
             var registroData = new RegistroDTO
             {
                 IdRegistro = request.IdRegistro,
                 FechaRegistro = request.FechaRegistro ?? registroExistente.FechaRegistro,
-                Estado = request.Estado ?? registroExistente.Estado,
+                Estado = request.Estado ?? registroExistente.Estado, // Sobrescrito por el SP
                 NotaFinal = request.NotaFinal ?? registroExistente.NotaFinal,
                 TotalPrecio = request.TotalPrecio ?? registroExistente.TotalPrecio,
-                IdGrupo = request.IdGrupo ?? registroExistente.IdGrupo, // Mantener el valor actual si no se envía
-                IdEstudiante = request.IdEstudiante ?? registroExistente.IdEstudiante, // Mantener el valor actual si no se envía
-                //Bloque 1
+                IdGrupo = request.IdGrupo ?? registroExistente.IdGrupo,
+                IdEstudiante = request.IdEstudiante ?? registroExistente.IdEstudiante,
                 ParticipacionBloque1 = request.ParticipacionBloque1 ?? registroExistente.ParticipacionBloque1,
                 WritingBloque1 = request.WritingBloque1 ?? registroExistente.WritingBloque1,
                 SpeakingBloque1 = request.SpeakingBloque1 ?? registroExistente.SpeakingBloque1,
                 TareasBloque1 = request.TareasBloque1 ?? registroExistente.TareasBloque1,
                 ExamenBloque1 = request.ExamenBloque1 ?? registroExistente.ExamenBloque1,
                 PromedioBloque1 = request.PromedioBloque1 ?? registroExistente.PromedioBloque1,
-                //Bloque 2
                 ParticipacionBloque2 = request.ParticipacionBloque2 ?? registroExistente.ParticipacionBloque2,
                 WritingBloque2 = request.WritingBloque2 ?? registroExistente.WritingBloque2,
                 SpeakingBloque2 = request.SpeakingBloque2 ?? registroExistente.SpeakingBloque2,
                 TareasBloque2 = request.TareasBloque2 ?? registroExistente.TareasBloque2,
                 ExamenBloque2 = request.ExamenBloque2 ?? registroExistente.ExamenBloque2,
                 PromedioBloque2 = request.PromedioBloque2 ?? registroExistente.PromedioBloque2,
-                //Punto Extra
                 PuntosExtras = request.PuntosExtras ?? registroExistente.PuntosExtras,
                 ActualizadoEn = DateTime.Now,
-                ActualizadoPor = "UsuarioActual" // Puedes obtenerlo del contexto de sesión
+                ActualizadoPor = "UsuarioActual"
             };
 
-            // Llamar al repositorio para actualizar el registro
+            // 3. Actualizar el registro PRIMERO (ejecuta el stored procedure)
+            Console.WriteLine("📌 Enviando datos para actualizar el registro...");
             var registroActualizado = await _registrorepository.UpdateRegistro(registroData, cancellationToken);
 
             if (registroActualizado == null)
             {
+                Console.WriteLine("❌ No se pudo actualizar el registro.");
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo actualizar el registro." });
             }
 
-            return registroActualizado;
-        }
+            // 4. Logs críticos para verificar estados
+            Console.WriteLine($"🔍 Estado anterior: {registroExistente.Estado}");
+            Console.WriteLine($"🔍 Estado nuevo: {registroActualizado.Estado}");
+            Console.WriteLine($"🔍 NotaFinal calculada: {registroActualizado.NotaFinal}");
 
-        /*public async Task<RegistroDTO> Handle(UpdateRegistro request, CancellationToken cancellationToken)
-        {
-            var registro = await _context.Registro.FindAsync(request.IdRegistro);
-            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
+            // 5. Obtener el estudiante DESPUÉS de actualizar el registro
+            var estudiante = await _context.Estudiante
+                .Include(e => e.IdTipoAdmisionNavigation)
+                .FirstOrDefaultAsync(e => e.IdEstudiante == registroActualizado.IdEstudiante, cancellationToken);
 
-            registro.FechaRegistro = request.FechaRegistro ?? registro.FechaRegistro;
-            if (request.Estado != null)
+            if (estudiante == null)
             {
-                if (Enum.TryParse<RegistroEstado>(request.Estado, out var estado))
+                Console.WriteLine("❌ El estudiante no existe.");
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "El estudiante no existe." });
+            }
+
+            Console.WriteLine($"👨‍🎓 Estudiante actualizado: {estudiante.IdEstudiante}");
+            Console.WriteLine($"🎓 Tipo de admisión: {estudiante.IdTipoAdmisionNavigation.Nombre}");
+            Console.WriteLine($"💰 Crédito actual: {estudiante.Credito}");
+
+            // 6. Determinar si el estado cambió a "Aprobado"
+            bool esBecario = estudiante.IdTipoAdmisionNavigation.Nombre.Equals("Becario", StringComparison.OrdinalIgnoreCase);
+            bool estadoAnteriorAprobado = registroExistente.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase);
+            bool estadoNuevoAprobado = registroActualizado.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase);
+            bool estadoCambiaAAprobado = !estadoAnteriorAprobado && estadoNuevoAprobado;
+
+            Console.WriteLine($"📌 ¿Estado cambia a Aprobado? {estadoCambiaAAprobado}");
+            Console.WriteLine($"📌 ¿Es Becario? {esBecario}");
+
+            // 7. Restar crédito solo si es becario y el estado cambió a Aprobado
+            if (esBecario && estadoCambiaAAprobado)
+            {
+                Console.WriteLine($"🛠️ Intentando restar crédito...");
+                if (estudiante.Credito > 0)
                 {
-                    registro.Estado = estado;
+                    estudiante.Credito -= 1;
+                    Console.WriteLine($"✅ Crédito actualizado: {estudiante.Credito}");
+                    _context.Estudiante.Update(estudiante);
+                    await _context.SaveChangesAsync(cancellationToken); // Guardar solo el crédito
                 }
                 else
                 {
-                    // Puedes manejar el error aquí, lanzando una excepción, registrando el error, etc.
-                    throw new ArgumentException($"Estado inválido: {request.Estado}");
+                    Console.WriteLine("⚠️ No hay créditos suficientes.");
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No hay créditos suficientes." });
                 }
             }
-            //registro.Estado = request.Estado ?? registro.Estado;
-            registro.NotaFinal = request.NotaFinal ?? registro.NotaFinal;
-            registro.TotalPrecio = request.TotalPrecio ?? registro.TotalPrecio;
-            registro.IdGrupo = request.IdGrupo ?? registro.IdGrupo;
-            registro.IdEstudiante = request.IdEstudiante ?? registro.IdEstudiante;
-            registro.ActualizadoEn = DateTime.Now;
-            registro.ActualizadoPor = userNameSesion;
 
+            // 8. Guardar cambios finales
             await _context.SaveChangesAsync(cancellationToken);
-            var registroActualizado = _mapper.Map<RegistroDTO>(registro);
+            Console.WriteLine("✅ Todos los cambios guardados correctamente.");
+
             return registroActualizado;
-        }*/
+        }
     }
 }

@@ -4,7 +4,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
 {
     public class GrupoDTO : BaseEntity
     {
-        public Guid? IdGrupo { get; set; }
+        public Guid IdGrupo { get; set; }
         public string Nombre { get; set; }
         public int Cupos { get; set; }//cupos de tipo int
         public string? CuentaZoom { get; set; }

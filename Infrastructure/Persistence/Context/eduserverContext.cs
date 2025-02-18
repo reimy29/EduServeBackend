@@ -609,6 +609,10 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 .HasColumnName("OrganizacionSocial")
                 .IsRequired(false);
 
+                entity.Property(e => e.Credito)
+                .HasColumnName("credito")
+                .IsRequired(false);
+
                 entity.Property(e => e.IdTipoAdmision).HasColumnName("IdTipoAdmision").IsRequired();
 
                 entity.HasOne(d => d.IdPersonaNavigation)

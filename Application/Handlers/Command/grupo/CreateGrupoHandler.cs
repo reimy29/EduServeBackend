@@ -1,5 +1,6 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Grupo;
 using EduServer_Plataform.Controllers.ModelsDTO;
+using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
@@ -31,60 +32,100 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                 RuleFor(x => x.IdModalidad).NotEmpty().WithMessage("Ingrese la modalidad, no se puede enviar un campo vacio");
             }
         }
-        private async Task<bool> NombreExiste(string nombre, CancellationToken cancellationToken)
-        {
-            return await _context.Grupo
-                .AnyAsync(i => i.Nombre == nombre && i.Habilitado == true, cancellationToken);
-        }      
-        private async Task<bool> CuentaZoomExiste(string cuentazoom, CancellationToken cancellationToken)
-        {
-            return await _context.Grupo
-                .AnyAsync(i => i.CuentaZoom == cuentazoom && i.Habilitado == true, cancellationToken);
-        }
-        private async Task<bool> ContrasenaZoomExiste(string contraseñazoom, CancellationToken cancellationToken)
-        {
-            return await _context.Grupo
-                .AnyAsync(i => i.ContrasenaZoom == contraseñazoom && i.Habilitado == true, cancellationToken);
-        }
-
         public async Task<GrupoDTO> Handle(CreateGrupo request, CancellationToken cancellationToken)
         {
-            if (await NombreExiste(request.Nombre.Trim(), cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El nombre de grupo ya existe" });
-            }         
+            // 1. Buscar el módulo destino basado en el IdModulo recibido
+            var moduloDestino = await _context.Modulo
+                .Include(m => m.IdIdiomaNavigation)
+                .FirstOrDefaultAsync(m => m.IdModulo == request.IdModulo, cancellationToken);
 
-         /*   if (await CuentaZoomExiste(request.CuentaZoom, cancellationToken))
+            if (moduloDestino == null)
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La cuenta de zoom ya existe" });
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El módulo destino no existe." });
             }
 
-            if (await ContrasenaZoomExiste(request.ContrasenaZoom, cancellationToken))
-            {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La contraseña de zoom ya existe" });
-            }*/
+            // 2. Obtener el módulo anterior dentro del mismo idioma (si existe)
+            var modulosIdioma = await _context.Modulo
+                .Where(m => m.IdIdioma == moduloDestino.IdIdioma)
+                .OrderBy(m => m.Sigla)
+                .ToListAsync(cancellationToken);
 
-            var grupo = new GrupoDTO
+            var indiceModuloDestino = modulosIdioma.FindIndex(m => m.IdModulo == moduloDestino.IdModulo);
+
+            // Variable para almacenar estudiantes aprobados
+            List<Registro> estudiantesAprobados = new();
+
+            if (indiceModuloDestino > 0) // Si existe un módulo anterior
             {
-                Nombre = request.Nombre.Trim(),
-                Cupos = request.Cupos,
-                CuentaZoom = request.CuentaZoom.Trim(),
-                ContrasenaZoom = request.ContrasenaZoom.Trim(),
+                var moduloAnterior = modulosIdioma[indiceModuloDestino - 1];
+
+                // 3. Obtener el grupo del módulo anterior con el mismo turno, docente y modalidad
+                var grupoAnterior = await _context.Grupo
+                    .FirstOrDefaultAsync(g =>
+                        g.IdModulo == moduloAnterior.IdModulo &&
+                        g.IdTurno == request.IdTurno &&
+                        g.IdDocente == request.IdDocente &&
+                        g.IdModalidad == request.IdModalidad,
+                        cancellationToken);
+
+                if (grupoAnterior != null)
+                {
+                    // 4. Obtener estudiantes aprobados del módulo anterior
+                    estudiantesAprobados = await _context.Registro
+                        .Where(r => r.IdGrupo == grupoAnterior.IdGrupo && r.Estado == RegistroEstado.Aprobado)
+                        .ToListAsync(cancellationToken);
+                }
+            }
+
+            // 5. Crear el nuevo grupo en el módulo destino (se permite incluso si no hay estudiantes aprobados previos)
+            var nuevoGrupo = new GrupoDTO
+            {
+                Nombre = request.Nombre,
+                CuentaZoom = request.CuentaZoom?.Trim(),
+                ContrasenaZoom = request.ContrasenaZoom?.Trim(),
                 NombreAuxiliar = request.NombreAuxiliar?.Trim(),
                 CelularAuxiliar = request.CelularAuxiliar?.Trim(),
                 IdTurno = request.IdTurno,
-                IdModulo = request.IdModulo,
+                IdModulo = moduloDestino.IdModulo,
                 IdDocente = request.IdDocente,
-                IdModalidad = request.IdModalidad
+                IdModalidad = request.IdModalidad,
+                Cupos = 50 - estudiantesAprobados.Count // Cupos dinámicos
             };
 
-            var nuevoGrupo = await _gruporepository.RegisterGrupo(grupo, cancellationToken);
-
-            if (nuevoGrupo == null)
+            try
             {
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se guardaron los datos del los grupos, verifique que los datos enviados sean validos" });
+                var grupoCreado = await _gruporepository.RegisterGrupo(nuevoGrupo, cancellationToken);
+
+                if (grupoCreado == null)
+                {
+                    throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al crear el grupo en el nuevo módulo." });
+                }
+
+                // 6. Si hay estudiantes aprobados, registrarlos en el nuevo grupo
+                if (estudiantesAprobados.Count > 0)
+                {
+                    foreach (var estudiante in estudiantesAprobados)
+                    {
+                        var nuevoRegistro = new Registro
+                        {
+                            FechaRegistro = DateTime.Now,
+                            Estado = RegistroEstado.Progreso,
+                            IdGrupo = grupoCreado.IdGrupo,
+                            IdEstudiante = estudiante.IdEstudiante,
+                            Habilitado = true
+                        };
+                        await _context.Registro.AddAsync(nuevoRegistro, cancellationToken);
+                    }
+
+                    await _context.SaveChangesAsync(cancellationToken);
+                }
+
+                return grupoCreado;
             }
-            return nuevoGrupo;
+            catch (Exception ex)
+            {
+                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error: " + ex.Message });
+            }
         }
     }
 }

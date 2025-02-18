@@ -7,6 +7,7 @@ namespace EduServer_Plataform.Models
         public Guid IdEstudiante { get; set; }
         public Guid IdPersona { get; set; }
         public String? OrganizacionSocial { get; set; }
+        public int? Credito { get; set; }
         public Guid IdTipoAdmision { get; set; }
         public virtual Persona IdPersonaNavigation { get; set; }   
         public virtual Inscripcion IdInscripcionNavigation { get; set; }

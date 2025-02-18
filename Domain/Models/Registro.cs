@@ -8,6 +8,8 @@ namespace EduServer_Plataform.Domain.Models
         Reprobado,
         Aprobado,
         Culminado,
+        CongeladoVol,
+        CongeladoIns,
     }
     public partial class Registro : BaseEntity
     {   
@@ -18,7 +20,6 @@ namespace EduServer_Plataform.Domain.Models
         public DateTime FechaRegistro { get; set; }
         public RegistroEstado Estado { get; set; }
         public float? NotaFinal { get; set; }
-        //public int? NotaFinal { get; set; }
         public float TotalPrecio { get; set; }
         public Guid IdGrupo { get; set; }
         public Guid IdEstudiante { get; set; }

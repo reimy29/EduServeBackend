@@ -1378,6 +1378,10 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("CreadoPor")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("Credito")
+                        .HasColumnType("int")
+                        .HasColumnName("credito");
+
                     b.Property<DateTime?>("EliminadoEn")
                         .HasColumnType("datetime2");
 
