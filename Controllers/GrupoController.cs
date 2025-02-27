@@ -6,6 +6,7 @@ using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MediatR;
 using System.Threading;
 
 namespace EduServer_Plataform.Controllers
@@ -14,6 +15,13 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class GrupoController : CustomControllerBase
     {
+        private readonly IMediator _mediator;
+
+        public GrupoController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
         [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Turno>))]
@@ -77,6 +85,18 @@ namespace EduServer_Plataform.Controllers
         public async Task<ActionResult<List<GrupoDTO>>> GetGruposByIdioma(Guid ididioma, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetGruposByIdioma { IdIdioma = ididioma }, cancellationToken);
+        }
+
+        // 📌 **Aquí agregamos el nuevo endpoint para unir grupos**
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpPost("unir")]
+        public async Task<IActionResult> UnirGrupos([FromBody] UnirGrupo request)
+        {
+            var resultado = await _mediator.Send(request);
+            if (resultado)
+                return Ok(new { message = "Grupos unidos exitosamente." });
+
+            return BadRequest(new { message = "Error al unir los grupos." });
         }
     }
 }
