@@ -76,8 +76,20 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                         .ToListAsync(cancellationToken);
                 }
             }
+            // 5. Definir los cupos dinámicamente asegurando espacio suficiente
+            var cuposDefinidos = request.Cupos > 0 ? request.Cupos : 50;
 
-            // 5. Crear el nuevo grupo en el módulo destino (se permite incluso si no hay estudiantes aprobados previos)
+            // 6. Verificar si los aprobados caben en los cupos disponibles
+            if (estudiantesAprobados.Count > cuposDefinidos)
+            {
+                int cuposFaltantes = estudiantesAprobados.Count - cuposDefinidos;
+                throw new HandlerException(HttpStatusCode.BadRequest,
+                    new { message = $"No hay suficientes cupos. Faltan {cuposFaltantes} cupos para que pasen todos los aprobados." });
+            }
+
+            // 7. Ajustar los cupos disponibles
+            var cuposFinales = cuposDefinidos - estudiantesAprobados.Count; // Restar aprobados a los cupos definidos
+            // 8. Crear el nuevo grupo en el módulo destino
             var nuevoGrupo = new GrupoDTO
             {
                 Nombre = request.Nombre,
@@ -89,7 +101,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                 IdModulo = moduloDestino.IdModulo,
                 IdDocente = request.IdDocente,
                 IdModalidad = request.IdModalidad,
-                Cupos = 50 - estudiantesAprobados.Count // Cupos dinámicos
+                Cupos = cuposFinales // Cupos ajustados dinámicamente
             };
 
             try
@@ -101,22 +113,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                     throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al crear el grupo en el nuevo módulo." });
                 }
 
-                // 6. Si hay estudiantes aprobados, registrarlos en el nuevo grupo
+                // 7. Si hay estudiantes aprobados, registrarlos en el nuevo grupo
                 if (estudiantesAprobados.Count > 0)
                 {
-                    foreach (var estudiante in estudiantesAprobados)
+                    var nuevosRegistros = estudiantesAprobados.Select(estudiante => new Registro
                     {
-                        var nuevoRegistro = new Registro
-                        {
-                            FechaRegistro = DateTime.Now,
-                            Estado = RegistroEstado.Progreso,
-                            IdGrupo = grupoCreado.IdGrupo,
-                            IdEstudiante = estudiante.IdEstudiante,
-                            Habilitado = true
-                        };
-                        await _context.Registro.AddAsync(nuevoRegistro, cancellationToken);
-                    }
+                        FechaRegistro = DateTime.Now,
+                        Estado = RegistroEstado.Progreso,
+                        IdGrupo = grupoCreado.IdGrupo,
+                        IdEstudiante = estudiante.IdEstudiante,
+                        Habilitado = true
+                    }).ToList();
 
+                    await _context.Registro.AddRangeAsync(nuevosRegistros, cancellationToken);
                     await _context.SaveChangesAsync(cancellationToken);
                 }
 
