@@ -7,7 +7,9 @@ namespace EduServer_Plataform.Application.Services.Command.Registro
     {
         public Guid IdRegistro { get; set; }
         public DateTime? FechaRegistro { get; set; }
-        public string Estado { get; set; }
+        //public string Estado { get; set; }
+        //public bool EstaCongelado { get; set; } // Este es el nuevo parámetro para congelación
+        // string TipoCongelacion { get; set; } // Tipo de congelación: 'Voluntario' o 'Institucional'
         public float? NotaFinal { get; set; }
         public float? TotalPrecio { get; set; }
         public Guid? IdGrupo { get; set; }

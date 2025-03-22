@@ -24,8 +24,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
         {
             public ValidaRegistro()
             {
-            
-
                 RuleFor(x => x.FechaRegistro).NotEmpty().WithMessage("Ingrese la fecha de registro, no se puede envia un campo vacio");              
                 RuleFor(x => x.NotaFinal).NotEmpty().WithMessage("Ingrese la nota final, no se puede enviar un campo vacio");
                 RuleFor(x => x.TotalPrecio).NotEmpty().WithMessage("Ingrese el total de precio, no se puede envia un campo vacio");

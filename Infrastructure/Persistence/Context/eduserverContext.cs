@@ -59,6 +59,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsRequired()
                     .HasColumnName("fecharegistro");
 
+                entity.Property(e => e.FechaReprobado)
+                    .HasColumnName("fechareprobado");
+
+                entity.Property(e => e.FechaCongelado)
+                    .HasColumnName("fechacongelado");
+
                 entity.Property(e => e.Estado)
                     .IsRequired()
                     .HasMaxLength(20)
@@ -67,6 +73,22 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasConversion(
                     v => v.ToString(),
                     v => (RegistroEstado)Enum.Parse(typeof(RegistroEstado), v));
+
+                // Nueva configuración para Congelado (TipoCongelacion)
+                entity.Property(e => e.TipoCongelacion)
+                    .IsRequired(false)
+                    .HasMaxLength(20)
+                    .HasColumnName("tipoCongelacion") // Nombre de columna en la base de datos
+                    .HasConversion(
+                        v => v.HasValue ? v.ToString() : null,
+                        v => !string.IsNullOrEmpty(v)
+                            ? (TipoCongelacion?)Enum.Parse(typeof(TipoCongelacion), v)
+                            : null);
+
+                entity.Property(e => e.EstaCongelado)
+                    .IsRequired()
+                    .HasDefaultValue(false)
+                    .HasColumnName("estacongelado");
 
                 entity.Property(e => e.NotaFinal)
                     .IsRequired(false)

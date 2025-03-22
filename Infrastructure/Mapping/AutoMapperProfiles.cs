@@ -84,7 +84,14 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Provincia, ProvinciaDTO>();
             CreateMap<ProvinciaDTO, Provincia>();
 
-            CreateMap<Registro, RegistroDTO>();
+            CreateMap<Registro, RegistroDTO>()
+                .ForMember(dest => dest.FechaReprobado, opt => opt.MapFrom(src => src.FechaReprobado))
+                .ForMember(dest => dest.EstaCongelado, opt => opt.MapFrom(src => src.EstaCongelado))
+                .ForMember(dest => dest.TipoCongelacion, opt => opt.MapFrom(src => src.TipoCongelacion.HasValue ? src.TipoCongelacion.ToString() : null))
+                .ReverseMap();
+            /*CreateMap<Registro, RegistroDTO>()
+                .ForMember(dest => dest.TipoCongelado, opt => opt.MapFrom(src => src.Congelado.HasValue ? src.Congelado.Value.ToString() : null))
+                .ForMember(dest => dest.FechaCongelado, opt => opt.MapFrom(src => src.FechaCongelado));*/
             CreateMap<RegistroDTO, Registro>();
             
             CreateMap<TipoAdmision, TipoAdmisionDTO>();

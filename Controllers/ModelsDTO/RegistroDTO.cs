@@ -7,6 +7,10 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public Guid IdRegistro { get; set; }
         public DateTime FechaRegistro { get; set; }
         public string Estado { get; set; }
+        public string TipoCongelacion { get; set; }
+        public bool EstaCongelado { get; set; }
+        public DateTime? FechaCongelado { get; set; }
+        public DateTime? FechaReprobado { get; set; }
         public float? NotaFinal { get; set; }
         public float? TotalPrecio { get; set; }
         public Guid IdGrupo { get; set; }

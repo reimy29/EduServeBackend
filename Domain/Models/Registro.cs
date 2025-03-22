@@ -8,8 +8,11 @@ namespace EduServer_Plataform.Domain.Models
         Reprobado,
         Aprobado,
         Culminado,
-        CongeladoVol,
-        CongeladoIns,
+    }
+    public enum TipoCongelacion
+    {
+        Voluntario,
+        Institucional
     }
     public partial class Registro : BaseEntity
     {   
@@ -18,7 +21,14 @@ namespace EduServer_Plataform.Domain.Models
         }
         public Guid IdRegistro { get; set; }
         public DateTime FechaRegistro { get; set; }
+        public DateTime? FechaReprobado { get; set; }
+        public DateTime? FechaCongelado { get; set; }
+        public bool EstaCongelado { get; set; }
+
+        //public bool EstaCongelado => Congelado.HasValue;
         public RegistroEstado Estado { get; set; }
+        //public TipoCongelacion? Congelado { get; set; }
+        public TipoCongelacion? TipoCongelacion { get; set; }
         public float? NotaFinal { get; set; }
         public float TotalPrecio { get; set; }
         public Guid IdGrupo { get; set; }

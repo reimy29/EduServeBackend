@@ -46,7 +46,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
             {
                 IdRegistro = request.IdRegistro,
                 FechaRegistro = request.FechaRegistro ?? registroExistente.FechaRegistro,
-                Estado = request.Estado ?? registroExistente.Estado, // Sobrescrito por el SP
+                //Estado = request.Estado ?? registroExistente.Estado, // Sobrescrito por el SP
+                //EstaCongelado = request.EstaCongelado, // Estado de congelación
+                //TipoCongelacion = request.TipoCongelacion, // Tipo de congelación (Voluntario/Institucional)
                 NotaFinal = request.NotaFinal ?? registroExistente.NotaFinal,
                 TotalPrecio = request.TotalPrecio ?? registroExistente.TotalPrecio,
                 IdGrupo = request.IdGrupo ?? registroExistente.IdGrupo,
