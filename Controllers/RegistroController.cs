@@ -55,25 +55,6 @@ namespace EduServer_Plataform.Controllers
 
             return result ? NoContent() : BadRequest("No se pudo actualizar.");
         }
-        /*[Authorize(Roles = "ADM, SADM")]
-        [HttpPut("congelado/{idRegistro}")]
-        [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
-        public async Task<ActionResult> UpdateRegistroCongelado(Guid idRegistro, [FromBody] UpdateRegistroCongeladoDTO data, CancellationToken cancellationToken) // <- Token corregido
-         {
-            var result = await _mediator.Send(new UpdateRegistroCongelado
-               {
-                    IdRegistro = idRegistro,
-                    EstaCongelado = data.EstaCongelado, // <- Propiedad corregida
-                    TipoCongelacion = data.TipoCongelacion.ToString(),
-               }, cancellationToken);
-
-               if (!result)
-               {
-                   return BadRequest(new { mensaje = "No se pudo actualizar el estado de congelación." });
-               }
-
-               return NoContent();
-         }*/
         [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
