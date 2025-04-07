@@ -29,9 +29,9 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                    .ThenInclude(p => p.IdDepartamentoNavigation)
                .Include(e => e.IdPersonaNavigation)
                    .ThenInclude(p => p.IdProvinciaNavigation)
-               .Include(e => e.IdTipoAdmisionNavigation)             
+               .Include(e => e.IdTipoAdmisionNavigation)
                .Where(e => e.Habilitado == true)
-               .OrderByDescending(e => e.CreadoEn) ///aqui trae de forma ordenada descendiente
+               .OrderByDescending(e => e.CreadoEn)
                .ToListAsync(cancellationToken);
 
             var listaEstudiantes = new List<EstudiantePersonaUserResponseDTO>();
@@ -41,14 +41,21 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                 var personaResponse = _mapper.Map<PersonaDTO>(estudiante.IdPersonaNavigation);
                 var estudianteResponse = _mapper.Map<EstudianteDTO>(estudiante);
 
-                var usuario = await _userManager.FindByIdAsync(personaResponse.Usuarioid);
-                var usuarioResponse = new UsuarioDto
+                UsuarioDto usuarioResponse = null;
+                if (!string.IsNullOrEmpty(personaResponse.Usuarioid))
                 {
-                    Id = usuario.Id,
-                    Username = usuario.UserName
-                };
-                var tipoAdmision = _mapper.Map<TipoAdmisionDTO>(estudiante.IdTipoAdmisionNavigation);            
+                    var usuario = await _userManager.FindByIdAsync(personaResponse.Usuarioid);
+                    if (usuario != null)
+                    {
+                        usuarioResponse = new UsuarioDto
+                        {
+                            Id = usuario.Id,
+                            Username = usuario.UserName
+                        };
+                    }
+                }
 
+                var tipoAdmision = _mapper.Map<TipoAdmisionDTO>(estudiante.IdTipoAdmisionNavigation);
                 var departamento = _mapper.Map<DepartamentoDTO>(estudiante.IdPersonaNavigation.IdDepartamentoNavigation);
                 var provincia = estudiante.IdPersonaNavigation.IdProvinciaNavigation != null
                     ? _mapper.Map<ProvinciaDTO>(estudiante.IdPersonaNavigation.IdProvinciaNavigation)
@@ -59,7 +66,7 @@ namespace EduServer_Plataform.Application.Handlers.Queries.estudiante
                     Usuario = usuarioResponse,
                     Persona = personaResponse,
                     Estudiante = estudianteResponse,
-                    TipoAdmision = tipoAdmision,                   
+                    TipoAdmision = tipoAdmision,
                     Departamento = departamento,
                     Provincia = provincia
                 };
