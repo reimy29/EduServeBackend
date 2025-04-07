@@ -39,6 +39,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; } 
         public virtual DbSet<Asistencia> Asistencia { get; set; }
         public virtual DbSet<TipoAsistencia> TipoAsistencia { get; set; }
+        public virtual DbSet<PlazoNotas> PlazoNotas { get; set; }
       
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -162,6 +163,36 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey(d => d.IdEstudiante)
                     .OnDelete(DeleteBehavior.NoAction)
                     .HasConstraintName("FK_registro_estudiante");
+            });
+
+            modelBuilder.Entity<PlazoNotas>(entity =>
+            {
+                entity.ToTable("plazonotas");
+
+                entity.HasKey(e => e.IdPlazoNotas)
+                    .HasName("PK_plazoNotas");
+
+                entity.Property(e => e.IdPlazoNotas)
+                    .HasColumnName("idPlazoNotas");
+
+                entity.Property(e => e.IdGrupo)
+                    .HasColumnName("idgrupo");
+
+                entity.Property(e => e.IdDocente)
+                    .HasColumnName("idDocente");
+
+                // Relación con Grupo (Uno a Muchos)
+                entity.HasOne(p => p.IdGrupoNavigation)
+                    .WithMany(g => g.PlazoNotas)
+                    .HasForeignKey(p => p.IdGrupo)
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                // Relación con Docente (Uno a Muchos, pero opcional)
+                entity.HasOne(p => p.IdDocenteNavigation)
+                    .WithMany(d => d.PlazoNotas)
+                    .HasForeignKey(p => p.IdDocente)
+                    .OnDelete(DeleteBehavior.SetNull); // Si el docente es eliminado, el plazo no desaparece
+
             });
 
             modelBuilder.Entity<TipoAdmision>(entity =>
@@ -893,6 +924,14 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .HasConversion(
                         v => v.ToString(),
                         v => (ModuloEstado)Enum.Parse(typeof(ModuloEstado), v));
+
+                entity.Property(e => e.FechaInicio)
+                    .IsRequired()
+                    .HasColumnName("fechainicio");
+
+                entity.Property(e => e.FechaFin)
+                    .IsRequired()
+                    .HasColumnName("fechafin");
 
                 entity.Property(m => m.IdIdioma)                      
                        .HasColumnName("idIdioma");

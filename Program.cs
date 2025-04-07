@@ -29,6 +29,8 @@ using EduServer_Plataform.Infrastructure.Configuration.Dapper.Provincia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAdmision;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.TipoAsistencia;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Asistencia;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.PlazoNotas;
+using EduServer_Plataform.Infrastructure.Services;
 using EduServer_Plataform.Infrastructure.Helpers.Middleware;
 using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
@@ -47,23 +49,26 @@ using System.Reflection;
 using System.Text;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Infrastructure.Helpers.Usuario;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
 //original clone
 
 
-var resultado = configuration
+/*var resultado = configuration
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json")
-    .Build();
+    .Build();*/
 /*var resultado = new ConfigurationBuilder()
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json")
     .Build();
 */
 //configuracion extra para ejecutar ef core
-string? connection = resultado.GetConnectionString("Default");
+//string? connection = resultado.GetConnectionString("Default");
+// Reemplaza con:
+string? connection = builder.Configuration.GetConnectionString("Default");
 connection += ";trust server certificate=true";
 
 // Add services to the container.
@@ -73,6 +78,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(typeof(Program));
+builder.Services.AddHostedService<CheckModuloFinalizadoService>();//Modulo Finalizado
 //Inyeccion context
 builder.Services
     .AddDbContext<eduserverContext>
@@ -88,10 +94,19 @@ builder.Services
 
 //conexion dapper
 builder.Services.AddOptions();
-builder.Services.Configure<ConectionConfiguration>(configuration.GetSection("ConnectionStrings"));
+builder.Services.Configure<ConnectionConfiguration>(options =>
+    options.Default = configuration.GetConnectionString("Default"));
+// Añade esta línea para asegurar que el logger esté disponible:
+builder.Services.AddLogging(); //← Esto habilita la inyección de ILogger<T>
+//builder.Services.Configure<ConnectionConfiguration>(configuration.GetSection("ConnectionStrings"));
 
 
-builder.Services.AddTransient<IFactoryConnection, FactoryConnection>();
+//builder.Services.AddTransient<IFactoryConnection, FactoryConnection>();
+builder.Services.AddScoped<IFactoryConnection>(provider =>
+    new FactoryConnection(
+        provider.GetRequiredService<IOptions<ConnectionConfiguration>>(),
+        provider.GetRequiredService<ILogger<FactoryConnection>>()
+    ));
 builder.Services.AddScoped<IDocente, DocenteRepository>();
 builder.Services.AddScoped<IPersona, PersonaRepository>();
 builder.Services.AddScoped<IPais, PaisRepository>();
@@ -120,6 +135,7 @@ builder.Services.AddScoped<IProgramaIdioma, ProgramaIdiomaRepository>();
 builder.Services.AddScoped<ICursoExtraPrograma, CursoExtraProgramaRepository>();
 builder.Services.AddScoped<IAsistencia, AsistenciaRepository>();
 builder.Services.AddScoped<ITipoAsistencia, TipoAsistenciaRepository>();
+builder.Services.AddScoped<IPlazoNotas, PlazoNotasRepository>();
 
 //Filtros
 builder.Services.AddScoped(typeof(ValidarExisteEntidadById<>));

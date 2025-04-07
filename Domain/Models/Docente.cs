@@ -11,6 +11,7 @@ namespace EduServer_Plataform.Models
         public virtual Persona IdPersonaNavigation { get; set; }
         public virtual ICollection<DocenteIdioma> DocenteIdioma { get; set; } = new HashSet<DocenteIdioma>();
         public virtual ICollection<Grupo> Grupo { get; set; } = new HashSet<Grupo>();
-        
+        public virtual ICollection<PlazoNotas> PlazoNotas { get; set; } = new HashSet<PlazoNotas>();
+
     }
 }

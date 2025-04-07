@@ -72,6 +72,9 @@ namespace EduServer_Plataform.Infrastructure.Mapping
             CreateMap<Pais, PaisDTO>();
             CreateMap<PaisDTO, Pais>();
 
+            CreateMap<PlazoNotas, PlazoNotasDTO>();
+            CreateMap<PlazoNotasDTO, PlazoNotas>();
+
             CreateMap<Persona, PersonaDTO>();
             CreateMap<PersonaDTO, Persona>();
 

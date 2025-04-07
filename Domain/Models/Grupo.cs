@@ -23,5 +23,6 @@ namespace EduServer_Plataform.Domain.Models
         public virtual Modalidad IdModalidadNavigation { get; set; }
         public virtual ICollection<HorarioGrupo> HorarioGrupo { get; set; } = new HashSet<HorarioGrupo>();
         public virtual ICollection<Registro> Registro { get; set; } = new HashSet<Registro>();
+        public virtual ICollection<PlazoNotas> PlazoNotas { get; set; } = new HashSet<PlazoNotas>();
     }
 }

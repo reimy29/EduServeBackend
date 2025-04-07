@@ -1,7 +1,7 @@
 ﻿namespace EduServer_Plataform.Infrastructure.Configuration.Dapper
 {
-    public class ConectionConfiguration
+    public class ConnectionConfiguration
     {
-        public string? Default { get; set; }
+        public string Default { get; set; }
     }
 }

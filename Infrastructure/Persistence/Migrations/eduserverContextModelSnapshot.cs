@@ -667,6 +667,14 @@ namespace EduServer_Plataform.Migrations
                         .HasDefaultValue("Vigente")
                         .HasColumnName("estado");
 
+                    b.Property<DateTime>("FechaFin")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechafin");
+
+                    b.Property<DateTime>("FechaInicio")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechainicio");
+
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
 
@@ -787,6 +795,61 @@ namespace EduServer_Plataform.Migrations
                         .HasName("PK_pais");
 
                     b.ToTable("pais", (string)null);
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.PlazoNotas", b =>
+                {
+                    b.Property<Guid>("IdPlazoNotas")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idPlazoNotas");
+
+                    b.Property<DateTime?>("ActualizadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ActualizadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EliminadoEn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EliminadoPor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("EsExtension")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("FechaFin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaInicio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("IdDocente")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idDocente");
+
+                    b.Property<Guid>("IdGrupo")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("idgrupo");
+
+                    b.HasKey("IdPlazoNotas")
+                        .HasName("PK_plazoNotas");
+
+                    b.HasIndex("IdDocente");
+
+                    b.HasIndex("IdGrupo");
+
+                    b.ToTable("plazonotas", (string)null);
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Programa", b =>
@@ -1924,6 +1987,24 @@ namespace EduServer_Plataform.Migrations
                     b.Navigation("IdNivelNavigation");
                 });
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.PlazoNotas", b =>
+                {
+                    b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
+                        .WithMany("PlazoNotas")
+                        .HasForeignKey("IdDocente")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
+                        .WithMany("PlazoNotas")
+                        .HasForeignKey("IdGrupo")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("IdDocenteNavigation");
+
+                    b.Navigation("IdGrupoNavigation");
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.ProgramaIdioma", b =>
                 {
                     b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
@@ -2127,6 +2208,8 @@ namespace EduServer_Plataform.Migrations
                 {
                     b.Navigation("HorarioGrupo");
 
+                    b.Navigation("PlazoNotas");
+
                     b.Navigation("Registro");
                 });
 
@@ -2203,6 +2286,8 @@ namespace EduServer_Plataform.Migrations
                     b.Navigation("DocenteIdioma");
 
                     b.Navigation("Grupo");
+
+                    b.Navigation("PlazoNotas");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
