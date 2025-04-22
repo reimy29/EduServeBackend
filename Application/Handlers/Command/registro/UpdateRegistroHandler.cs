@@ -54,26 +54,60 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
 
             // 3. Validar si el plazo está vigente
             DateTime fechaActual = DateTime.UtcNow;
+
+            // Validar si el plazo regular está vigente
+            bool plazoVigente = fechaActual >= plazoNotas.FechaInicio.ToUniversalTime() &&
+                                fechaActual <= plazoNotas.FechaFin.ToUniversalTime();
+
+            if (!plazoVigente)
+            {
+                Console.WriteLine("⏳ Verificando si hay una extensión de plazo válida...");
+
+                // Obtener el docente del grupo
+                var grupo = await _context.Grupo
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(g => g.IdGrupo == registroExistente.IdGrupo, cancellationToken);
+
+                if (grupo == null)
+                {
+                    throw new HandlerException(HttpStatusCode.NotFound, new { message = "El grupo no existe." });
+                }
+
+                // Convertir fechas a UTC antes de la consulta
+                var fechaInicioUtc = fechaActual;
+                var fechaFinUtc = fechaActual;
+
+                var hayExtensionValida = await _context.PlazoNotas.AnyAsync(e =>
+                    e.IdGrupo == grupo.IdGrupo &&
+                    fechaInicioUtc >= e.FechaInicio &&
+                    fechaFinUtc <= e.FechaFin &&
+                    (e.IdDocente == null || e.IdDocente == grupo.IdDocente),
+                    cancellationToken);
+
+                if (!hayExtensionValida)
+                {
+                    Console.WriteLine("⛔ No se pueden actualizar notas fuera del plazo ni con una extensión válida.");
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pueden actualizar notas fuera del plazo ni con una extensión válida." });
+                }
+
+                Console.WriteLine("✅ Se encontró una extensión válida. Se permite la actualización.");
+            }
+
+            /*DateTime fechaActual = DateTime.UtcNow;
             if (fechaActual < plazoNotas.FechaInicio.ToUniversalTime() ||
                 fechaActual > plazoNotas.FechaFin.ToUniversalTime())
             {
                 Console.WriteLine("⛔ No se pueden actualizar notas fuera del plazo permitido.");
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pueden actualizar notas fuera del plazo permitido." });
-            }
-
-            /*DateTime fechaActual = DateTime.UtcNow;
-            if (fechaActual < plazoNotas.FechaInicio || fechaActual > plazoNotas.FechaFin)
-            {
-                Console.WriteLine("⛔ No se pueden actualizar notas fuera del plazo permitido.");
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pueden actualizar notas fuera del plazo permitido." });
             }*/
 
-            // 4. Construir el DTO usando los valores de la solicitud o los existentes
             var registroData = new RegistroDTO
             {
                 IdRegistro = request.IdRegistro,
                 FechaRegistro = request.FechaRegistro ?? registroExistente.FechaRegistro,
-                Estado = request.Estado ?? registroExistente.Estado, // Sobrescrito por el SP
+                //Estado = request.Estado ?? registroExistente.Estado, // Sobrescrito por el SP
+                //EstaCongelado = request.EstaCongelado, // Estado de congelación
+                //TipoCongelacion = request.TipoCongelacion, // Tipo de congelación (Voluntario/Institucional)
                 NotaFinal = request.NotaFinal ?? registroExistente.NotaFinal,
                 TotalPrecio = request.TotalPrecio ?? registroExistente.TotalPrecio,
                 IdGrupo = request.IdGrupo ?? registroExistente.IdGrupo,

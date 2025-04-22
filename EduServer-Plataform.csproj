@@ -48,6 +48,7 @@
 
   <ItemGroup>
     <Folder Include="Infrastructure\Configuration\Dapper\DocenteMateria\" />
+    <Folder Include="wwwroot\images\perfil\" />
   </ItemGroup>
 
 </Project>

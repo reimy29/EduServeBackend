@@ -53,5 +53,13 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetPlazoNotasId { IdPlazoNotas = id }, cancellationToken);
         }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpPost("extensiones")]
+        public async Task<IActionResult> CrearExtension([FromBody] CreateExtensionPlazoNotas command)
+        {
+            await Mediator.Send(command);
+            return NoContent();
+        }
+
     }
 }

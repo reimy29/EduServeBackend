@@ -33,14 +33,14 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteTipoAdmision { IdTipoAdmision = id }, token);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST")]
         [HttpGet()]
         public async Task<ActionResult<List<TipoAdmisionDTO>>> GetAllTipoAdmision(CancellationToken token)
         {
             var tipoadmisions = await Mediator.Send(new GetAllTipoAdmision(), token);  // Utiliza la propiedad Mediator
             return Ok(tipoadmisions);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<TipoAdmision>))]
         public async Task<ActionResult<TipoAdmisionDTO>> GetOneTipoAdmisionId(Guid id, CancellationToken cancellationToken)

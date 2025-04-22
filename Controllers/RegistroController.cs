@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
+using EduServer_Plataform.Infrastructure.Helpers;
 
 namespace EduServer_Plataform.Controllers
 {
@@ -31,6 +32,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
+
         [Authorize(Roles = "ADM, SADM, DOC")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
@@ -38,6 +40,20 @@ namespace EduServer_Plataform.Controllers
         {
             data.IdRegistro = id;
             return await Mediator.Send(data, cancellationToken);
+        }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpPut("congelado/{idRegistro}")]
+        [ServiceFilter(typeof(ValidarExisteEntidadById<Registro>))]
+        public async Task<ActionResult> UpdateRegistroCongelado(Guid idRegistro, [FromBody] UpdateRegistroCongeladoDTO data, CancellationToken cancellationToken)
+        {
+            var result = await Mediator.Send(new UpdateRegistroCongelado
+            {
+                IdRegistro = idRegistro,
+                EstaCongelado = data.EstaCongelado,
+                TipoCongelacion = data.TipoCongelacion
+            }, cancellationToken);
+
+            return result ? NoContent() : BadRequest("No se pudo actualizar.");
         }
         [Authorize(Roles = "ADM, SADM")]
         [HttpDelete("{id}")]

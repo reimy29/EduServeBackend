@@ -333,7 +333,14 @@ var app = builder.Build();
 //     .ScriptSources(s => s.Self())
 // );
 
+// Crear directorios necesarios si no existen
+var webRootPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+var imagesPath = Path.Combine(webRootPath, "images", "perfil");
 
+if (!Directory.Exists(imagesPath))
+{
+    Directory.CreateDirectory(imagesPath);
+}
 
 
 //app.UseForwardedHeaders(new ForwardedHeadersOptions

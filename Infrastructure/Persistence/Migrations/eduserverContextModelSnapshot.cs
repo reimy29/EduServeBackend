@@ -1021,6 +1021,12 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("EliminadoPor")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("EstaCongelado")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false)
+                        .HasColumnName("estacongelado");
+
                     b.Property<string>("Estado")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -1037,9 +1043,17 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("real")
                         .HasColumnName("examenbloque2");
 
+                    b.Property<DateTime?>("FechaCongelado")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechacongelado");
+
                     b.Property<DateTime>("FechaRegistro")
                         .HasColumnType("datetime2")
                         .HasColumnName("fecharegistro");
+
+                    b.Property<DateTime?>("FechaReprobado")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechareprobado");
 
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
@@ -1094,6 +1108,11 @@ namespace EduServer_Plataform.Migrations
                     b.Property<float?>("TareasBloque2")
                         .HasColumnType("real")
                         .HasColumnName("tareasbloque2");
+
+                    b.Property<string>("TipoCongelacion")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("tipoCongelacion");
 
                     b.Property<float>("TotalPrecio")
                         .HasColumnType("real")
@@ -1593,6 +1612,12 @@ namespace EduServer_Plataform.Migrations
                         .IsUnicode(false)
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("idProvincia");
+
+                    b.Property<string>("Imagen")
+                        .HasMaxLength(300)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(300)")
+                        .HasColumnName("imagen");
 
                     b.Property<string>("Nombre")
                         .IsRequired()

@@ -8,5 +8,9 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public DateTime FechaAsistencia { get; set; }
         public Guid IdTipoAsistencia { get; set; }
         public Guid IdRegistro { get; set; }
+        public IdiomaDTO Idioma { get; set; }
+        public ModuloDTO Modulo { get; set; }
+        public DocenteDTO Docente { get; set; }
+        public EstudianteDTO Estudiante { get; set; }
     }
 }

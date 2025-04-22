@@ -1,5 +1,5 @@
 ﻿using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Models;
+using EduServer_Plataform.Domain.Models;
 using System.Data;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
@@ -15,5 +15,10 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
         Task<long> UpdatePersona(PersonaDTO param);
 
         Task<long> DeletePersona(long id);
+        Task<int> ActualizarImagenPersona(Guid idPersona, string imagen);
+        Task<PersonaDTO> GetByIdAsync(Guid id);
+        //Task<bool> UpdateAsync(Persona persona);
+        Task<bool> UpdateAsync(Guid id, string imagePath);
+
     }
 }

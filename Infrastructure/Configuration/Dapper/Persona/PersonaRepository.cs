@@ -1,8 +1,10 @@
 ﻿using Dapper;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Helpers;
+using EduServer_Plataform.Infrastructure.Persistence;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
+using System.Data.Entity;
 using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
@@ -11,11 +13,13 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
     {
         private readonly IFactoryConnection _factoryConnection;
         private readonly IUserSesion _userSesion;
+        private readonly eduserverContext _context;
 
-        public PersonaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion)
+        public PersonaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion, eduserverContext context)
         {
             _factoryConnection = factoryConnection;
             _userSesion = userSesion;
+            _context = context;
         }
         public Task<long> DeletePersona(long id)
         {
@@ -111,6 +115,40 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
         public Task<long> UpdatePersona(PersonaDTO param)
         {
             throw new NotImplementedException();
+        }
+        //Update Imagen Perfil
+        public async Task<PersonaDTO> GetByIdAsync(Guid id)
+        {
+            var persona = await _context.Persona.FindAsync(id); // Asumiendo que la entidad se llama "Persona"
+            if (persona == null) return null;
+
+            return new PersonaDTO
+            {
+                IdPersona = persona.IdPersona,
+                Imagen = persona.Imagen,
+                Nombre = persona.Nombre,
+                Apellido = persona.Apellido,
+                // Mapear el resto de propiedades
+            };
+        }
+
+        public async Task<int> ActualizarImagenPersona(Guid idPersona, string imagen)
+        {
+            var persona = await _context.Persona.FindAsync(idPersona);
+            if (persona == null) return 0;
+
+            persona.Imagen = imagen;
+            return await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> UpdateAsync(Guid id, string imagePath)
+        {
+            var persona = await _context.Persona.FindAsync(id);
+            if (persona == null) return false;
+
+            persona.Imagen = imagePath;
+            _context.Persona.Update(persona);
+            return await _context.SaveChangesAsync() > 0;
         }
     }
 }

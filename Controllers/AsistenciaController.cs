@@ -1,5 +1,6 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Asistencia;
 using EduServer_Plataform.Application.Services.Queries.Asistencia;
+using EduServer_Plataform.Application.Services.Queries.Registro;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
@@ -50,6 +51,12 @@ namespace EduServer_Plataform.Controllers
         public async Task<ActionResult<AsistenciaDTO>> GetOneAsistenciaId(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetAsistenciaId { IdAsistencia = id }, cancellationToken);
+        }
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
+        [HttpGet("/asistencia/iddocente/{idDocente}/ididioma/{idIdioma}/idgrupo/{idGrupo}/estado/{estado}")]
+        public async Task<ActionResult<List<AsistenciaDTO>>> GetAsistenciaByIdiomaDocente(Guid idDocente, Guid idIdioma, Guid idGrupo, RegistroEstado estado, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAsistenciaByIdiomaDoc { IdDocente = idDocente, IdIdioma = idIdioma, IdGrupo = idGrupo, Estado = estado }, cancellationToken);
         }
     }
 }

@@ -68,5 +68,11 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetAllModulosByIdiomaId { IdIdioma = idIdioma }, cancellationToken);
         }
+        [HttpPost("actualizar-fechas")]
+        public async Task<IActionResult> ActualizarFechas()
+        {
+            var resultado = await Mediator.Send(new ActualizarFechasModuloQuery());
+            return Ok(new { mensaje = resultado });
+        }
     }
 }

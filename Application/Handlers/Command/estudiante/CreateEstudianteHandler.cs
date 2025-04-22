@@ -55,12 +55,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
 
                 if (esRegular)
                 {
-                    // Forzar crédito a 0 para regulares, incluso si se envía null
                     credito = 0;
                 }
                 else if (esBecario)
                 {
-                    // Validar que el crédito no sea null ni menor o igual a 0
                     if (credito == null || credito <= 0)
                     {
                         throw new HandlerException(HttpStatusCode.BadRequest, new
@@ -89,7 +87,27 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
                     });
                 }
 
-                // Resto del código (asignación de roles, transacción, etc.)
+                // 5. Obtener la persona asociada
+                var persona = await _context.Persona.FindAsync(new object[] { request.IdPersona }, cancellationToken);
+                if (persona == null)
+                {
+                    throw new HandlerException(HttpStatusCode.NotFound, new { message = "Persona no encontrada" });
+                }
+
+                // 6. Obtener el usuario y asignar el rol "EST"
+                var usuarioId = persona.Usuarioid;
+                var usuario = await _userManager.FindByIdAsync(usuarioId);
+                if (usuario == null)
+                {
+                    throw new HandlerException(HttpStatusCode.NotFound, new { message = "Usuario no encontrado" });
+                }
+
+                var resultado = await _userManager.AddToRoleAsync(usuario, "EST");
+                if (!resultado.Succeeded)
+                {
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo agregar el rol de estudiante al usuario" });
+                }
+
                 await transaction.CommitAsync(cancellationToken);
                 return nuevoEstudiante;
             }

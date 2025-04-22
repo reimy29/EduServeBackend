@@ -1,10 +1,12 @@
 ﻿using Dapper;
+using EduServer_Plataform.Application.Services.Command.Registro;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using System.Data;
 using System.Data.Common;
+using System.Data.SqlClient;
 using System.Net;
 
 namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
@@ -229,7 +231,45 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
                 //throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de los registros", server = e });
             }
         }
+        public async Task<bool> UpdateRegistroCongelado(Guid idRegistro, bool estaCongelado, string? tipoCongelacion, CancellationToken cancellationToken)
+        {
+            var storeProcedure = "proc_update_registro_congelado";
+            var userNameSesion = _userSesion.ObtenerUsuarioSesion() ?? "Usuario desconocido";
 
+            try
+            {
+                using (var connection = _factoryConnection.GetConnection())
+                {
+                    // Validación: Si se quiere congelar, se debe especificar un tipo de congelación
+                    if (estaCongelado && string.IsNullOrEmpty(tipoCongelacion))
+                    {
+                        throw new HandlerException(HttpStatusCode.BadRequest,
+                            new { message = "Debe especificar un tipo de congelación válido ('Voluntario' o 'Institucional')." });
+                    }
+
+                    var parameters = new
+                    {
+                        idregistro = idRegistro,
+                        estaCongelado = estaCongelado,
+                        tipoCongelacion = tipoCongelacion,
+                        ActualizadoPor = userNameSesion
+                    };
+
+                    var resultado = await connection.ExecuteAsync(
+                        storeProcedure,
+                        parameters,
+                        commandType: CommandType.StoredProcedure
+                    );
+
+                    return resultado > 0; // Retorna true si la actualización fue exitosa
+                }
+            }
+            catch (Exception e)
+            {
+                throw new HandlerException(HttpStatusCode.InternalServerError,
+                    new { message = "Error al actualizar el estado de congelación", server = e });
+            }
+        }
         public async Task<RegistroDTO> UpdateRegistro(RegistroDTO param, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_update_registro";
@@ -239,62 +279,61 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro
             {
                 using (var connection = _factoryConnection.GetConnection())
                 {
-                    // Ejecutar el procedimiento almacenado para actualizar el registro
+                    var parameters = new
+                    {
+                        idregistro = param.IdRegistro,
+                        fechaRegistro = param.FechaRegistro,
+                        notaFinal = param.NotaFinal,
+                        //BLOQUE 1
+                        participacionbloque1 = param.ParticipacionBloque1,
+                        writingbloque1 = param.WritingBloque1,
+                        speakingbloque1 = param.SpeakingBloque1,
+                        tareasbloque1 = param.TareasBloque1,
+                        examenbloque1 = param.ExamenBloque1,
+                        promediobloque1 = param.PromedioBloque1,
+                        //BLOQUE 2
+                        participacionbloque2 = param.ParticipacionBloque2,
+                        writingbloque2 = param.WritingBloque2,
+                        speakingbloque2 = param.SpeakingBloque2,
+                        tareasbloque2 = param.TareasBloque2,
+                        examenbloque2 = param.ExamenBloque2,
+                        promediobloque2 = param.PromedioBloque2,
+                        //PUNTOS EXTRAS
+                        puntosextras = param.PuntosExtras,
+                        totalPrecio = param.TotalPrecio,
+                        idGrupo = param.IdGrupo,
+                        idEstudiante = param.IdEstudiante,
+                        ActualizadoPor = userNameSesion
+                    };
+
                     var resultado = await connection.ExecuteAsync(
                         storeProcedure,
-                        new
-                        {
-                            idregistro = param.IdRegistro,
-                            fechaRegistro = param.FechaRegistro,
-                            notaFinal = param.NotaFinal,
-                            totalPrecio = param.TotalPrecio,
-                            idGrupo = param.IdGrupo,
-                            idEstudiante = param.IdEstudiante,
-                            //BLOQUE 1
-                            participacionbloque1 = param.ParticipacionBloque1,
-                            writingbloque1 = param.WritingBloque1,
-                            speakingbloque1 = param.SpeakingBloque1,
-                            tareasbloque1 = param.TareasBloque1,
-                            examenbloque1 = param.ExamenBloque1,
-                            promediobloque1 = param.PromedioBloque1,
-                            //BLOQUE 2
-                            participacionbloque2 = param.ParticipacionBloque2,
-                            writingbloque2 = param.WritingBloque2,
-                            speakingbloque2 = param.SpeakingBloque2,
-                            tareasbloque2 = param.TareasBloque2,
-                            examenbloque2 = param.ExamenBloque2,
-                            promediobloque2 = param.PromedioBloque2,
-                            //PUNTOS EXTRAS
-                            puntosextras = param.PuntosExtras,
-                            ActualizadoPor = userNameSesion
-                        },
+                        parameters,
                         commandType: CommandType.StoredProcedure
                     );
 
-                    if (resultado == 0)
-                    {
-                        throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo actualizar el registro." });
-                    }
+                    if (resultado == 0) throw new HandlerException(HttpStatusCode.BadRequest,
+                        new { message = "No se pudo actualizar el registro principal." });
 
-                    // Realizar una consulta para obtener el objeto actualizado
                     var registroActualizado = await connection.QueryFirstOrDefaultAsync<RegistroDTO>(
                         "SELECT * FROM Registro WHERE IdRegistro = @IdRegistro",
                         new { IdRegistro = param.IdRegistro }
                     );
 
                     return registroActualizado;
-                    //return resultado;
                 }
             }
             catch (Exception e)
             {
+                // Manejo de errores adicionales
                 if (param.NotaFinal > 100)
                 {
-                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "La NotaFinal no puede ser mayor a 100." });
+                    throw new HandlerException(HttpStatusCode.BadRequest,
+                        new { message = "La NotaFinal no puede exceder 100" });
                 }
 
-                // Manejo de excepciones
-                throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "Error al actualizar el registro", server = e });
+                throw new HandlerException(HttpStatusCode.InternalServerError,
+                    new { message = "Error completo en actualización", server = e });
             }
         }
 

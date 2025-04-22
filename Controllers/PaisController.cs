@@ -33,13 +33,13 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeletePais { IdPais = id }, cancellationToken);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<PaisDTO>>> GetAllPais()
         {
             return await Mediator.Send(new GetAllPais());
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
         public async Task<ActionResult<PaisDTO>> GetOnePais(Guid id, CancellationToken cancellationToken)

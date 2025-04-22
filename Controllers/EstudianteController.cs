@@ -31,20 +31,20 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data);
         }
-        [Authorize(Roles = "ADM, SADM, EST")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<EstudiantePersonaUserResponseDTO>>> GetAllEstudiante()
         {
             return await Mediator.Send(new GetAllEstudiantes());
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Estudiante>))]
         public async Task<ActionResult<EstudiantePersonaUserResponseDTO>> GetOneEstudiante(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetEstudianteId { IdEstudiante = id }, cancellationToken);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Estudiante>))]
 

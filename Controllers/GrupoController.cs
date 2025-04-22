@@ -86,6 +86,13 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetGruposByIdioma { IdIdioma = ididioma }, cancellationToken);
         }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpGet("docente/{idDocente}")]
+        public async Task<ActionResult<List<GrupoDTO>>> GetAllGruposByDocente(Guid idDocente, CancellationToken cancellationToken)
+        {
+            return await Mediator.Send(new GetAllGruposByDocente { IdDocente = idDocente }, cancellationToken);
+        }
+
 
         // 📌 **Aquí agregamos el nuevo endpoint para unir grupos**
         [Authorize(Roles = "ADM, SADM")]
