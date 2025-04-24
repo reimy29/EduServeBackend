@@ -342,7 +342,6 @@ if (!Directory.Exists(imagesPath))
     Directory.CreateDirectory(imagesPath);
 }
 
-
 //app.UseForwardedHeaders(new ForwardedHeadersOptions
 //{
 //    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
@@ -363,6 +362,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     app.UseCors("corsApp");
     //app.UseForwardedHeaders();
+    app.UseStaticFiles(); // sirve archivos de wwwroot
     app.UseAuthentication();
     app.UseAuthorization();
 

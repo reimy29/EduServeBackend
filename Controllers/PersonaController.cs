@@ -53,7 +53,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new DeletePersona { IdPersona = id }, token);
         }
 
-        [Authorize(Roles = "ADM, SADM, DOC, EST")]
+        //[Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpPut("actualizar-foto-perfil")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> ActualizarFotoPerfil([FromForm] UpdateFotoPerfil command)
@@ -66,5 +66,14 @@ namespace EduServer_Plataform.Controllers
             var resultado = await Mediator.Send(command);
             return resultado ? Ok("Imagen actualizada correctamente") : BadRequest("No se pudo actualizar la imagen");
         }
+        [HttpDelete("eliminar-imagen/{idPersona}")]
+        public async Task<IActionResult> EliminarImagen(Guid idPersona)
+        {
+            var result = await Mediator.Send(new DeleteImagenPerfil(idPersona));
+            if (!result) return NotFound("Persona no encontrada o sin imagen.");
+
+            return Ok("Imagen eliminada correctamente.");
+        }
+
     }
 }

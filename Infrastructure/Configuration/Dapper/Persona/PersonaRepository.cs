@@ -14,12 +14,14 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
         private readonly IFactoryConnection _factoryConnection;
         private readonly IUserSesion _userSesion;
         private readonly eduserverContext _context;
+        private readonly IWebHostEnvironment _env;
 
-        public PersonaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion, eduserverContext context)
+        public PersonaRepository(IFactoryConnection factoryConnection, IUserSesion userSesion, eduserverContext context, IWebHostEnvironment env)
         {
             _factoryConnection = factoryConnection;
             _userSesion = userSesion;
             _context = context;
+            _env = env;
         }
         public Task<long> DeletePersona(long id)
         {
@@ -147,6 +149,40 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
             if (persona == null) return false;
 
             persona.Imagen = imagePath;
+            _context.Persona.Update(persona);
+            return await _context.SaveChangesAsync() > 0;
+        }
+        public async Task<bool> DeleteImagenPerfilAsync(Guid idPersona)
+        {
+            var persona = await _context.Persona.FindAsync(idPersona);
+            if (persona == null) return false;
+
+            if (!string.IsNullOrEmpty(persona.Imagen))
+            {
+                try
+                {
+                    // Extraer solo el nombre del archivo de la ruta almacenada
+                    var storedPath = persona.Imagen; // "images/perfil/archivo.jpg"
+                    var fileName = Path.GetFileName(storedPath); // "archivo.jpg"
+
+                    // Construir la ruta física correcta
+                    var fullPath = Path.Combine(_env.WebRootPath, "images", "perfil", fileName);
+
+                    Console.WriteLine($"Ruta completa de imagen: {fullPath}");
+
+                    if (File.Exists(fullPath))
+                    {
+                        File.Delete(fullPath);
+                        Console.WriteLine("Imagen eliminada correctamente");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error al eliminar imagen: {ex.Message}");
+                }
+            }
+
+            persona.Imagen = null;
             _context.Persona.Update(persona);
             return await _context.SaveChangesAsync() > 0;
         }

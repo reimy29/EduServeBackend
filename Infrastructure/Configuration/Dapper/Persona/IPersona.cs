@@ -19,6 +19,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
         Task<PersonaDTO> GetByIdAsync(Guid id);
         //Task<bool> UpdateAsync(Persona persona);
         Task<bool> UpdateAsync(Guid id, string imagePath);
-
+        Task<bool> DeleteImagenPerfilAsync(Guid idPersona);
     }
 }
