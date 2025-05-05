@@ -393,6 +393,16 @@ namespace EduServer_Plataform.Migrations
                     b.Property<string>("EliminadoPor")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("FechaFin")
+                        .IsRequired()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechafin");
+
+                    b.Property<DateTime?>("FechaInicio")
+                        .IsRequired()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("fechainicio");
+
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
 
@@ -666,14 +676,6 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasDefaultValue("Vigente")
                         .HasColumnName("estado");
-
-                    b.Property<DateTime>("FechaFin")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("fechafin");
-
-                    b.Property<DateTime>("FechaInicio")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("fechainicio");
 
                     b.Property<bool>("Habilitado")
                         .HasColumnType("bit");
@@ -1912,7 +1914,7 @@ namespace EduServer_Plataform.Migrations
                     b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
                         .WithMany("Grupo")
                         .HasForeignKey("IdModulo")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("FK_grupo_modulo");
 

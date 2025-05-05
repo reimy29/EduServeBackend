@@ -18,7 +18,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, DOC")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
         public async Task<ActionResult<PaisDTO>> UpdatePais(Guid id, UpdatePais data, CancellationToken cancellationToken)
@@ -33,13 +33,13 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeletePais { IdPais = id }, cancellationToken);
         }
-        [Authorize(Roles = "ADM, SADM, EST")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<PaisDTO>>> GetAllPais()
         {
             return await Mediator.Send(new GetAllPais());
         }
-        [Authorize(Roles = "ADM, SADM, EST")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Pais>))]
         public async Task<ActionResult<PaisDTO>> GetOnePais(Guid id, CancellationToken cancellationToken)

@@ -1,4 +1,4 @@
-﻿using EduServer_Plataform.Application.Services.Queries.Modulo;
+﻿/*using EduServer_Plataform.Application.Services.Queries.Modulo;
 using EduServer_Plataform.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -44,4 +44,4 @@ namespace EduServer_Plataform.Application.Handlers.Queries.modulo
             return "Fechas actualizadas correctamente para todos los módulos.";
         }
     }
-}
+}*/

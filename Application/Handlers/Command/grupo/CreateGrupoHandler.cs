@@ -97,6 +97,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                 ContrasenaZoom = request.ContrasenaZoom?.Trim(),
                 NombreAuxiliar = request.NombreAuxiliar?.Trim(),
                 CelularAuxiliar = request.CelularAuxiliar?.Trim(),
+                FechaInicio = request.FechaInicio,
+                FechaFin = request.FechaFin,
                 IdTurno = request.IdTurno,
                 IdModulo = moduloDestino.IdModulo,
                 IdDocente = request.IdDocente,

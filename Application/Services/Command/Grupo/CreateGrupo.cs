@@ -11,6 +11,8 @@ namespace EduServer_Plataform.Application.Services.Command.Grupo
         public string? ContrasenaZoom { get; set; }
         public string? NombreAuxiliar { get; set; }
         public string? CelularAuxiliar { get; set; }
+        public DateTime FechaInicio { get; set; }
+        public DateTime FechaFin { get; set; }
         public Guid IdTurno { get; set; }
         public Guid IdDocente { get; set; }
         public Guid IdModulo { get; set; }

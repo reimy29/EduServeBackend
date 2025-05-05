@@ -84,8 +84,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Modulo
                 {
                     nombre = param.Nombre,
                     sigla = param.Sigla,
-                    fechaInicio = param.FechaInicio,
-                    fechaFin = param.FechaFin,
+                    //fechaInicio = param.FechaInicio,
+                    //fechaFin = param.FechaFin,
                     idIdioma = param.IdIdioma,                
                     idNivel = param.IdNivel,
                     creadoPor = userNameSesion,

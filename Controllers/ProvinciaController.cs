@@ -19,7 +19,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, DOC")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Provincia>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
@@ -35,21 +35,21 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeleteProvincia { IdProvincia = id }, token);
         }
-        [Authorize(Roles = "ADM, SADM, EST")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet()]
         public async Task<ActionResult<List<ProvinciaDTO>>> GetAllProvincia(CancellationToken token)
         {
             var provincias = await Mediator.Send(new GetAllProvincia(), token);  // Utiliza la propiedad Mediator
             return Ok(provincias);
         }
-        [Authorize(Roles = "ADM, SADM, EST")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Provincia>))]
         public async Task<ActionResult<ProvinciaDTO>> GetOneProvinciaId(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetProvinciaId { IdProvincia = id }, cancellationToken);
         }
-        [Authorize(Roles = "ADM, SADM, EST")]
+        [Authorize(Roles = "ADM, SADM, EST, DOC")]
         [HttpGet("iddepartamento/{idDepartamento}")]
         //[ServiceFilter(typeof(ValidarExisteEntidadById<Provincia>))]
         public async Task<ActionResult<List<ProvinciaDTO>>> GetAllProvinciasByDepartamentoId(Guid idDepartamento, CancellationToken cancellationToken)

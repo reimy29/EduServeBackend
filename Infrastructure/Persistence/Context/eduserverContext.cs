@@ -848,6 +848,14 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("celularAuxiliar");
 
+                entity.Property(e => e.FechaInicio)
+                    .IsRequired()
+                    .HasColumnName("fechainicio");
+
+                entity.Property(e => e.FechaFin)
+                    .IsRequired()
+                    .HasColumnName("fechafin");
+
                 entity.Property(e => e.IdTurno).HasColumnName("idTurno");
                 entity.Property(e => e.IdDocente).HasColumnName("idDocente");
                 entity.Property(e => e.IdModulo).HasColumnName("idModulo");
@@ -881,7 +889,8 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.HasOne(d => d.IdModuloNavigation)
                     .WithMany(p => p.Grupo)
                     .HasForeignKey(d => d.IdModulo)
-                    .HasConstraintName("FK_grupo_modulo");
+                    .HasConstraintName("FK_grupo_modulo")
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Idioma>(entity =>
@@ -946,14 +955,6 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .HasConversion(
                         v => v.ToString(),
                         v => (ModuloEstado)Enum.Parse(typeof(ModuloEstado), v));
-
-                entity.Property(e => e.FechaInicio)
-                    .IsRequired()
-                    .HasColumnName("fechainicio");
-
-                entity.Property(e => e.FechaFin)
-                    .IsRequired()
-                    .HasColumnName("fechafin");
 
                 entity.Property(m => m.IdIdioma)                      
                        .HasColumnName("idIdioma");
