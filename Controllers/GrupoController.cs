@@ -105,5 +105,14 @@ namespace EduServer_Plataform.Controllers
 
             return BadRequest(new { message = "Error al unir los grupos." });
         }
+        //[Authorize(Roles = "ADM, SADM, DOC")]
+        [HttpGet("descargar-notas/{idGrupo}")]
+        public async Task<IActionResult> DescargarNotas(Guid idGrupo)
+        {
+            var excelData = await _mediator.Send(new GetNotasGrupoExportQuery(idGrupo));
+            var fileName = $"Notas_Grupo_{idGrupo}.xlsx";
+            return File(excelData, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+        }
+
     }
 }
