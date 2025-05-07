@@ -105,7 +105,7 @@ namespace EduServer_Plataform.Controllers
 
             return BadRequest(new { message = "Error al unir los grupos." });
         }
-        //[Authorize(Roles = "ADM, SADM, DOC")]
+        [Authorize(Roles = "ADM, SADM, DOC")]
         [HttpGet("descargar-notas/{idGrupo}")]
         public async Task<IActionResult> DescargarNotas(Guid idGrupo)
         {
@@ -113,6 +113,16 @@ namespace EduServer_Plataform.Controllers
             var fileName = $"Notas_Grupo_{idGrupo}.xlsx";
             return File(excelData, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
         }
+        //[Authorize(Roles = "ADM, SADM, DOC")]
+        [HttpGet("exportar-asistencia/{idGrupo}")]
+        public async Task<IActionResult> ExportarAsistencia(Guid idGrupo)
+        {
+            var query = new GetAsistenciaGrupoExportQuery { IdGrupo = idGrupo };
+            var excel = await _mediator.Send(query);
 
+            return File(excel,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                $"Asistencia_{DateTime.Now:yyyyMMdd}.xlsx");
+        }
     }
 }
