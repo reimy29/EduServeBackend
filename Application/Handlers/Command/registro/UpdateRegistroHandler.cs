@@ -3,10 +3,7 @@ using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Infrastructure.Security.TokenJwt.Contrato;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
 using EduServer_Plataform.Infrastructure.Persistence;
-//using AutoMapper;
 using MediatR;
-//using System.Net;
-using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Helpers;
 using System.Net;
 using Microsoft.EntityFrameworkCore;
@@ -92,14 +89,6 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
 
                 Console.WriteLine("✅ Se encontró una extensión válida. Se permite la actualización.");
             }
-
-            /*DateTime fechaActual = DateTime.UtcNow;
-            if (fechaActual < plazoNotas.FechaInicio.ToUniversalTime() ||
-                fechaActual > plazoNotas.FechaFin.ToUniversalTime())
-            {
-                Console.WriteLine("⛔ No se pueden actualizar notas fuera del plazo permitido.");
-                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pueden actualizar notas fuera del plazo permitido." });
-            }*/
 
             var registroData = new RegistroDTO
             {

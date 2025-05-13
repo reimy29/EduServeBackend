@@ -113,7 +113,7 @@ namespace EduServer_Plataform.Controllers
             var fileName = $"Notas_Grupo_{idGrupo}.xlsx";
             return File(excelData, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
         }
-        //[Authorize(Roles = "ADM, SADM, DOC")]
+        [Authorize(Roles = "ADM, SADM, DOC")]
         [HttpGet("exportar-asistencia/{idGrupo}")]
         public async Task<IActionResult> ExportarAsistencia(Guid idGrupo)
         {

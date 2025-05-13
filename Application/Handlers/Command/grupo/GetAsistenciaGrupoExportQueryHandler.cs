@@ -160,7 +160,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             }
 
             // ==== Leyenda de tipos de asistencia ====
-            worksheet.Cell(fila + 1, 1).Value = "Leyenda:";
+            worksheet.Cell(fila + 1, 1).Value = "Tipo de Asistencia:";
             worksheet.Cell(fila + 1, 1).Style = infoStyle;
 
             // Obtener todos los tipos de asistencia usados

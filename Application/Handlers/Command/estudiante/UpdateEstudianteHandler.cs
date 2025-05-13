@@ -62,11 +62,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.estudiante
                 // 4. Validar crédito para Becarios
                 if (esBecario)
                 {
-                    if (request.Credito == null || request.Credito <= 0)
+                    if (request.Credito == null || request.Credito < 0)
                     {
                         throw new HandlerException(HttpStatusCode.BadRequest, new
                         {
-                            message = "Becarios deben tener un crédito mayor a 0."
+                            message = "El crédito de un becario no puede ser negativo."
                         });
                     }
                 }
