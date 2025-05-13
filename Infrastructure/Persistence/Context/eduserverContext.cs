@@ -39,8 +39,15 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; } 
         public virtual DbSet<Asistencia> Asistencia { get; set; }
         public virtual DbSet<TipoAsistencia> TipoAsistencia { get; set; }
+
+        public virtual DbSet<Notificacion> Notificacion { get; set; }
+        public DbSet<NotificacionLeidaRespaldo> NotificacionesLeidasRespaldo { get; set; }
+
+
+
         public virtual DbSet<PlazoNotas> PlazoNotas { get; set; }
       
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             var timeOnlyConverter = new TimeOnlyConverter(); // Instancia del conversor
@@ -123,7 +130,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasDefaultValue(null)
                     .HasColumnName("examenbloque1");
 
-                entity.Property(e => e.PromedioBloque1) 
+                entity.Property(e => e.PromedioBloque1)
                     .IsRequired(false)
                     .HasDefaultValue(null)
                     .HasColumnName("promediobloque1");
@@ -174,9 +181,9 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.Property(e => e.IdEstudiante)
                     .HasColumnName("idEstudiante");
-                
+
                 entity.HasOne(d => d.IdGrupoNavigation)
-                    .WithMany(p => p.Registro)  
+                    .WithMany(p => p.Registro)
                     .HasForeignKey(d => d.IdGrupo)
                     .HasConstraintName("FK_registro_grupo");
 
@@ -225,7 +232,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasName("PK_tipoAdmision");
 
                 entity.Property(e => e.IdTipoAdmision)
-                    .HasColumnName("idTipoAdmision");          
+                    .HasColumnName("idTipoAdmision");
 
                 entity.Property(e => e.Nombre)
                     .IsRequired()
@@ -297,7 +304,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
             {
                 entity.HasKey(n => n.IdNivel);
 
-                entity.ToTable("nivel");               
+                entity.ToTable("nivel");
 
                 entity.Property(n => n.IdNivel)
                     .HasColumnName("idNivel");
@@ -348,7 +355,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.ToTable("modalidad");
 
-                entity.Property(e => e.IdModalidad)                   
+                entity.Property(e => e.IdModalidad)
                     .HasColumnName("idModalidad");
 
                 entity.Property(e => e.Nombre)
@@ -400,7 +407,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsRequired()
                     .HasColumnName("horaFin");
 
-                entity.Property(e => e.IdDia)                   
+                entity.Property(e => e.IdDia)
                     .HasColumnName("idDia");
 
                 entity.HasMany(e => e.HorarioGrupo)
@@ -446,7 +453,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.IdCursoExtraPrograma)
                     .HasColumnName("idcursoextraprograma");
 
-                entity.Property(e => e.IdCursoExtra)                    
+                entity.Property(e => e.IdCursoExtra)
                     .HasColumnName("idcursoextra");
 
                 entity.Property(e => e.IdPrograma)
@@ -459,7 +466,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.HasOne(cep => cep.IdProgramaNavigation)
                     .WithMany(p => p.CursoExtraPrograma)
-                    .HasForeignKey(cep => cep.IdPrograma)                   
+                    .HasForeignKey(cep => cep.IdPrograma)
                     .HasConstraintName("FK_cursoextraprograma_programa");
             });
 
@@ -470,12 +477,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.Nombre)
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnName("nombre");               
+                    .HasColumnName("nombre");
 
                 entity.HasMany(d => d.Inscripcion)
                     .WithOne(p => p.IdCursoExtraNavigation)
                     .HasForeignKey(d => d.IdCursoExtra)
-                    .HasConstraintName("FK_cursoextra_inscripcion")                    
+                    .HasConstraintName("FK_cursoextra_inscripcion")
                     .IsRequired(false);
             });
 
@@ -486,7 +493,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.ToTable("pais");
 
-                entity.Property(e => e.IdPais)                   
+                entity.Property(e => e.IdPais)
                     .HasColumnName("idpais");
 
                 entity.Property(e => e.Nombre)
@@ -507,7 +514,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.ToTable("departamento");
 
-                entity.Property(e => e.IdDepartamento)                   
+                entity.Property(e => e.IdDepartamento)
                     .HasColumnName("idDepartamento");
 
                 entity.Property(e => e.Nombre)
@@ -515,13 +522,13 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasMaxLength(100)
                     .HasColumnName("nombre");
 
-                entity.Property(e => e.IdPais)                    
+                entity.Property(e => e.IdPais)
                     .HasColumnName("idpais");
 
                 entity.HasOne(d => d.IdPaisNavigation)
                    .WithMany(p => p.Departamento)
                    .HasForeignKey(d => d.IdPais)
-                   .HasConstraintName("FK_departamento_pais");                 
+                   .HasConstraintName("FK_departamento_pais");
             });
 
             modelBuilder.Entity<Provincia>(entity =>
@@ -531,7 +538,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.ToTable("provincia");
 
-                entity.Property(e => e.IdProvincia)                   
+                entity.Property(e => e.IdProvincia)
                     .HasColumnName("idProvincia");
 
                 entity.Property(e => e.Nombre)
@@ -565,7 +572,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.Nombre)
                     .HasMaxLength(100)
                     .IsRequired(false)
-                    .HasColumnName("nombre");  
+                    .HasColumnName("nombre");
 
                 entity.Property(e => e.Descripcion)
                     .HasMaxLength(500)
@@ -581,12 +588,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsRequired(false)
                     .HasColumnName("nombredocumento");
 
-                entity.Property(e => e.IdModulo)                
+                entity.Property(e => e.IdModulo)
                    .HasColumnName("idmodulo");
 
                 entity.HasOne(d => d.IdModuloNavigation)
                     .WithMany(p => p.Unidad)
-                    .HasForeignKey(d => d.IdModulo)                  
+                    .HasForeignKey(d => d.IdModulo)
                     .HasConstraintName("FK_unidad_modulo");
             });
 
@@ -602,7 +609,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasColumnName("idDocente");
 
                 entity.Property(e => e.IdPersona)
-                    .HasColumnName("idPersona");                  
+                    .HasColumnName("idPersona");
 
                 entity.Property(e => e.Cv)
                     .HasColumnName("cv")
@@ -610,7 +617,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.HasOne(d => d.IdPersonaNavigation)
                     .WithMany(p => p.Docente)
-                    .HasForeignKey(d => d.IdPersona)                   
+                    .HasForeignKey(d => d.IdPersona)
                     .HasConstraintName("FK_docente_persona");
             });
 
@@ -630,18 +637,18 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("idDocente");
 
-                entity.Property(e => e.IdIdioma)               
+                entity.Property(e => e.IdIdioma)
                 .HasColumnName("idIdioma");
 
                 entity.HasOne(d => d.IdIdiomaNavigation)
                     .WithMany(p => p.DocenteIdioma)
                     .HasForeignKey(d => d.IdIdioma)
-                    .HasConstraintName("FK_docenteIdioma_idioma");                  
+                    .HasConstraintName("FK_docenteIdioma_idioma");
 
                 entity.HasOne(d => d.IdDocenteNavigation)
                     .WithMany(p => p.DocenteIdioma)
                     .HasForeignKey(d => d.IdDocente)
-                    .HasConstraintName("FK_docenteIdioma_docente");    
+                    .HasConstraintName("FK_docenteIdioma_docente");
             });
 
             modelBuilder.Entity<Estudiante>(entity =>
@@ -652,7 +659,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.HasIndex(e => e.IdPersona, "IX_estudiante_idPersona");
 
-                entity.Property(e => e.IdEstudiante)                  
+                entity.Property(e => e.IdEstudiante)
                     .IsUnicode(false)
                     .HasColumnName("idEstudiante");
 
@@ -699,7 +706,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.IdPrograma).HasColumnName("idPrograma").IsRequired(false);
                 entity.Property(e => e.IdEstudiante).HasColumnName("idEstudiante").IsRequired();
                 entity.Property(e => e.IdCursoExtra).HasColumnName("idCursoExtra").IsRequired(false);
-                
+
                 entity.Property(e => e.Descripcion)
                     .HasMaxLength(255)
                     .IsRequired(false)
@@ -710,7 +717,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey(i => i.IdCursoExtra)
                     .IsRequired(false)
                     .HasConstraintName("FK_inscripcion_cursoExtra");
-           
+
                 entity.HasOne(i => i.IdEstudianteNavigation)
                     .WithOne(e => e.IdInscripcionNavigation)
                     .HasForeignKey<Inscripcion>(i => i.IdEstudiante)
@@ -743,7 +750,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .WithMany(i => i.EleccionIdioma)
                     .HasForeignKey(e => e.IdInscripcion)
                     .HasConstraintName("FK_eleccionIdioma_inscripcion");
-              
+
                 entity.HasOne(e => e.IdModuloNavigation)
                    .WithMany(m => m.EleccionIdioma)
                    .HasForeignKey(e => e.IdModulo)
@@ -785,10 +792,10 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.Property(e => e.IdProgramaIdioma)
                     .HasColumnName("idprogramaidioma");
 
-                entity.Property(e => e.IdPrograma)                  
+                entity.Property(e => e.IdPrograma)
                     .HasColumnName("idprograma");
 
-                entity.Property(e => e.IdIdioma)                   
+                entity.Property(e => e.IdIdioma)
                     .HasColumnName("ididioma");
 
                 entity.HasOne(pi => pi.IdProgramaNavigation)
@@ -917,12 +924,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
 
                 entity.HasMany(e => e.Modulo)
                         .WithOne(m => m.IdIdiomaNavigation)
-                        .HasForeignKey(m => m.IdIdioma)                      
+                        .HasForeignKey(m => m.IdIdioma)
                         .HasConstraintName("FK_modulo_idioma");
 
                 entity.HasMany(e => e.EleccionIdioma)
                         .WithOne(ei => ei.IdIdiomaNavigation)
-                        .HasForeignKey(ei => ei.IdIdioma)                        
+                        .HasForeignKey(ei => ei.IdIdioma)
                         .HasConstraintName("FK_eleccionIdioma_idioma");
             });
 
@@ -956,7 +963,7 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         v => v.ToString(),
                         v => (ModuloEstado)Enum.Parse(typeof(ModuloEstado), v));
 
-                entity.Property(m => m.IdIdioma)                      
+                entity.Property(m => m.IdIdioma)
                        .HasColumnName("idIdioma");
 
                 entity.Property(m => m.IdNivel)
@@ -973,11 +980,17 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         .HasForeignKey(d => d.IdNivel)
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_modulo_nivel");
-                    
+
                 entity.HasMany(m => m.EleccionIdioma)
                         .WithOne(e => e.IdModuloNavigation)
                         .HasForeignKey(e => e.IdModulo)
                         .HasConstraintName("FK_modulo_eleccionIdioma");
+            });
+            modelBuilder.Entity<NotificacionLeidaRespaldo>(entity =>
+            {
+                entity.Property(e => e.Observacion)
+                    .HasMaxLength(500)
+                    .IsRequired(false);
             });
 
             modelBuilder.Entity<Persona>(entity =>
@@ -1076,10 +1089,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsRequired(false);
 
             });
-            
+
             modelBuilder.HasSequence<int>("UserSecuenciaUnique").StartsAt(1);
             OnModelCreatingPartial(modelBuilder);
-            }
+        }
+
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
     }
 }

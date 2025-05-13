@@ -758,6 +758,79 @@ namespace EduServer_Plataform.Migrations
                     b.ToTable("nivel", (string)null);
                 });
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Notificacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaLeido")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("IdEstudiante")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("IdUsuarioDestino")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Leido")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Mensaje")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ObservacionAuditoria")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RolDestino")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdEstudiante");
+
+                    b.ToTable("Notificacion");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.NotificacionLeidaRespaldo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("FechaEnvio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaLectura")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("IdEstudiante")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MensajeAdministrativoBase")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("NombreEstudiante")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("NotificacionesLeidasRespaldo");
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
                 {
                     b.Property<Guid>("IdPais")
@@ -2014,337 +2087,347 @@ namespace EduServer_Plataform.Migrations
                     b.Navigation("IdNivelNavigation");
                 });
 
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.PlazoNotas", b =>
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Notificacion", b =>
                 {
-                    b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
-                        .WithMany("PlazoNotas")
-                        .HasForeignKey("IdDocente")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
-                        .WithMany("PlazoNotas")
-                        .HasForeignKey("IdGrupo")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
-                    b.Navigation("IdDocenteNavigation");
-
-                    b.Navigation("IdGrupoNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.ProgramaIdioma", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
-                        .WithMany("ProgramaIdioma")
-                        .HasForeignKey("IdIdioma")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_programaidioma_idioma");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.Programa", "IdProgramaNavigation")
-                        .WithMany("ProgramaIdioma")
-                        .HasForeignKey("IdPrograma")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_programaidioma_programa");
-
-                    b.Navigation("IdIdiomaNavigation");
-
-                    b.Navigation("IdProgramaNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Provincia", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Departamento", "IdDepartamentoNavigation")
-                        .WithMany("Provincia")
-                        .HasForeignKey("IdDepartamento")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_provincia_departamento");
-
-                    b.Navigation("IdDepartamentoNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Registro", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
-                        .WithMany("Registro")
-                        .HasForeignKey("IdEstudiante")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired()
-                        .HasConstraintName("FK_registro_estudiante");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
-                        .WithMany("Registro")
-                        .HasForeignKey("IdGrupo")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_registro_Grupo");
-
-                    b.HasOne("EduServer_Plataform.Models.Idioma", null)
-                        .WithMany("Registro")
-                        .HasForeignKey("IdiomaIdIdioma");
-
-                    b.Navigation("IdEstudianteNavigation");
-
-                    b.Navigation("IdGrupoNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Unidad", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
-                        .WithMany("Unidad")
-                        .HasForeignKey("IdModulo")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_unidad_modulo");
-
-                    b.Navigation("IdModuloNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Docente", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
-                        .WithMany("Docente")
-                        .HasForeignKey("IdPersona")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_docente_persona");
-
-                    b.Navigation("IdPersonaNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
-                        .WithMany("Estudiante")
-                        .HasForeignKey("IdPersona")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_estudiante_persona");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.TipoAdmision", "IdTipoAdmisionNavigation")
-                        .WithMany("Estudiante")
-                        .HasForeignKey("IdTipoAdmision")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_Estudiante_IdTipoAdmision");
-
-                    b.Navigation("IdPersonaNavigation");
-
-                    b.Navigation("IdTipoAdmisionNavigation");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Persona", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.Departamento", "IdDepartamentoNavigation")
-                        .WithMany("Persona")
-                        .HasForeignKey("IdDepartamento")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_persona_departamento");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.Provincia", "IdProvinciaNavigation")
-                        .WithMany("Persona")
-                        .HasForeignKey("IdProvincia")
-                        .HasConstraintName("FK_persona_provincia");
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", "IdUserNavigation")
+                    b.HasOne("EduServer_Plataform.Models.Estudiante", "Estudiante")
                         .WithMany()
-                        .HasForeignKey("Usuarioid")
-                        .HasConstraintName("FK_persona_usuario");
-
-                    b.Navigation("IdDepartamentoNavigation");
-
-                    b.Navigation("IdProvinciaNavigation");
-
-                    b.Navigation("IdUserNavigation");
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
-                {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
-                        .WithMany()
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
-                {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
-                        .WithMany()
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
-                {
-                    b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.CursoExtra", b =>
-                {
-                    b.Navigation("CursoExtraPrograma");
-
-                    b.Navigation("Inscripcion");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Departamento", b =>
-                {
-                    b.Navigation("Persona");
-
-                    b.Navigation("Provincia");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Dia", b =>
-                {
-                    b.Navigation("Horario");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Grupo", b =>
-                {
-                    b.Navigation("HorarioGrupo");
-
-                    b.Navigation("PlazoNotas");
-
-                    b.Navigation("Registro");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Horario", b =>
-                {
-                    b.Navigation("HorarioGrupo");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Inscripcion", b =>
-                {
-                    b.Navigation("EleccionIdioma");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modalidad", b =>
-                {
-                    b.Navigation("Grupo");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modulo", b =>
-                {
-                    b.Navigation("EleccionIdioma");
-
-                    b.Navigation("Grupo");
-
-                    b.Navigation("Unidad");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Nivel", b =>
-                {
-                    b.Navigation("Modulo");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
-                {
-                    b.Navigation("Departamento");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Programa", b =>
-                {
-                    b.Navigation("CursoExtraPrograma");
-
-                    b.Navigation("Inscripcion");
-
-                    b.Navigation("ProgramaIdioma");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Provincia", b =>
-                {
-                    b.Navigation("Persona");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Registro", b =>
-                {
-                    b.Navigation("Asistencia");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAdmision", b =>
-                {
-                    b.Navigation("Estudiante");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAsistencia", b =>
-                {
-                    b.Navigation("Asistencia");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Turno", b =>
-                {
-                    b.Navigation("Grupo");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Docente", b =>
-                {
-                    b.Navigation("DocenteIdioma");
-
-                    b.Navigation("Grupo");
-
-                    b.Navigation("PlazoNotas");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
-                {
-                    b.Navigation("IdInscripcionNavigation")
-                        .IsRequired();
-
-                    b.Navigation("Registro");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Idioma", b =>
-                {
-                    b.Navigation("DocenteIdioma");
-
-                    b.Navigation("EleccionIdioma");
-
-                    b.Navigation("Modulo");
-
-                    b.Navigation("ProgramaIdioma");
-
-                    b.Navigation("Registro");
-                });
-
-            modelBuilder.Entity("EduServer_Plataform.Models.Persona", b =>
-                {
-                    b.Navigation("Docente");
+                        .HasForeignKey("IdEstudiante");
 
                     b.Navigation("Estudiante");
-                });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.PlazoNotas", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Models.Docente", "IdDocenteNavigation")
+                                .WithMany("PlazoNotas")
+                                .HasForeignKey("IdDocente")
+                                .OnDelete(DeleteBehavior.SetNull);
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
+                                .WithMany("PlazoNotas")
+                                .HasForeignKey("IdGrupo")
+                                .OnDelete(DeleteBehavior.NoAction)
+                                .IsRequired();
+
+                            b.Navigation("IdDocenteNavigation");
+
+                            b.Navigation("IdGrupoNavigation");
+
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.ProgramaIdioma", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Models.Idioma", "IdIdiomaNavigation")
+                                .WithMany("ProgramaIdioma")
+                                .HasForeignKey("IdIdioma")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_programaidioma_idioma");
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.Programa", "IdProgramaNavigation")
+                                .WithMany("ProgramaIdioma")
+                                .HasForeignKey("IdPrograma")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_programaidioma_programa");
+
+                            b.Navigation("IdIdiomaNavigation");
+
+                            b.Navigation("IdProgramaNavigation");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Provincia", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Domain.Models.Departamento", "IdDepartamentoNavigation")
+                                .WithMany("Provincia")
+                                .HasForeignKey("IdDepartamento")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_provincia_departamento");
+
+                            b.Navigation("IdDepartamentoNavigation");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Registro", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Models.Estudiante", "IdEstudianteNavigation")
+                                .WithMany("Registro")
+                                .HasForeignKey("IdEstudiante")
+                                .OnDelete(DeleteBehavior.NoAction)
+                                .IsRequired()
+                                .HasConstraintName("FK_registro_estudiante");
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.Grupo", "IdGrupoNavigation")
+                                .WithMany("Registro")
+                                .HasForeignKey("IdGrupo")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_registro_Grupo");
+
+                            b.HasOne("EduServer_Plataform.Models.Idioma", null)
+                                .WithMany("Registro")
+                                .HasForeignKey("IdiomaIdIdioma");
+
+                            b.Navigation("IdEstudianteNavigation");
+
+                            b.Navigation("IdGrupoNavigation");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Unidad", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Domain.Models.Modulo", "IdModuloNavigation")
+                                .WithMany("Unidad")
+                                .HasForeignKey("IdModulo")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_unidad_modulo");
+
+                            b.Navigation("IdModuloNavigation");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Docente", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
+                                .WithMany("Docente")
+                                .HasForeignKey("IdPersona")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_docente_persona");
+
+                            b.Navigation("IdPersonaNavigation");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Models.Persona", "IdPersonaNavigation")
+                                .WithMany("Estudiante")
+                                .HasForeignKey("IdPersona")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_estudiante_persona");
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.TipoAdmision", "IdTipoAdmisionNavigation")
+                                .WithMany("Estudiante")
+                                .HasForeignKey("IdTipoAdmision")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_Estudiante_IdTipoAdmision");
+
+                            b.Navigation("IdPersonaNavigation");
+
+                            b.Navigation("IdTipoAdmisionNavigation");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Persona", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Domain.Models.Departamento", "IdDepartamentoNavigation")
+                                .WithMany("Persona")
+                                .HasForeignKey("IdDepartamento")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired()
+                                .HasConstraintName("FK_persona_departamento");
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.Provincia", "IdProvinciaNavigation")
+                                .WithMany("Persona")
+                                .HasForeignKey("IdProvincia")
+                                .HasConstraintName("FK_persona_provincia");
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", "IdUserNavigation")
+                                .WithMany()
+                                .HasForeignKey("Usuarioid")
+                                .HasConstraintName("FK_persona_usuario");
+
+                            b.Navigation("IdDepartamentoNavigation");
+
+                            b.Navigation("IdProvinciaNavigation");
+
+                            b.Navigation("IdUserNavigation");
+                        });
+
+                    modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                        {
+                            b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                                .WithMany()
+                                .HasForeignKey("RoleId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+                        });
+
+                    modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
+                                .WithMany()
+                                .HasForeignKey("UserId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+                        });
+
+                    modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
+                                .WithMany()
+                                .HasForeignKey("UserId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+                        });
+
+                    modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                        {
+                            b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                                .WithMany()
+                                .HasForeignKey("RoleId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+
+                            b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
+                                .WithMany()
+                                .HasForeignKey("UserId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+                        });
+
+                    modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                        {
+                            b.HasOne("EduServer_Plataform.Domain.Models.UserValidate", null)
+                                .WithMany()
+                                .HasForeignKey("UserId")
+                                .OnDelete(DeleteBehavior.Cascade)
+                                .IsRequired();
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.CursoExtra", b =>
+                        {
+                            b.Navigation("CursoExtraPrograma");
+
+                            b.Navigation("Inscripcion");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Departamento", b =>
+                        {
+                            b.Navigation("Persona");
+
+                            b.Navigation("Provincia");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Dia", b =>
+                        {
+                            b.Navigation("Horario");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Grupo", b =>
+                        {
+                            b.Navigation("HorarioGrupo");
+
+                            b.Navigation("PlazoNotas");
+
+                            b.Navigation("Registro");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Horario", b =>
+                        {
+                            b.Navigation("HorarioGrupo");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Inscripcion", b =>
+                        {
+                            b.Navigation("EleccionIdioma");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modalidad", b =>
+                        {
+                            b.Navigation("Grupo");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Modulo", b =>
+                        {
+                            b.Navigation("EleccionIdioma");
+
+                            b.Navigation("Grupo");
+
+                            b.Navigation("Unidad");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Nivel", b =>
+                        {
+                            b.Navigation("Modulo");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
+                        {
+                            b.Navigation("Departamento");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Programa", b =>
+                        {
+                            b.Navigation("CursoExtraPrograma");
+
+                            b.Navigation("Inscripcion");
+
+                            b.Navigation("ProgramaIdioma");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Provincia", b =>
+                        {
+                            b.Navigation("Persona");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Registro", b =>
+                        {
+                            b.Navigation("Asistencia");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAdmision", b =>
+                        {
+                            b.Navigation("Estudiante");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.TipoAsistencia", b =>
+                        {
+                            b.Navigation("Asistencia");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Domain.Models.Turno", b =>
+                        {
+                            b.Navigation("Grupo");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Docente", b =>
+                        {
+                            b.Navigation("DocenteIdioma");
+
+                            b.Navigation("Grupo");
+
+                            b.Navigation("PlazoNotas");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Estudiante", b =>
+                        {
+                            b.Navigation("IdInscripcionNavigation")
+                                .IsRequired();
+
+                            b.Navigation("Registro");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Idioma", b =>
+                        {
+                            b.Navigation("DocenteIdioma");
+
+                            b.Navigation("EleccionIdioma");
+
+                            b.Navigation("Modulo");
+
+                            b.Navigation("ProgramaIdioma");
+
+                            b.Navigation("Registro");
+                        });
+
+                    modelBuilder.Entity("EduServer_Plataform.Models.Persona", b =>
+                        {
+                            b.Navigation("Docente");
+
+                            b.Navigation("Estudiante");
+                        });
 #pragma warning restore 612, 618
+            });
         }
     }
 }
