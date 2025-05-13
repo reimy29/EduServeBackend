@@ -86,7 +86,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.notificacion
                                           $"{notificacion.Estudiante?.IdPersonaNavigation?.Apellido}",
                         FechaEnvio = notificacion.Fecha,
                         FechaLectura = DateTime.Now,
-                        MensajeAdministrativoBase = mensajeAdministrativo, // <-- Aquí va el mensaje para ADM
+                        MensajeAdministrativoBase = mensajeAdministrativo, 
                         Observacion = $"Marcada como leída por estudiante (ID: {request.UsuarioId})"
                     };
 

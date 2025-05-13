@@ -39,9 +39,14 @@ namespace EduServer_Plataform.Infrastructure.Persistence
         public virtual DbSet<TipoAdmision> TipoAdmision { get; set; } 
         public virtual DbSet<Asistencia> Asistencia { get; set; }
         public virtual DbSet<TipoAsistencia> TipoAsistencia { get; set; }
+
         public virtual DbSet<Notificacion> Notificacion { get; set; }
         public DbSet<NotificacionLeidaRespaldo> NotificacionesLeidasRespaldo { get; set; }
 
+
+
+        public virtual DbSet<PlazoNotas> PlazoNotas { get; set; }
+      
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -187,6 +192,36 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .HasForeignKey(d => d.IdEstudiante)
                     .OnDelete(DeleteBehavior.NoAction)
                     .HasConstraintName("FK_registro_estudiante");
+            });
+
+            modelBuilder.Entity<PlazoNotas>(entity =>
+            {
+                entity.ToTable("plazonotas");
+
+                entity.HasKey(e => e.IdPlazoNotas)
+                    .HasName("PK_plazoNotas");
+
+                entity.Property(e => e.IdPlazoNotas)
+                    .HasColumnName("idPlazoNotas");
+
+                entity.Property(e => e.IdGrupo)
+                    .HasColumnName("idgrupo");
+
+                entity.Property(e => e.IdDocente)
+                    .HasColumnName("idDocente");
+
+                // Relación con Grupo (Uno a Muchos)
+                entity.HasOne(p => p.IdGrupoNavigation)
+                    .WithMany(g => g.PlazoNotas)
+                    .HasForeignKey(p => p.IdGrupo)
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                // Relación con Docente (Uno a Muchos, pero opcional)
+                entity.HasOne(p => p.IdDocenteNavigation)
+                    .WithMany(d => d.PlazoNotas)
+                    .HasForeignKey(p => p.IdDocente)
+                    .OnDelete(DeleteBehavior.SetNull); // Si el docente es eliminado, el plazo no desaparece
+
             });
 
             modelBuilder.Entity<TipoAdmision>(entity =>
@@ -820,6 +855,14 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("celularAuxiliar");
 
+                entity.Property(e => e.FechaInicio)
+                    .IsRequired()
+                    .HasColumnName("fechainicio");
+
+                entity.Property(e => e.FechaFin)
+                    .IsRequired()
+                    .HasColumnName("fechafin");
+
                 entity.Property(e => e.IdTurno).HasColumnName("idTurno");
                 entity.Property(e => e.IdDocente).HasColumnName("idDocente");
                 entity.Property(e => e.IdModulo).HasColumnName("idModulo");
@@ -853,7 +896,8 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                 entity.HasOne(d => d.IdModuloNavigation)
                     .WithMany(p => p.Grupo)
                     .HasForeignKey(d => d.IdModulo)
-                    .HasConstraintName("FK_grupo_modulo");
+                    .HasConstraintName("FK_grupo_modulo")
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Idioma>(entity =>
@@ -1037,6 +1081,13 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .WithMany(p => p.Persona)
                     .HasForeignKey(d => d.IdProvincia)
                     .HasConstraintName("FK_persona_provincia");
+
+                entity.Property(e => e.Imagen)
+                    .HasColumnName("imagen")
+                    .HasMaxLength(300) // puedes ajustar esto si usas URLs largas
+                    .IsUnicode(false)
+                    .IsRequired(false);
+
             });
 
             modelBuilder.HasSequence<int>("UserSecuenciaUnique").StartsAt(1);

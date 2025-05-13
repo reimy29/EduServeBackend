@@ -11,10 +11,13 @@ namespace EduServer_Plataform.Domain.Models
         public string? ContrasenaZoom {get; set; }//Contraseña, evitar caracteres especiales por compatibilidad. 
         public string? NombreAuxiliar { get; set; }
         public string? CelularAuxiliar { get; set; }
+        public DateTime? FechaInicio { get; set; }
+        public DateTime? FechaFin { get; set; }
         public Guid IdTurno { get; set; }
         public Guid IdDocente { get; set; }
         public Guid IdModulo { get; set; }
         public Guid IdModalidad { get; set; }
+        //public Modulo Modulo { get; set; }
 
 
         public virtual Turno IdTurnoNavigation { get; set; }
@@ -23,5 +26,6 @@ namespace EduServer_Plataform.Domain.Models
         public virtual Modalidad IdModalidadNavigation { get; set; }
         public virtual ICollection<HorarioGrupo> HorarioGrupo { get; set; } = new HashSet<HorarioGrupo>();
         public virtual ICollection<Registro> Registro { get; set; } = new HashSet<Registro>();
+        public virtual ICollection<PlazoNotas> PlazoNotas { get; set; } = new HashSet<PlazoNotas>();
     }
 }

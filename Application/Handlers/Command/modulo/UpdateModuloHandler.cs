@@ -57,6 +57,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
 
             modulo.Nombre = request.Nombre ?? modulo.Nombre;
             modulo.Sigla = request.Sigla ?? modulo.Sigla;
+            //modulo.FechaInicio = request.FechaInicio ?? modulo.FechaInicio;
+            //modulo.FechaFin = request.FechaFin ?? modulo.FechaFin;
             modulo.IdIdioma = request.IdIdioma ?? modulo.IdIdioma;
             modulo.IdNivel = request.IdNivel ?? modulo.IdNivel;
             modulo.ActualizadoEn = DateTime.Now;

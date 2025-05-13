@@ -1,11 +1,11 @@
 ﻿using EduServer_Plataform.Application.Services.Command.Registro;
 using EduServer_Plataform.Controllers.ModelsDTO;
-using EduServer_Plataform.Domain.Models;
 using EduServer_Plataform.Infrastructure.Configuration.Dapper.Registro;
 using EduServer_Plataform.Infrastructure.Helpers;
 using EduServer_Plataform.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 
 namespace EduServer_Plataform.Application.Handlers.Command.registro

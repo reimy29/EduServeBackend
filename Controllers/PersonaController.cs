@@ -2,6 +2,7 @@
 using EduServer_Plataform.Application.Services.Queries.Persona;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
+using EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -21,20 +22,20 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(data, token);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpGet()]
         public async Task<ActionResult<IEnumerable<PersonaDTO>>> GetAllPersona()
         {
             return await Mediator.Send(new GetAllPersona());
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpGet("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Persona>))]
         public async Task<ActionResult<PersonaDTO>> GetOnePersona(Guid id, CancellationToken cancellationToken)
         {
             return await Mediator.Send(new GetPersonaId { IdPersona = id }, cancellationToken);
         }
-        [Authorize(Roles = "ADM, SADM")]
+        [Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpPut("{id}")]
         [ServiceFilter(typeof(ValidarExisteEntidadById<Persona>))]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
@@ -51,5 +52,28 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new DeletePersona { IdPersona = id }, token);
         }
+
+        //[Authorize(Roles = "ADM, SADM, DOC, EST")]
+        [HttpPut("actualizar-foto-perfil")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> ActualizarFotoPerfil([FromForm] UpdateFotoPerfil command)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var resultado = await Mediator.Send(command);
+            return resultado ? Ok("Imagen actualizada correctamente") : BadRequest("No se pudo actualizar la imagen");
+        }
+        [HttpDelete("eliminar-imagen/{idPersona}")]
+        public async Task<IActionResult> EliminarImagen(Guid idPersona)
+        {
+            var result = await Mediator.Send(new DeleteImagenPerfil(idPersona));
+            if (!result) return NotFound("Persona no encontrada o sin imagen.");
+
+            return Ok("Imagen eliminada correctamente.");
+        }
+
     }
 }

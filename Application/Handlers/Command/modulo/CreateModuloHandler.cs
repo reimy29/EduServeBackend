@@ -56,6 +56,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.modulo
             {
                 Nombre = request.Nombre.Trim(),
                 Sigla = request.Sigla.Trim(),
+                //FechaInicio = request.FechaInicio,
+                //FechaFin = request.FechaFin,
                 IdNivel = request.IdNivel,
                 IdIdioma = request.IdIdioma,
             };

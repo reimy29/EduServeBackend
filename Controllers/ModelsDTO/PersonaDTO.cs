@@ -6,6 +6,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
     {
         public Guid IdPersona { get; set; }
         //public string NombreCompleto { get; set; }
+        public string? Imagen { get; set; }
         public string Nombre { get; set; }
         public string Apellido { get; set; }
         public string? Ci { get; set; }

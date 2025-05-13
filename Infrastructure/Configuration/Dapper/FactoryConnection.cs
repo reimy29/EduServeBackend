@@ -6,27 +6,43 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper
 {
     public class FactoryConnection : IFactoryConnection
     {
-        private IDbConnection _connection;
-        private readonly IOptions<ConectionConfiguration> _configs;
+        /*private IDbConnection _connection;
+        private readonly ILogger<FactoryConnection> _logger; //← Agrega esta línea
+        private readonly IOptions<ConnectionConfiguration> _configs;*/
 
-        public FactoryConnection(IOptions<ConectionConfiguration> config)
+        private readonly ILogger<FactoryConnection> _logger;
+        private readonly string _connectionString; // ← Almacena directamente el string
+
+        public FactoryConnection(IOptions<ConnectionConfiguration> config, ILogger<FactoryConnection> logger)
         {
-            _configs = config;
+            _connectionString = config.Value.Default; // ← Captura el string en el constructor
+            _logger = logger;
+
+            if (string.IsNullOrEmpty(_connectionString))
+            {
+                _logger.LogError("❌ La cadena de conexión está vacía.");
+                throw new ArgumentException("Cadena de conexión inválida");
+            }
+
+            _logger.LogInformation("🔌 Cadena de conexión: {Default}", _connectionString);
         }
 
-
+        public IDbConnection GetConnection()
+        {
+            var connection = new SqlConnection(_connectionString); // ← Nueva conexión cada vez
+            connection.Open();
+            return connection;
+        }
 
         public void CloseConnection()
         {
-            if (_connection != null && _connection.State == ConnectionState.Open)
-            {
-                _connection.Close();
-            }
+            //if (_connection != null && _connection.State == ConnectionState.Open)
+            //{
+              //  _connection.Close();
+            //}
         }
 
-
-
-        public IDbConnection GetConnection()
+        /*public IDbConnection GetConnection()
         {
             if (_connection == null)
             {
@@ -40,18 +56,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper
             }
 
             return _connection;
-        }
+        }*/
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-

@@ -41,7 +41,66 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 throw new HandlerException(HttpStatusCode.NotFound, new { message = "El registro no existe." });
             }
 
-            // 2. Construir el DTO usando los valores de la solicitud o los existentes
+            // 2. Obtener el PlazoNotas del grupo asociado
+            var plazoNotas = await _context.PlazoNotas
+                .Where(p => p.IdGrupo == registroExistente.IdGrupo)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (plazoNotas == null)
+            {
+                Console.WriteLine("❌ No se encontró un plazo de notas para este grupo.");
+                throw new HandlerException(HttpStatusCode.NotFound, new { message = "No se encontró un plazo de notas para este grupo." });
+            }
+
+            // 3. Validar si el plazo está vigente
+            DateTime fechaActual = DateTime.UtcNow;
+
+            // Validar si el plazo regular está vigente
+            bool plazoVigente = fechaActual >= plazoNotas.FechaInicio.ToUniversalTime() &&
+                                fechaActual <= plazoNotas.FechaFin.ToUniversalTime();
+
+            if (!plazoVigente)
+            {
+                Console.WriteLine("⏳ Verificando si hay una extensión de plazo válida...");
+
+                // Obtener el docente del grupo
+                var grupo = await _context.Grupo
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(g => g.IdGrupo == registroExistente.IdGrupo, cancellationToken);
+
+                if (grupo == null)
+                {
+                    throw new HandlerException(HttpStatusCode.NotFound, new { message = "El grupo no existe." });
+                }
+
+                // Convertir fechas a UTC antes de la consulta
+                var fechaInicioUtc = fechaActual;
+                var fechaFinUtc = fechaActual;
+
+                var hayExtensionValida = await _context.PlazoNotas.AnyAsync(e =>
+                    e.IdGrupo == grupo.IdGrupo &&
+                    fechaInicioUtc >= e.FechaInicio &&
+                    fechaFinUtc <= e.FechaFin &&
+                    (e.IdDocente == null || e.IdDocente == grupo.IdDocente),
+                    cancellationToken);
+
+                if (!hayExtensionValida)
+                {
+                    Console.WriteLine("⛔ No se pueden actualizar notas fuera del plazo ni con una extensión válida.");
+                    throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pueden actualizar notas fuera del plazo ni con una extensión válida." });
+                }
+
+                Console.WriteLine("✅ Se encontró una extensión válida. Se permite la actualización.");
+            }
+
+            /*DateTime fechaActual = DateTime.UtcNow;
+            if (fechaActual < plazoNotas.FechaInicio.ToUniversalTime() ||
+                fechaActual > plazoNotas.FechaFin.ToUniversalTime())
+            {
+                Console.WriteLine("⛔ No se pueden actualizar notas fuera del plazo permitido.");
+                throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pueden actualizar notas fuera del plazo permitido." });
+            }*/
+
             var registroData = new RegistroDTO
             {
                 IdRegistro = request.IdRegistro,
@@ -66,11 +125,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 ExamenBloque2 = request.ExamenBloque2 ?? registroExistente.ExamenBloque2,
                 PromedioBloque2 = request.PromedioBloque2 ?? registroExistente.PromedioBloque2,
                 PuntosExtras = request.PuntosExtras ?? registroExistente.PuntosExtras,
-                ActualizadoEn = DateTime.Now,
+                ActualizadoEn = DateTime.UtcNow,
                 ActualizadoPor = "UsuarioActual"
             };
 
-            // 3. Actualizar el registro PRIMERO (ejecuta el stored procedure)
+            // 5. Actualizar el registro PRIMERO (ejecuta el stored procedure)
             Console.WriteLine("📌 Enviando datos para actualizar el registro...");
             var registroActualizado = await _registrorepository.UpdateRegistro(registroData, cancellationToken);
 
@@ -80,12 +139,12 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo actualizar el registro." });
             }
 
-            // 4. Logs críticos para verificar estados
+            // 6. Logs críticos para verificar estados
             Console.WriteLine($"🔍 Estado anterior: {registroExistente.Estado}");
             Console.WriteLine($"🔍 Estado nuevo: {registroActualizado.Estado}");
             Console.WriteLine($"🔍 NotaFinal calculada: {registroActualizado.NotaFinal}");
 
-            // 5. Obtener el estudiante DESPUÉS de actualizar el registro
+            // 7. Obtener el estudiante DESPUÉS de actualizar el registro
             var estudiante = await _context.Estudiante
                 .Include(e => e.IdTipoAdmisionNavigation)
                 .FirstOrDefaultAsync(e => e.IdEstudiante == registroActualizado.IdEstudiante, cancellationToken);
@@ -100,7 +159,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
             Console.WriteLine($"🎓 Tipo de admisión: {estudiante.IdTipoAdmisionNavigation.Nombre}");
             Console.WriteLine($"💰 Crédito actual: {estudiante.Credito}");
 
-            // 6. Determinar si el estado cambió a "Aprobado"
+            // 8. Determinar si el estado cambió a "Aprobado"
             bool esBecario = estudiante.IdTipoAdmisionNavigation.Nombre.Equals("Becario", StringComparison.OrdinalIgnoreCase);
             bool estadoAnteriorAprobado = registroExistente.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase);
             bool estadoNuevoAprobado = registroActualizado.Estado.Equals("Aprobado", StringComparison.OrdinalIgnoreCase);
@@ -109,7 +168,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
             Console.WriteLine($"📌 ¿Estado cambia a Aprobado? {estadoCambiaAAprobado}");
             Console.WriteLine($"📌 ¿Es Becario? {esBecario}");
 
-            // 7. Restar crédito solo si es becario y el estado cambió a Aprobado
+            // 9. Restar crédito solo si es becario y el estado cambió a Aprobado
             if (esBecario && estadoCambiaAAprobado)
             {
                 Console.WriteLine($"🛠️ Intentando restar crédito...");
@@ -127,7 +186,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 }
             }
 
-            // 8. Guardar cambios finales
+            // 10. Guardar cambios finales
             await _context.SaveChangesAsync(cancellationToken);
             Console.WriteLine("✅ Todos los cambios guardados correctamente.");
 

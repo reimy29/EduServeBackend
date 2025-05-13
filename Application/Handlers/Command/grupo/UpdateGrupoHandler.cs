@@ -45,6 +45,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             grupo.ContrasenaZoom = request.ContrasenaZoom ?? grupo.ContrasenaZoom;
             grupo.NombreAuxiliar = request.NombreAuxiliar ?? grupo.NombreAuxiliar;
             grupo.CelularAuxiliar = request.CelularAuxiliar ?? grupo.CelularAuxiliar;
+            grupo.FechaInicio = request.FechaInicio ?? grupo.FechaInicio;
+            grupo.FechaFin = request.FechaFin ?? grupo.FechaFin;
             grupo.IdTurno = request.IdTurno ?? grupo.IdTurno;
             grupo.IdDocente = request.IdDocente ?? grupo.IdDocente;
             grupo.IdModulo = request.IdModulo ?? grupo.IdModulo;
