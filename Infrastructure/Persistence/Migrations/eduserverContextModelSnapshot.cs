@@ -748,6 +748,79 @@ namespace EduServer_Plataform.Migrations
                     b.ToTable("nivel", (string)null);
                 });
 
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Notificacion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaLeido")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("IdEstudiante")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("IdUsuarioDestino")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Leido")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Mensaje")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ObservacionAuditoria")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RolDestino")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdEstudiante");
+
+                    b.ToTable("Notificacion");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.NotificacionLeidaRespaldo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("FechaEnvio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaLectura")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("IdEstudiante")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MensajeAdministrativoBase")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("NombreEstudiante")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("NotificacionesLeidasRespaldo");
+                });
+
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.Pais", b =>
                 {
                     b.Property<Guid>("IdPais")
@@ -1941,6 +2014,15 @@ namespace EduServer_Plataform.Migrations
                     b.Navigation("IdIdiomaNavigation");
 
                     b.Navigation("IdNivelNavigation");
+                });
+
+            modelBuilder.Entity("EduServer_Plataform.Domain.Models.Notificacion", b =>
+                {
+                    b.HasOne("EduServer_Plataform.Models.Estudiante", "Estudiante")
+                        .WithMany()
+                        .HasForeignKey("IdEstudiante");
+
+                    b.Navigation("Estudiante");
                 });
 
             modelBuilder.Entity("EduServer_Plataform.Domain.Models.ProgramaIdioma", b =>

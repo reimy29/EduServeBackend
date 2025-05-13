@@ -47,6 +47,10 @@ using System.Reflection;
 using System.Text;
 using EduServer_Plataform.Infrastructure.Helpers.Filters;
 using EduServer_Plataform.Infrastructure.Helpers.Usuario;
+using EduServer_Plataform.Application.Services.Queries.Notificacion;
+using EduServer_Plataform.Infrastructure.BackgroundServices;
+using EduServer_Plataform.Infrastructure.BackgroundServices;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -125,6 +129,14 @@ builder.Services.AddScoped<ITipoAsistencia, TipoAsistenciaRepository>();
 builder.Services.AddScoped(typeof(ValidarExisteEntidadById<>));
 builder.Services.AddScoped(typeof(ValidarExisteEntidadByBodyId<>));
 builder.Services.AddControllers();
+
+//verificarcreditos
+builder.Services.AddScoped<VerificarCreditosService>();
+builder.Services.AddHostedService<VerificarCreditosBackgroundService>();
+
+//NotificacionEliminar
+builder.Services.AddHostedService<EliminarNotificacionesAntiguasService>();
+
 
 //MediaTR typeof(consulta.Manejador).Assembly
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly()));
@@ -262,16 +274,25 @@ builder.Services.AddSwaggerGen(c =>
 var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("Mi palabra secreta"));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-        .AddJwtBearer(opt =>
+    .AddJwtBearer(opt =>
+    {
+        opt.TokenValidationParameters = new TokenValidationParameters
         {
-            opt.TokenValidationParameters = new TokenValidationParameters
-            {
-                ValidateIssuerSigningKey = true,
-                IssuerSigningKey = key,
-                ValidateAudience = false,
-                ValidateIssuer = false
-            };
-        });
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = key,
+            ValidateAudience = false,
+            ValidateIssuer = false,
+            ValidateLifetime = true, 
+            ClockSkew = TimeSpan.Zero, 
+            NameClaimType = ClaimTypes.NameIdentifier, 
+            RoleClaimType = ClaimTypes.Role 
+        };
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    
+});
 
 
 
