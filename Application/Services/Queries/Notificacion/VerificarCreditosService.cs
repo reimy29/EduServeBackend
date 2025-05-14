@@ -71,6 +71,15 @@ namespace EduServer_Plataform.Application.Services.Queries.Notificacion
                         IdUsuarioDestino = idEstudianteGuid,
                         RolDestino = "EST"
                     });
+                    var respaldo = new NotificacionLeidaRespaldo
+                    {
+                        IdEstudiante = estudiante.IdEstudiante,
+                        NombreEstudiante = $"{nombre} {apellido}",
+                        FechaEnvio = DateTime.Now,
+                        MensajeAdministrativoBase = $"⚠️ Al estudiante {nombre} {apellido} del grupo {grupo} le queda solo 1 crédito.",
+                        Observacion = "Creada automáticamente al generar notificación"
+                    };
+                    _context.NotificacionesLeidasRespaldo.Add(respaldo);
                 }
 
                 // 2. Notificaciones para ADMINISTRATIVOS (ADM)

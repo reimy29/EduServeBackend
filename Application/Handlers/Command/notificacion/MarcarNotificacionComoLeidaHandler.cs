@@ -46,14 +46,14 @@ namespace EduServer_Plataform.Application.Handlers.Command.notificacion
             if (!notificacion.Leido)
             {
                 notificacion.Leido = true;
-                notificacion.FechaLeido = DateTime.UtcNow;
+                notificacion.FechaLeido = DateTime.Now;
 
                 // Solo respaldar si es una notificación de créditos marcada por el ESTUDIANTE
                 if (notificacion.Mensaje.Contains("crédito") &&
                     notificacion.IdEstudiante.HasValue &&
                     notificacion.RolDestino == "EST")
                 {
-                    // 1. Buscar siempre la notificación administrativa correspondiente (ADM/SADM)
+                    // 1. Buscar el mensaje administrativo base (ADM/SADM)
                     var notificacionAdmin = await _context.Notificacion
                         .Where(n => n.IdEstudiante == notificacion.IdEstudiante &&
                                    n.Mensaje.Contains("crédito") &&
@@ -61,37 +61,35 @@ namespace EduServer_Plataform.Application.Handlers.Command.notificacion
                         .OrderByDescending(n => n.Fecha)
                         .FirstOrDefaultAsync(cancellationToken);
 
-                    // 2. Si no existe, construir el mensaje administrativo con los datos completos
-                    string mensajeAdministrativo;
-                    if (notificacionAdmin != null)
+                    string mensajeAdmin = notificacionAdmin?.Mensaje ??
+                        $"⚠️ Al estudiante {notificacion.Estudiante?.IdPersonaNavigation?.Nombre} " +
+                        $"{notificacion.Estudiante?.IdPersonaNavigation?.Apellido} " +
+                        $"del grupo {notificacion.Estudiante?.Registro.OrderByDescending(r => r.FechaRegistro).FirstOrDefault()?.IdGrupoNavigation?.Nombre ?? "Grupo desconocido"} le queda solo 1 crédito.";
+
+                    // 2. Buscar o crear el respaldo
+                    var respaldo = await _context.NotificacionesLeidasRespaldo
+                        .FirstOrDefaultAsync(r => r.IdEstudiante == notificacion.IdEstudiante.Value &&
+                                                r.FechaEnvio.Date == notificacion.Fecha.Date,
+                                          cancellationToken);
+
+                    if (respaldo == null)
                     {
-                        mensajeAdministrativo = notificacionAdmin.Mensaje;
+                        // Crear nuevo respaldo para notificaciones existentes
+                        respaldo = new NotificacionLeidaRespaldo
+                        {
+                            IdEstudiante = notificacion.IdEstudiante.Value,
+                            NombreEstudiante = $"{notificacion.Estudiante?.IdPersonaNavigation?.Nombre} " +
+                                             $"{notificacion.Estudiante?.IdPersonaNavigation?.Apellido}",
+                            FechaEnvio = notificacion.Fecha,
+                            MensajeAdministrativoBase = mensajeAdmin,
+                            Observacion = "Respaldo creado al marcar como leída (notificación existente)"
+                        };
+                        await _context.NotificacionesLeidasRespaldo.AddAsync(respaldo, cancellationToken);
                     }
-                    else
-                    {
-                        var estudiante = notificacion.Estudiante;
-                        var grupo = estudiante?.Registro.OrderByDescending(r => r.FechaRegistro)
-                            .FirstOrDefault()?.IdGrupoNavigation?.Nombre ?? "Grupo desconocido";
 
-                        mensajeAdministrativo = $"⚠️ Al estudiante {estudiante?.IdPersonaNavigation?.Nombre} " +
-                                               $"{estudiante?.IdPersonaNavigation?.Apellido} " +
-                                               $"del grupo {grupo} le queda solo 1 crédito.";
-                    }
-
-                    // 3. Crear el respaldo con el mensaje administrativo
-                    var respaldo = new NotificacionLeidaRespaldo
-                    {
-                        IdEstudiante = notificacion.IdEstudiante.Value,
-                        NombreEstudiante = $"{notificacion.Estudiante?.IdPersonaNavigation?.Nombre} " +
-                                          $"{notificacion.Estudiante?.IdPersonaNavigation?.Apellido}",
-                        FechaEnvio = notificacion.Fecha,
-                        FechaLectura = DateTime.Now,
-                        MensajeAdministrativoBase = mensajeAdministrativo, 
-                        Observacion = $"Marcada como leída por estudiante (ID: {request.UsuarioId})"
-                    };
-
-                    await _context.NotificacionesLeidasRespaldo.AddAsync(respaldo, cancellationToken);
-                    _logger.LogInformation($"Respaldo creado para notificación de créditos: {notificacion.Id}");
+                    // 3. Actualizar fecha de lectura
+                    respaldo.FechaLectura = DateTime.Now;
+                    respaldo.Observacion = $"Marcada como leída por estudiante (ID: {request.UsuarioId})";
                 }
 
                 await _context.SaveChangesAsync(cancellationToken);

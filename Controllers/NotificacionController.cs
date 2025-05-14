@@ -198,7 +198,7 @@ namespace EduServer_Plataform.Controllers
                 var command = new MarcarNotificacionComoLeidaCommand
                 {
                     NotificacionId = notificacionId,
-                    UsuarioId = Guid.Parse(userIdClaim) // Asegúrate que este parseo funcione con tu formato de ID
+                    UsuarioId = Guid.Parse(userIdClaim) 
                 };
 
                 var resultado = await _mediator.Send(command);
