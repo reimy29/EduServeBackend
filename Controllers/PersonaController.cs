@@ -74,6 +74,16 @@ namespace EduServer_Plataform.Controllers
 
             return Ok("Imagen eliminada correctamente.");
         }
+        [HttpGet("images/perfil/{fileName}")]
+        public IActionResult GetImage(string fileName)
+        {
+            var imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "perfil", fileName);
 
+            if (!System.IO.File.Exists(imagePath))
+                return NotFound();
+
+            var image = System.IO.File.OpenRead(imagePath);
+            return File(image, "image/png");
+        }
     }
 }

@@ -83,6 +83,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo
                     contrasenaZoom = param.ContrasenaZoom,
                     nombreAuxiliar = param.NombreAuxiliar,
                     celularAuxiliar = param.CelularAuxiliar,
+                    fechaInicio = param.FechaInicio,
+                    fechaFin = param.FechaFin,
                     idTurno = param.IdTurno,
                     idModulo = param.IdModulo,
                     idDocente = param.IdDocente,
