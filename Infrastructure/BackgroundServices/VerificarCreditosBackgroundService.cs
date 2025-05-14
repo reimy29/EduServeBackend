@@ -10,7 +10,7 @@ namespace EduServer_Plataform.Infrastructure.BackgroundServices
     public class VerificarCreditosBackgroundService : BackgroundService
     {
         private readonly IServiceProvider _serviceProvider;
-        private readonly TimeSpan _intervalo = TimeSpan.FromMinutes(1); // Se puede cambiar el intervalo aquí
+        private readonly TimeSpan _intervalo = TimeSpan.FromHours(24); // Cambiar el intervalo
 
         public VerificarCreditosBackgroundService(IServiceProvider serviceProvider)
         {
