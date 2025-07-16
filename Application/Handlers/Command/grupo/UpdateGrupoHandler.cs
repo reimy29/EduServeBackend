@@ -40,6 +40,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             var grupo = (Grupo)_httpContextAccessor.HttpContext.Items["Grupo"];
 
             grupo.Nombre = request.Nombre ?? grupo.Nombre;
+            grupo.NombreAntGrupo = request.NombreAntGrupo ?? grupo.NombreAntGrupo;
             grupo.Cupos = request.Cupos ?? grupo.Cupos;
             grupo.CuentaZoom = request.CuentaZoom ?? grupo.CuentaZoom;
             grupo.ContrasenaZoom = request.ContrasenaZoom ?? grupo.ContrasenaZoom;

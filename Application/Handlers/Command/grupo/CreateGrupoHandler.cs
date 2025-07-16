@@ -8,6 +8,7 @@ using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
+using System.Text.RegularExpressions;
 
 namespace EduServer_Plataform.Application.Handlers.Command.grupo
 {
@@ -15,11 +16,13 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
     {
         private readonly IGrupo _gruporepository;
         private readonly eduserverContext _context;
+        private readonly ILogger<CreateGrupoHandler> _logger; // Agregar esta línea
 
-        public CreateGrupoHandler(IGrupo gruporepository, eduserverContext context)
+        public CreateGrupoHandler(IGrupo gruporepository, eduserverContext context, ILogger<CreateGrupoHandler> logger)
         {
             _gruporepository = gruporepository;
             _context = context;
+            _logger = logger;
         }
         public class ValidaGrupo : AbstractValidator<CreateGrupo>
         {
@@ -45,20 +48,32 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             }
 
             // 2. Obtener el módulo anterior dentro del mismo idioma (si existe)
+            // ===== CÓDIGO NUEVO AQUÍ =====
             var modulosIdioma = await _context.Modulo
                 .Where(m => m.IdIdioma == moduloDestino.IdIdioma)
-                .OrderBy(m => m.Sigla)
                 .ToListAsync(cancellationToken);
 
-            var indiceModuloDestino = modulosIdioma.FindIndex(m => m.IdModulo == moduloDestino.IdModulo);
+            // Extraer el número del módulo destino (ej: "3" de "M3-ING-B")
+            var numModuloDestino = int.Parse(Regex.Match(moduloDestino.Sigla, @"M(\d+)").Groups[1].Value);
+
+            // Buscar el módulo anterior (con número inmediatamente inferior)
+            var moduloAnterior = modulosIdioma
+                .Where(m => {
+                    var match = Regex.Match(m.Sigla, @"M(\d+)");
+                    return match.Success && int.Parse(match.Groups[1].Value) == numModuloDestino - 1;
+                })
+                .FirstOrDefault();
+
+            _logger.LogInformation(moduloAnterior == null
+                ? $"No se encontró módulo anterior para {moduloDestino.Sigla}"
+                : $"Módulo anterior encontrado: {moduloAnterior.Sigla} (ID: {moduloAnterior.IdModulo})");
+            // ===== FIN DEL CÓDIGO NUEVO =====
 
             // Variable para almacenar estudiantes aprobados
             List<Registro> estudiantesAprobados = new();
 
-            if (indiceModuloDestino > 0) // Si existe un módulo anterior
+            if (moduloAnterior != null) // Cambiamos esta condición
             {
-                var moduloAnterior = modulosIdioma[indiceModuloDestino - 1];
-
                 // 3. Obtener el grupo del módulo anterior con el mismo turno, docente y modalidad
                 var grupoAnterior = await _context.Grupo
                     .FirstOrDefaultAsync(g =>
@@ -68,12 +83,23 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
                         g.IdModalidad == request.IdModalidad,
                         cancellationToken);
 
+                _logger.LogInformation($"Buscando grupo anterior con parámetros: " +
+                    $"IdModulo={moduloAnterior.IdModulo}, " +
+                    $"IdTurno={request.IdTurno}, " +
+                    $"IdDocente={request.IdDocente}, " +
+                    $"IdModalidad={request.IdModalidad}");
+
+                _logger.LogInformation(grupoAnterior == null
+                    ? "NO se encontró grupo anterior"
+                    : $"Se encontró grupo anterior: {grupoAnterior.IdGrupo}");
+
                 if (grupoAnterior != null)
                 {
                     // 4. Obtener estudiantes aprobados del módulo anterior
                     estudiantesAprobados = await _context.Registro
                         .Where(r => r.IdGrupo == grupoAnterior.IdGrupo && r.Estado == RegistroEstado.Aprobado)
                         .ToListAsync(cancellationToken);
+                    _logger.LogInformation($"Estudiantes aprobados encontrados: {estudiantesAprobados.Count}");
                 }
             }
             // 5. Definir los cupos dinámicamente asegurando espacio suficiente
@@ -93,6 +119,7 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             var nuevoGrupo = new GrupoDTO
             {
                 Nombre = request.Nombre,
+                NombreAntGrupo = request.NombreAntGrupo,
                 CuentaZoom = request.CuentaZoom?.Trim(),
                 ContrasenaZoom = request.ContrasenaZoom?.Trim(),
                 NombreAuxiliar = request.NombreAuxiliar?.Trim(),

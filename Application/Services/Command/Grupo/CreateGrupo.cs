@@ -6,6 +6,7 @@ namespace EduServer_Plataform.Application.Services.Command.Grupo
     public class CreateGrupo : IRequest<GrupoDTO>
     {
         public string Nombre { get; set; }
+        public string? NombreAntGrupo { get; set; }
         public int Cupos { get; set; }
         public string? CuentaZoom { get; set; }
         public string? ContrasenaZoom { get; set; }

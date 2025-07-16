@@ -53,7 +53,7 @@ using EduServer_Plataform.Application.Services.Queries.Notificacion;
 using EduServer_Plataform.Infrastructure.BackgroundServices;
 using System.Security.Claims;
 using Microsoft.Extensions.Options;
-
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -383,7 +383,13 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     app.UseCors("corsApp");
     //app.UseForwardedHeaders();
-    app.UseStaticFiles(); // sirve archivos de wwwroot
+    //app.UseStaticFiles(); // sirve archivos de wwwroot
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "wwwroot")),
+        RequestPath = ""
+    });
     app.UseAuthentication();
     app.UseAuthorization();
 

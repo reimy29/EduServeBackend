@@ -53,7 +53,7 @@ namespace EduServer_Plataform.Controllers
             return await Mediator.Send(new DeletePersona { IdPersona = id }, token);
         }
 
-        //[Authorize(Roles = "ADM, SADM, DOC, EST")]
+        [Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpPut("actualizar-foto-perfil")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> ActualizarFotoPerfil([FromForm] UpdateFotoPerfil command)
@@ -66,6 +66,7 @@ namespace EduServer_Plataform.Controllers
             var resultado = await Mediator.Send(command);
             return resultado ? Ok("Imagen actualizada correctamente") : BadRequest("No se pudo actualizar la imagen");
         }
+        [Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpDelete("eliminar-imagen/{idPersona}")]
         public async Task<IActionResult> EliminarImagen(Guid idPersona)
         {
@@ -74,6 +75,7 @@ namespace EduServer_Plataform.Controllers
 
             return Ok("Imagen eliminada correctamente.");
         }
+        [Authorize(Roles = "ADM, SADM, DOC, EST")]
         [HttpGet("images/perfil/{fileName}")]
         public IActionResult GetImage(string fileName)
         {
@@ -82,8 +84,18 @@ namespace EduServer_Plataform.Controllers
             if (!System.IO.File.Exists(imagePath))
                 return NotFound();
 
+            var extension = Path.GetExtension(fileName).ToLowerInvariant();
+
+            string contentType = extension switch
+            {
+                ".png" => "image/png",
+                ".jpg" => "image/jpeg",
+                ".jpeg" => "image/jpeg",
+                _ => "application/octet-stream" // por si acaso
+            };
+
             var image = System.IO.File.OpenRead(imagePath);
-            return File(image, "image/png");
+            return File(image, contentType);
         }
     }
 }

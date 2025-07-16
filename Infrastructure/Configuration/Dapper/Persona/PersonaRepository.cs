@@ -113,7 +113,6 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                 throw new HandlerException(HttpStatusCode.InternalServerError, new { message = "No se guardaron los datos de la persona", server = e });
             }
         }
-
         public Task<long> UpdatePersona(PersonaDTO param)
         {
             throw new NotImplementedException();
