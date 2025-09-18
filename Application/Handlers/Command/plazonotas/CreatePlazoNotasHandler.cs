@@ -39,8 +39,9 @@ namespace EduServer_Plataform.Application.Handlers.Command.plazonotas
                 {
                     throw new HandlerException(HttpStatusCode.BadRequest, new { message = "El IdGrupo es inválido o no existe." });
                 }
-
-                DateTime fechaFinCalculada = request.FechaInicio.AddDays(2);
+                // Usar la fecha fin que viene en el request (calculada en el servicio)
+                var fechaFinCalculada = request.FechaFin;
+                //DateTime fechaFinCalculada = request.FechaInicio.AddDays(2);
 
                 var plazonotasData = new PlazoNotasDTO
                 {

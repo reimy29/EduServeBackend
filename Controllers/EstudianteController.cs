@@ -1,4 +1,6 @@
-﻿using EduServer_Plataform.Application.Services.Command.Estudiante;
+﻿using ClosedXML.Excel;
+using EduServer_Plataform.Application.Handlers.Command.estudiante;
+using EduServer_Plataform.Application.Services.Command.Estudiante;
 using EduServer_Plataform.Application.Services.Queries.Estudiante;
 using EduServer_Plataform.Controllers.ModelsDTO;
 using EduServer_Plataform.Domain.Models;
@@ -74,5 +76,44 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetAllEstudiantesByTipoAdmision { IdTipoAdmision = idTipoAdmision }, cancellationToken);
         }
+        [HttpPost("registrar-estudiantes-masivo")]
+        public async Task<IActionResult> RegistrarEstudiantesMasivo(IFormFile file)
+        {
+            var path = Path.Combine(Path.GetTempPath(), file.FileName);
+            using (var stream = new FileStream(path, FileMode.Create))
+                await file.CopyToAsync(stream);
+
+            var estudiantes = new List<EstudianteExcelDTO>();
+
+            using (var workbook = new XLWorkbook(path))
+            {
+                var worksheet = workbook.Worksheet(1);
+                var rows = worksheet.RangeUsed().RowsUsed().Skip(1); // Saltamos encabezado
+
+                foreach (var row in rows)
+                {
+                    estudiantes.Add(new EstudianteExcelDTO
+                    {
+                        Nombre = row.Cell(1).GetValue<string>(),
+                        Apellido = row.Cell(2).GetValue<string>(),
+                        Ci = row.Cell(3).GetValue<string>(),
+                        Correo = row.Cell(4).GetValue<string>(),
+                        Celular = row.Cell(5).GetValue<string>(),
+                        Sexo = row.Cell(6).GetValue<string>(),
+                        AnioAdmision = row.Cell(7).GetValue<DateTime>(),
+                        FechaNacimiento = row.Cell(8).GetDateTime(),
+                        IdDepartamento = row.Cell(9).GetValue<Guid>(),
+                        IdProvincia = row.Cell(10).GetValue<Guid>(),
+                        IdTipoAdmision = row.Cell(11).GetValue<Guid>(),
+                        OrganizacionSocial = row.Cell(12).GetValue<string>(),
+                        Credito = row.Cell(13).GetValue<int?>()
+                    });
+                }
+            }
+
+            var resultado = await Mediator.Send(new RegistrarEstudiantesMasivosCommand(estudiantes));
+            return Ok(new { Registrados = resultado.Count });
+        }
+
     }
 }
