@@ -71,8 +71,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 {
                     Nombre = request.Nombre.Trim(),
                     Apellido = request.Apellido.Trim(),
-                    Ci = request.Ci.Trim(),
-                    Correo = request.Correo.Trim(),
+                    Ci = request.Ci?.Trim(),  // ✅ Safe con null-conditional operator
+                    Correo = request.Correo?.Trim(),  // ✅ Safe con null-conditional operator
                     Celular = request.Celular.Trim(),
                     Sexo = request.Sexo,
                     AnioAdmision = request.AnioAdmision,

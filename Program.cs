@@ -54,6 +54,7 @@ using EduServer_Plataform.Infrastructure.BackgroundServices;
 using System.Security.Claims;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.FileProviders;
+using EduServer_Plataform.Application.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -83,6 +84,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddHostedService<CheckModuloFinalizadoService>();//Modulo Finalizado
+builder.Services.AddScoped<ILookupService, LookupService>();
 //Inyeccion context
 builder.Services
     .AddDbContext<eduserverContext>
