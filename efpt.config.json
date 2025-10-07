@@ -20,7 +20,7 @@
       "ObjectType": 0
     }
   ],
-  //"UiHint": "localhost.EduServer.dbo",
+  //"UiHint": "localhost.eduserver.dbo",
   // "UiHint": "144.217.189.45.eduserver.dbo",
   //de aqui abajo ya estaba asi
   "UiHint": "cristian-standard-pc-i440fx-piix-1996.eduserver.dbo",

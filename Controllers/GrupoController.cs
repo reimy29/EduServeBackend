@@ -124,5 +124,14 @@ namespace EduServer_Plataform.Controllers
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 $"Asistencia_{DateTime.Now:yyyyMMdd}.xlsx");
         }
+        [Authorize(Roles = "ADM, SADM, DOC")]
+        [HttpGet("grupo/{idGrupo}/exportar-estudiantes")]
+        public async Task<IActionResult> ExportarEstudiantesGrupo(Guid idGrupo)
+        {
+            var result = await _mediator.Send(new GetGrupoUserNameExportADM(idGrupo));
+
+            return File(result, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "EstudiantesGrupo.xlsx");
+        }
+
     }
 }

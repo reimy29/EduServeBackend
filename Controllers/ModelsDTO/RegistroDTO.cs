@@ -34,7 +34,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public float WritingBloque2 { get; set; }
         public float SpeakingBloque2 { get; set; }
         public float TareasBloque2 { get; set; }
-        public float ExamenBloque2 { get; set; }
+        public float? ExamenBloque2 { get; set; }
         public float? PromedioBloque2 { get; set; }
         // Puntos Extras
         public float PuntosExtras { get; set; }

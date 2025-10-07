@@ -6,6 +6,7 @@ namespace EduServer_Plataform.Domain.Models
     {
         public Guid IdGrupo { get; set; }
         public string Nombre { get; set; }
+        public string? NombreAntGrupo { get; set; }
         public int Cupos { get; set; }//cupos de tipo int
         public string? CuentaZoom { get; set; }
         public string? ContrasenaZoom {get; set; }//Contraseña, evitar caracteres especiales por compatibilidad. 
@@ -17,7 +18,7 @@ namespace EduServer_Plataform.Domain.Models
         public Guid IdDocente { get; set; }
         public Guid IdModulo { get; set; }
         public Guid IdModalidad { get; set; }
-        //public Modulo Modulo { get; set; }
+        
 
 
         public virtual Turno IdTurnoNavigation { get; set; }

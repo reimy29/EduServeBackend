@@ -30,7 +30,7 @@ namespace EduServer_Plataform.Domain.Models
         //public TipoCongelacion? Congelado { get; set; }
         public TipoCongelacion? TipoCongelacion { get; set; }
         public float? NotaFinal { get; set; }
-        public float TotalPrecio { get; set; }
+        public float? TotalPrecio { get; set; }
         public Guid IdGrupo { get; set; }
         public Guid IdEstudiante { get; set; }
 

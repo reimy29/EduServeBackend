@@ -78,6 +78,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Grupo
                 var grupoCreado = await connection.QueryFirstOrDefaultAsync<GrupoDTO>(new CommandDefinition(storeProcedure, new
                 {
                     nombre = param.Nombre,
+                    nombreAntGrupo = param.NombreAntGrupo,
                     cupos = param.Cupos,
                     cuentazoom = param.CuentaZoom,
                     contrasenaZoom = param.ContrasenaZoom,

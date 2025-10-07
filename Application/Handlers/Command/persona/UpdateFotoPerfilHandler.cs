@@ -118,44 +118,5 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                 throw;
             }
         }
-        /*public async Task<bool> Handle(UpdateFotoPerfil request, CancellationToken cancellationToken)
-        {
-            // Obtener la persona (ahora devuelve PersonaDTO)
-            var persona = await _personaRepository.GetByIdAsync(request.IdPersona);
-            if (persona == null) return false;
-
-            if (request.Foto != null && request.Foto.Length > 0)
-            {
-                // Eliminar la imagen anterior si existe
-                if (!string.IsNullOrEmpty(persona.Imagen))
-                {
-                    var oldFilePath = Path.Combine(_env.WebRootPath, persona.Imagen.TrimStart('/'));
-                    if (File.Exists(oldFilePath))
-                    {
-                        File.Delete(oldFilePath);
-                    }
-                }
-
-                // Crear directorio si no existe
-                var uploadsFolder = Path.Combine(_env.WebRootPath, "images", "perfil");
-                Directory.CreateDirectory(uploadsFolder);
-
-                // Generar nombre único para el archivo
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(request.Foto.FileName)}";
-                var filePath = Path.Combine(uploadsFolder, fileName);
-
-                // Guardar el archivo
-                using (var stream = new FileStream(filePath, FileMode.Create))
-                {
-                    await request.Foto.CopyToAsync(stream, cancellationToken);
-                }
-
-                // Actualizar solo la imagen en la base de datos
-                var imagePath = $"images/perfil/{fileName}";
-                return await _personaRepository.UpdateAsync(request.IdPersona, imagePath);
-            }
-
-            return false;
-        }*/
     }
 }

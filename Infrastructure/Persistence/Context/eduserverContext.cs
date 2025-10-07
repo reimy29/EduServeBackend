@@ -829,6 +829,12 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                     .IsUnicode(false)
                     .HasColumnName("nombre");
 
+                entity.Property(e => e.NombreAntGrupo)
+                    .HasMaxLength(100)
+                    .IsRequired(false)
+                    .IsUnicode(false)
+                    .HasColumnName("nombreAntGrupo");
+
                 entity.Property(e => e.Cupos).HasColumnName("cupos").IsRequired();
 
                 entity.Property(e => e.CuentaZoom)

@@ -111,7 +111,11 @@ namespace EduServer_Plataform.Application.Handlers.Command.registro
                 WritingBloque2 = request.WritingBloque2 ?? registroExistente.WritingBloque2,
                 SpeakingBloque2 = request.SpeakingBloque2 ?? registroExistente.SpeakingBloque2,
                 TareasBloque2 = request.TareasBloque2 ?? registroExistente.TareasBloque2,
-                ExamenBloque2 = request.ExamenBloque2 ?? registroExistente.ExamenBloque2,
+                ExamenBloque2 = request.ExamenBloque2.HasValue
+                ? (request.ExamenBloque2.Value == -1 ? null : request.ExamenBloque2.Value)
+                : registroExistente.ExamenBloque2,
+
+                //ExamenBloque2 = request.ExamenBloque2 ?? registroExistente.ExamenBloque2,
                 PromedioBloque2 = request.PromedioBloque2 ?? registroExistente.PromedioBloque2,
                 PuntosExtras = request.PuntosExtras ?? registroExistente.PuntosExtras,
                 ActualizadoEn = DateTime.UtcNow,
