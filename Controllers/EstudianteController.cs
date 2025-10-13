@@ -76,7 +76,7 @@ namespace EduServer_Plataform.Controllers
         {
             return await Mediator.Send(new GetAllEstudiantesByTipoAdmision { IdTipoAdmision = idTipoAdmision }, cancellationToken);
         }
-
+        [Authorize(Roles = "ADM, SADM")]
         [HttpPost("registrar-estudiantes-masivo")]
         public async Task<IActionResult> RegistrarEstudiantesMasivo(IFormFile file)
         {
@@ -178,71 +178,5 @@ namespace EduServer_Plataform.Controllers
                 Mensaje = $"Proceso completado. {resultado.Count} estudiantes registrados exitosamente."
             });
         }
-
-        /*[HttpPost("registrar-estudiantes-masivo")]
-        public async Task<IActionResult> RegistrarEstudiantesMasivo(IFormFile file)
-        {
-            var path = Path.Combine(Path.GetTempPath(), file.FileName);
-            using (var stream = new FileStream(path, FileMode.Create))
-                await file.CopyToAsync(stream);
-
-            var estudiantes = new List<EstudianteExcelDTO>();
-
-            using (var workbook = new XLWorkbook(path))
-            {
-                var worksheet = workbook.Worksheet(1);
-                var rows = worksheet.RangeUsed().RowsUsed().Skip(1);
-
-                foreach (var row in rows)
-                {
-                    DateTime? GetNullableDateTime(int cellNumber)
-                    {
-                        var cell = row.Cell(cellNumber);
-                        if (cell.IsEmpty() || string.IsNullOrWhiteSpace(cell.GetValue<string>()))
-                            return null;
-                        try { return cell.GetDateTime(); } catch { return null; }
-                    }
-
-                    string GetNullableString(int cellNumber)
-                    {
-                        var cell = row.Cell(cellNumber);
-                        if (cell.IsEmpty() || string.IsNullOrWhiteSpace(cell.GetValue<string>()))
-                            return null;
-                        return cell.GetValue<string>().Trim();
-                    }
-
-                    estudiantes.Add(new EstudianteExcelDTO
-                    {
-                        Nombre = row.Cell(1).GetValue<string>().Trim(),
-                        Apellido = row.Cell(2).GetValue<string>().Trim(),
-                        Ci = GetNullableString(3),
-                        Correo = GetNullableString(4),
-                        Celular = row.Cell(5).GetValue<string>().Trim(),
-                        Sexo = row.Cell(6).GetValue<string>().Trim(),
-                        AnioAdmision = GetNullableDateTime(7),
-                        FechaNacimiento = GetNullableDateTime(8),
-                        DepartamentoNombre = row.Cell(9).GetValue<string>().Trim(),
-                        ProvinciaNombre = GetNullableString(10),
-                        TipoAdmisionNombre = row.Cell(11).GetValue<string>().Trim(),
-                        GrupoNombre = row.Cell(12).GetValue<string>().Trim(),
-                        ProgramaNombre = row.Cell(13).GetValue<string>().Trim(),    // ✅ COLUMNA 13
-                        IdiomaNombre = row.Cell(14).GetValue<string>().Trim(),      // ✅ COLUMNA 14  
-                        ModuloNombre = row.Cell(15).GetValue<string>().Trim(),      // ✅ COLUMNA 15
-                        OrganizacionSocial = GetNullableString(16),
-                        Credito = row.Cell(17).IsEmpty() ? null : row.Cell(17).GetValue<int?>()
-                    });
-                }
-            }
-
-            // ✅ LOG DEL EXCEL
-            Console.WriteLine($"📁 Archivo procesado: {estudiantes.Count} filas leídas");
-
-            var resultado = await Mediator.Send(new RegistrarEstudiantesMasivosCommand(estudiantes));
-            return Ok(new
-            {
-                Registrados = resultado.Count,
-                Mensaje = $"Proceso completado. {resultado.Count} estudiantes registrados exitosamente."
-            })
-        }*/
     }
 }
