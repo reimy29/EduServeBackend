@@ -19,6 +19,7 @@ namespace EduServer_Plataform.Models
         public string Celular { get; set; }
         public string? Correo { get; set; }
         public string? Ci { get; set; }
+        public string? CodigoRegion { get; set; }
         public DateTime? FechaNacimiento { get; set; }
         public DateTime? AnioAdmision { get; set; }
         public Guid IdDepartamento { get; set; }

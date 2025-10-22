@@ -67,6 +67,19 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                     throw new Exception("Error al crear el usuario con identity");
                 }
 
+                var departamento = await _context.Departamento
+                    .Include(d => d.IdPaisNavigation)
+                    .FirstOrDefaultAsync(d => d.IdDepartamento == request.IdDepartamento, cancellationToken);
+
+                string codigoRegion = "+000";
+
+                if (departamento?.IdPaisNavigation != null)
+                {
+                    var nombrePais = departamento.IdPaisNavigation.Nombre;
+                    codigoRegion = ObtenerCodigoRegion.ObtenerCodigoRegionPorPais(nombrePais);
+                }
+
+
                 var persona = new PersonaDTO
                 {
                     Nombre = request.Nombre.Trim(),
@@ -79,7 +92,8 @@ namespace EduServer_Plataform.Application.Handlers.Command.persona
                     FechaNacimiento = request.FechaNacimiento,
                     Usuarioid = usuario.Id,
                     IdDepartamento = request.IdDepartamento,
-                    IdProvincia = request.IdProvincia
+                    IdProvincia = request.IdProvincia,
+                    CodigoRegion = codigoRegion
                 };
 
                 // Use the same connection and transaction for Dapper

@@ -1069,6 +1069,11 @@ namespace EduServer_Plataform.Infrastructure.Persistence
                         v => v.ToString(),
                         v => (PersonaSexo)Enum.Parse(typeof(PersonaSexo), v));
 
+                entity.Property(e => e.CodigoRegion)
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnName("codigoregion");
+
                 entity.Property(e => e.Usuarioid)
                     .HasColumnName("usuarioid");
 

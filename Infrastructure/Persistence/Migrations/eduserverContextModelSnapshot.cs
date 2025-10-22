@@ -1195,7 +1195,8 @@ namespace EduServer_Plataform.Migrations
                         .HasColumnType("nvarchar(20)")
                         .HasColumnName("tipoCongelacion");
 
-                    b.Property<float>("TotalPrecio")
+                    b.Property<float?>("TotalPrecio")
+                        .IsRequired()
                         .HasColumnType("real")
                         .HasColumnName("totalprecio");
 
@@ -1659,6 +1660,12 @@ namespace EduServer_Plataform.Migrations
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)")
                         .HasColumnName("ci");
+
+                    b.Property<string>("CodigoRegion")
+                        .HasMaxLength(30)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(30)")
+                        .HasColumnName("codigoregion");
 
                     b.Property<string>("Correo")
                         .HasMaxLength(100)

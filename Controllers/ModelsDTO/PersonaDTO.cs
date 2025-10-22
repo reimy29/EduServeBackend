@@ -12,6 +12,7 @@ namespace EduServer_Plataform.Controllers.ModelsDTO
         public string? Ci { get; set; }
         public string? Correo { get; set; }
         public string? Celular { get; set; }
+        public string? CodigoRegion { get; set; }
         public DateTime? AnioAdmision { get; set; }
         public DateTime? FechaNacimiento { get; set; }
         public Guid IdDepartamento { get; set; }

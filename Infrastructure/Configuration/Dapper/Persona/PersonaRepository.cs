@@ -99,6 +99,7 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
                         usuario = param.Usuarioid,
                         creadoPor = userNameSesion,
                         actualizadoPor = userNameSesion,
+                        codigoRegion = param.CodigoRegion
                     },
                     commandType: CommandType.StoredProcedure,
                     transaction: transaction,
