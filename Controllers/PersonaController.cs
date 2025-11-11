@@ -14,6 +14,11 @@ namespace EduServer_Plataform.Controllers
     [ApiController]
     public class PersonaController : CustomControllerBase
     {
+        private readonly IPersona _repo;
+        public PersonaController (IPersona repo)
+        {
+            _repo = repo;
+        }
         [Authorize(Roles = "ADM, SADM")]
         [HttpPost()]
         [ServiceFilter(typeof(ValidarExisteEntidadByBodyId<Departamento>))]
@@ -96,6 +101,13 @@ namespace EduServer_Plataform.Controllers
 
             var image = System.IO.File.OpenRead(imagePath);
             return File(image, contentType);
+        }
+        [Authorize(Roles = "ADM, SADM")]
+        [HttpGet("genero")]
+        public async Task<IActionResult> ObtenerEstadisticaGenero()
+        {
+            var resultado = await _repo.ObtenerEstadisticaGeneroAsync();
+            return Ok(resultado);
         }
     }
 }

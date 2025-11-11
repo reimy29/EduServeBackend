@@ -75,6 +75,32 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
 
             return personaList;
         }
+        public async Task<IEnumerable<EstadisticaGeneroDTO>> ObtenerEstadisticaGeneroAsync()
+        {
+            IEnumerable<EstadisticaGeneroDTO>? estadisticaList = null;
+            var storeProcedure = "proc_estadistica_genero_idioma";
+
+            try
+            {
+                var connection = _factoryConnection.GetConnection();
+                estadisticaList = await connection.QueryAsync<EstadisticaGeneroDTO>(
+                    storeProcedure,
+                    null,
+                    commandType: CommandType.StoredProcedure
+                );
+            }
+            catch (Exception e)
+            {
+                throw new Exception("Error al obtener estadísticas de género", e);
+            }
+            finally
+            {
+                _factoryConnection.CloseConnection();
+            }
+
+            return estadisticaList;
+        }
+
         public async Task<PersonaDTO> RegisterPersona(PersonaDTO param, IDbConnection connection, IDbTransaction transaction, CancellationToken cancellationToken)
         {
             var storeProcedure = "proc_reg_persona";

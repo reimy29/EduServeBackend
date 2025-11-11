@@ -7,6 +7,8 @@ namespace EduServer_Plataform.Infrastructure.Configuration.Dapper.Persona
     public interface IPersona
     {
         Task<IEnumerable<PersonaDTO>> ObtenerPersonas();
+        Task<IEnumerable<EstadisticaGeneroDTO>> ObtenerEstadisticaGeneroAsync();
+
 
         Task<PersonaDTO> ObtenerPersonaId(Guid id);
 

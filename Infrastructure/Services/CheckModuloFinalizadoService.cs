@@ -64,7 +64,7 @@ namespace EduServer_Plataform.Infrastructure.Services
                             var fechaFinPlazo = grupo.FechaFin.Value.AddDays(2).Date;*/
 
                             var fechaInicioPlazo = grupo.FechaInicio.Value.Date;
-                            var fechaFinPlazo = grupo.FechaFin.Value.AddDays(2).Date;
+                            var fechaFinPlazo = grupo.FechaFin.Value.AddDays(3).Date;
 
 
                             await mediator.Send(new CreatePlazoNotas
