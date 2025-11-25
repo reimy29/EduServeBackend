@@ -164,7 +164,10 @@ namespace EduServer_Plataform.Application.Handlers.Command.grupo
             int row = 7; // Empezamos en la fila 7 porque agregamos el horario
             int nro = 1;
 
-            foreach (var registro in grupo.Registro.OrderBy(r => r.IdEstudianteNavigation.IdPersonaNavigation.Nombre))
+            //foreach (var registro in grupo.Registro.OrderBy(r => r.IdEstudianteNavigation.IdPersonaNavigation.Nombre))
+            foreach (var registro in grupo.Registro
+                .Where(r => r.Habilitado == true)
+                .OrderBy(r => r.IdEstudianteNavigation.IdPersonaNavigation.Nombre))
             {
                 var estudiante = registro.IdEstudianteNavigation.IdPersonaNavigation;
 
