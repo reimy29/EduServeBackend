@@ -38,13 +38,13 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario
 
             public async Task<Unit> Handle(AddROl request, CancellationToken cancellationToken)
             {
-
                 var rol = await _rolManager.FindByNameAsync(request.RolNombre);
 
                 if (rol == null)
                 {
                     throw new HandlerException(HttpStatusCode.NotFound, new { info = "El rol no existe" });
                 }
+
                 var usuarioIden = await _userManager.FindByNameAsync(request.Username);
 
                 if (usuarioIden == null)
@@ -52,14 +52,27 @@ namespace EduServer_Plataform.Infrastructure.Security.TokenJwt.RolUsuario
                     throw new HandlerException(HttpStatusCode.NotFound, new { info = "El Usuario no existe" });
                 }
 
+                // 🔥 VALIDACIÓN NUEVA → evita duplicidad
+                var rolesUsuario = await _userManager.GetRolesAsync(usuarioIden);
+
+                if (rolesUsuario.Contains(request.RolNombre))
+                {
+                    throw new HandlerException(HttpStatusCode.BadRequest, new
+                    {
+                        info = "El usuario ya tiene asignado este rol",
+                        response = false
+                    });
+                }
+
+                // 🔥 Si no existe, recién asignamos
                 var resultado = await _userManager.AddToRoleAsync(usuarioIden, request.RolNombre);
+
                 if (resultado.Succeeded)
                 {
                     return Unit.Value;
                 }
+
                 throw new HandlerException(HttpStatusCode.BadRequest, new { message = "No se pudo agregar el rol al usuario" });
-
-
             }
         }
     }
